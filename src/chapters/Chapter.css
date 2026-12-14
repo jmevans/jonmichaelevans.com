@@ -396,6 +396,10 @@
   #companion h1.display-title {
     font-size: clamp(40px, 10.8vw, 55px);
   }
+  #companion[data-chapter='home'] h1 span {
+    font-size: clamp(29px, 8.8vw, 48px);
+    white-space: nowrap;
+  }
   .chapter-copy .intro-lead {
     margin-top: 0.82em;
     font-size: clamp(19px, 4.8vw, 22px);
