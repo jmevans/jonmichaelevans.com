@@ -1,0 +1,184 @@
+import fs from 'node:fs'
+import { ShapePath } from 'three'
+import clip from 'clipper-lib'
+import { build } from 'esbuild'
+import { create } from 'fontkit'
+import woff2 from 'wawoff2'
+const read = (path) => fs.readFileSync(path, 'utf8')
+const site = JSON.parse(read('content/site.json'))
+const themes = JSON.parse(read('content/themes.json'))
+const modes = ['dark', 'light']
+if (!modes.includes(site.theme)) throw Error('Use dark or light for site.theme')
+for (const section of ['ui', 'book']) {
+  const keys = Object.keys(themes.dark[section]).sort()
+  if (Object.keys(themes.light[section]).sort().join(' ') !== keys.join(' '))
+    throw Error('Unmatched ' + section + ' theme keys')
+  for (const key of keys) {
+    const dark = themes.dark[section][key],
+      light = themes.light[section][key]
+    if (
+      Array.isArray(dark) !== Array.isArray(light) ||
+      (Array.isArray(dark) && dark.length !== light.length)
+    )
+      throw Error('Unmatched theme values in ' + key)
+    if (['footer-opacity', 'landscape-filter'].includes(key)) continue
+    if (![dark, light].flat().every((value) => /^#[0-9a-f]{6}([0-9a-f]{2})?$/i.test(value)))
+      throw Error('Invalid color at ' + key)
+  }
+}
+const paletteCss = modes
+  .map((mode) => {
+    const declarations = Object.entries(themes[mode].ui).map(([key, value]) => {
+      if (!/^[a-z-]+$/.test(key) || /[<>{};]/.test(value)) throw Error('Invalid palette token ' + key)
+      return `--${key}:${value};`
+    })
+    return `:root[data-theme="${mode}"]{color-scheme:${mode};${declarations.join('')}}`
+  })
+  .join('\n')
+const book = JSON.parse(read('content/book.json'))
+const editorial = JSON.parse(read('content/editorial.json'))
+const uri = (file, type) =>
+  'data:' + type + ';base64,' + fs.readFileSync('assets/' + file).toString('base64')
+const images = {},
+  icons = {},
+  titles = {}
+for (const f of fs.readdirSync('assets')) {
+  if (f.endsWith('.webp')) images[f.slice(0, -5)] = uri(f, 'image/webp')
+  if (f.endsWith('.svg') && f !== 'terrain.svg')
+    icons[f.slice(0, -4)] = [...read('assets/' + f).matchAll(/<path d="([^"]+)"/g)].map((m) => m[1])
+}
+// Shape the display type before bundling. No font parser has to run on the device.
+const font = create(
+  Buffer.from(await woff2.decompress(fs.readFileSync('assets/inter.woff2'))),
+).getVariation({ wght: 900 })
+function outline(text) {
+  const { glyphs, positions } = font.layout(text.toUpperCase())
+  const path = []
+  let offset = 0
+  glyphs.forEach((glyph, i) => {
+    const { xOffset, yOffset, xAdvance } = positions[i]
+    for (const { command, args } of glyph.path.commands) {
+      const op = ['moveTo', 'lineTo', 'quadraticCurveTo', 'bezierCurveTo', 'closePath'].indexOf(command)
+      if (op < 0) throw Error(command)
+      if (op === 4) continue
+      path.push([
+        op,
+        ...args.map(
+          (n, k) =>
+            Math.round(((n + (k % 2 ? yOffset : offset + xOffset)) / font.capHeight) * 10000) / 10000,
+        ),
+      ])
+    }
+    offset += xAdvance - font.capHeight * 0.036
+  })
+  // Remove overlapping font contours and preserve counters before extrusion.
+  const outline = new ShapePath()
+  for (const [op, ...args] of path)
+    outline[['moveTo', 'lineTo', 'quadraticCurveTo', 'bezierCurveTo'][op]](...args)
+  const loops = outline.subPaths.map((p) =>
+    p.getPoints(6).map((v) => ({ X: Math.round(v.x * 4096), Y: Math.round(v.y * 4096) })),
+  )
+  const c = new clip.Clipper(),
+    tree = new clip.PolyTree()
+  c.AddPaths(loops, clip.PolyType.ptSubject, true)
+  c.Execute(clip.ClipType.ctUnion, tree, clip.PolyFillType.pftNonZero, clip.PolyFillType.pftNonZero)
+  const pack = (loop) => clip.Clipper.CleanPolygon(loop, 3).map(({ X, Y }) => [X, Y])
+  const shapes = clip.JS.PolyTreeToExPolygons(tree).map(({ outer, holes }) => [
+    pack(outer),
+    ...holes.map(pack),
+  ])
+  return { shapes, width: offset / font.capHeight }
+}
+const ids = new Set(site.pages.filter((p) => p.visibility !== 'draft').map((p) => p.id))
+const valid = new Set([
+  ...ids,
+  'profile',
+  ...site.pages.find((p) => p.id === 'ideas').notes.map((_, i) => 'note-' + i),
+])
+if (new Set(book.order).size !== book.order.length || book.order[0] !== 'home')
+  throw Error('Check book order')
+for (const id of book.order) {
+  const p = site.pages.find((p) => p.id === id)
+  if (!ids.has(id)) throw Error('Unknown or draft chapter ' + id)
+  const lines = p.heading.split('\n')
+  if (lines.length > 3) throw Error('At most 3 heading lines per spread')
+  titles[id] = lines.map((s, i) => outline(s + (i === lines.length - 1 ? ' /' : '')))
+  const cards = book.chapters[id]?.cards || p.tiles.map((t) => [t.label, t.to, t.image, t.icon])
+  if (cards.length < 1 || cards.length > 4) throw Error('Use 1–4 cards')
+  for (const [, to, image, icon] of cards)
+    if (!valid.has(to) || !images[image] || !icons[icon]) throw Error('Check card in ' + id + ' / ' + to)
+  if (!images[book.chapters[id]?.photo || p.photo]) throw Error('Unknown portrait in ' + id)
+}
+// Fail at build time if an editor has renamed a story, image or action.
+function check(condition, context) {
+  if (!condition) throw Error('Check editorial content for ' + context)
+}
+for (const id of book.order) {
+  const entry = editorial.chapters[id]
+  check(entry?.title && entry.accent && images[entry.photo], id)
+  const p = site.pages.find((p) => p.id === id)
+  for (const link of entry.actions ?? p.actions) check(valid.has(link.to), id + ' / ' + link.to)
+  for (const spec of entry.sections) {
+    check(spec.title && ['story', 'projects', 'features', 'notes'].includes(spec.kind), id)
+    if (spec.more) check(valid.has(spec.more.to), spec.title)
+    if (spec.kind === 'story' || spec.kind === 'notes') {
+      const page = site.pages.find((p) => p.id === spec.source)
+      check(
+        ids.has(spec.source) &&
+          (spec.kind === 'story' ? page.blocks?.length : page.id === 'ideas' && page.notes?.length),
+        spec.title,
+      )
+    } else {
+      check(spec.items?.length, spec.title)
+      for (const item of spec.items) {
+        const detail = editorial.entries[item]
+        check(
+          ids.has(item) &&
+            icons[detail?.icon]?.length &&
+            (spec.kind === 'features' ? images[detail.image] && detail.caption : detail.summary),
+          item,
+        )
+      }
+    }
+  }
+}
+const footer = editorial.footer
+check(images[footer.landscape], 'footer landscape')
+for (const link of footer.links)
+  check(valid.has(link.to) && icons[link.icon]?.length, 'footer / ' + link.to)
+for (const id of footer.information) check(ids.has(id), 'footer / ' + id)
+const { outputFiles } = await build({
+  entryPoints: ['src/main.ts', 'src/theme/boot.ts'],
+  outdir: 'dist',
+  format: 'iife',
+  target: 'es2022',
+  bundle: true,
+  write: false,
+  minify: true,
+  legalComments: 'inline',
+})
+const bundle = (name) =>
+  outputFiles.find((file) => file.path.endsWith(name + '.js')).text.replace(/<\/script/gi, '<\\/script')
+const js = 'const BOOK_ASSETS=' + JSON.stringify({ images, icons, titles }) + ';\n' + bundle('main')
+const notices = fs
+  .readdirSync('licenses')
+  .map((name) => read('licenses/' + name))
+  .join('\n\n')
+const html = read('src/index.html')
+  .replaceAll('@default-mode', site.theme)
+  .replace('@chrome', themes[site.theme].ui.ink)
+  .replace('/*BOOT*/', () => bundle('boot'))
+  .replace('/*PALETTES*/', () => paletteCss)
+  .replace('/*CSS*/', () =>
+    ['site', 'theme/ThemeSwitch', 'reader', 'chapters/Chapter', 'footer/Footer']
+      .map((key) => read('src/' + key + '.css'))
+      .join('\n'),
+  )
+  .replace('@terrain', uri('terrain.svg', 'image/svg+xml'))
+  .replace('@manrope', uri('manrope.woff2', 'font/woff2'))
+  .replace('@inter', uri('inter.woff2', 'font/woff2'))
+  .replace('/*APP*/', () => js.replace(/<\/script/gi, '<\\/script'))
+  .replace('/*LICENSES*/', () => notices.replaceAll('<', '&lt;'))
+fs.mkdirSync('dist', { recursive: true })
+fs.writeFileSync('dist/index.html', html)
+console.log(`Built dist/index.html (${(Buffer.byteLength(html) / 1048576).toFixed(2)} MiB)`)

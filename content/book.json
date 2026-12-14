@@ -1,0 +1,41 @@
+{
+  "order": ["home", "about", "work", "ideas", "life", "contact"],
+  "motion": { "openMs": 3870, "turnMs": 2280, "dragThreshold": 0.33, "parallax": 0.071 },
+  "chapters": {
+    "about": {
+      "cards": [
+        ["Building\nTeams", "alphanuity", "coast", "building"],
+        ["Public\nHealth", "registry", "laptop", "medical-cross"],
+        ["Medical\nImaging", "modulim", "light", "cpu"]
+      ]
+    },
+    "work": {
+      "cards": [
+        ["California\nRegistry", "registry", "laptop", "medical-cross"],
+        ["Modulim", "modulim", "light", "cpu"],
+        ["Alphanuity\nCorp", "alphanuity", "coast", "building"],
+        ["GAPR, Inc.", "gapr", "alpine", "code"]
+      ]
+    },
+    "ideas": {
+      "cards": [
+        ["AI-assisted\nDevelopment", "note-0", "laptop", "code"],
+        ["Modernizing\nLive Apps", "note-1", "light", "bulb"],
+        ["Medical\nImaging", "note-2", "alpine", "medical-cross"]
+      ]
+    },
+    "life": {
+      "photo": "coast",
+      "cards": [
+        ["Health &\nPerformance", "health", "run", "run"],
+        ["Travel &\nExploration", "travel", "coast", "plane-tilt"]
+      ]
+    },
+    "contact": {
+      "cards": [
+        ["Connect on\nLinkedIn", "profile", "laptop", "arrow-up-right"],
+        ["View\nRésumé", "resume", "alpine", "briefcase"]
+      ]
+    }
+  }
+}

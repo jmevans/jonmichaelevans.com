@@ -1,0 +1,86 @@
+import copy from '../content/editorial.json'
+import site from '../content/site.json'
+import book from '../content/book.json'
+
+export type Link = { to: string; text: string }
+export type Tile = { label: string; to: string; image: string; icon: string }
+export type Block = { type: string; text?: string; image?: string; alt?: string }
+export type Page = {
+  id: string
+  title: string
+  label: string
+  heading: string
+  eyebrow: string
+  actions: Link[]
+  visibility: string
+  lead?: string
+  text?: string
+  description: string
+  parent?: string
+  photo?: string
+  alt?: string
+  tiles?: Tile[]
+  blocks?: Block[]
+  notes?: { title: string; text: string; badge: string }[]
+}
+export const pages = Object.fromEntries(
+  site.pages.filter((p) => p.visibility !== 'draft').map((p) => [p.id, p]),
+) as Record<string, Page>
+const overrides: Record<string, { photo?: string; cards: string[][] }> = book.chapters
+export const chapters = book.order.map((id) => {
+  const p = pages[id],
+    custom = overrides[id]
+  return {
+    ...p,
+    photo: custom?.photo || p.photo || 'alpine',
+    tiles:
+      custom?.cards.map(([label, to, image, icon]) => ({ label, to, image, icon })) || p.tiles || [],
+  }
+})
+export type Chapter = (typeof chapters)[number]
+type Section = {
+  kind: 'projects' | 'notes' | 'story' | 'features'
+  title: string
+  items?: string[]
+  source?: string
+  more?: Link
+}
+type Intro = {
+  title: string
+  accent: string
+  photo: string
+  lead?: string
+  body?: string
+  actions?: Link[]
+  sections: Section[]
+}
+type Entry = { icon: string; summary?: string; caption?: string; image?: string }
+export const editorial = {
+  chapters: copy.chapters as Record<string, Intro>,
+  entries: copy.entries as Record<string, Entry>,
+  footer: copy.footer,
+}
+export const { profile, name, series } = site
+export const { motion } = book
+export const indexFor = (id: string) => chapters.findIndex((p) => p.id === id)
+export const two = (n: number) => String(n).padStart(2, '0')
+export type Lettering = { width: number; shapes: [number, number][][][] }
+declare const BOOK_ASSETS: {
+  images: Record<string, string>
+  icons: Record<string, string[]>
+  titles: Record<string, Lettering[]>
+}
+export const assets = BOOK_ASSETS
+export const pictures: Record<string, HTMLImageElement> = {}
+export async function loadPrints() {
+  await Promise.all([
+    document.fonts.load('800 30px Manrope'),
+    document.fonts.load('italic 900 60px Inter'),
+    ...Object.entries(assets.images).map(async ([key, src]) => {
+      const img = new Image()
+      img.src = src
+      await img.decode()
+      pictures[key] = img
+    }),
+  ])
+}

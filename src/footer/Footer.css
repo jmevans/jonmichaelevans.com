@@ -1,0 +1,199 @@
+#site-footer {
+  --sky: var(--footer-accent);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: var(--ink);
+  border-top: 1px solid var(--stroke);
+}
+#site-footer .foot-landscape,
+#site-footer::before {
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 35%;
+}
+#site-footer .foot-landscape {
+  opacity: var(--footer-opacity);
+  filter: var(--landscape-filter);
+}
+#site-footer::before {
+  content: '';
+  z-index: -1;
+  background:
+    linear-gradient(
+      0deg,
+      var(--ink) 1%,
+      color-mix(in srgb, var(--ink) 88%, transparent) 24%,
+      transparent 65%
+    ),
+    linear-gradient(
+      106deg,
+      color-mix(in srgb, var(--ink) 82%, transparent),
+      transparent 43%,
+      color-mix(in srgb, var(--ink) 84%, transparent) 89%
+    );
+}
+#site-footer .foot-main {
+  padding-block: clamp(54px, 5.8vw, 90px);
+  display: grid;
+  grid-template-columns: 1.8fr 1fr 0.6fr;
+  column-gap: clamp(40px, 7vw, 112px);
+}
+#site-footer .wordmark {
+  font-size: clamp(26px, 2.32vw, 36px);
+}
+.foot-intro p {
+  color: var(--secondary);
+  font-weight: 500;
+  font-size: clamp(16px, 1.17vw, 19px);
+  max-width: 30ch;
+  line-height: 1.65;
+  margin-top: 1.15em;
+}
+#site-footer h2 {
+  margin-bottom: 16px;
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  color: var(--sky);
+}
+.foot-index {
+  display: grid;
+  grid-template-rows: repeat(3, auto);
+  grid-auto-flow: column;
+  column-gap: clamp(20px, 4vw, 58px);
+  justify-content: start;
+  justify-items: start;
+}
+.foot-links {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.foot-index a,
+.foot-links :is(button, a) {
+  min-height: 40px;
+  display: inline-flex;
+  gap: 10px;
+  align-items: center;
+  font-size: clamp(16px, 1.24vw, 19px);
+  font-weight: 650;
+  letter-spacing: -0.018em;
+}
+.foot-links .symbol:last-child {
+  width: 1em;
+  opacity: 0.78;
+}
+.foot-index a[aria-current] {
+  color: var(--sky);
+}
+.foot-base {
+  color: var(--muted);
+  min-height: 84px;
+  display: flex;
+  align-items: center;
+  border-top: 1px solid var(--stroke);
+  gap: clamp(30px, 4.5vw, 90px);
+  padding: 16px 0 max(16px, env(safe-area-inset-bottom));
+  font-size: clamp(14px, 1.04vw, 16px);
+  font-weight: 550;
+}
+.foot-info {
+  display: flex;
+  gap: clamp(23px, 2.4vw, 39px);
+}
+.foot-base small {
+  font-size: inherit;
+}
+.foot-base button {
+  min-height: 44px;
+}
+#back-top {
+  margin-left: auto;
+  color: var(--text);
+  gap: 12px;
+  font-weight: 750;
+}
+#back-top:hover,
+#back-top svg {
+  color: var(--sky);
+}
+@media (max-width: 970px) {
+  #site-footer .foot-main {
+    column-gap: 5vw;
+    grid-template-columns: 1.6fr 1fr auto;
+  }
+  .foot-intro p {
+    max-width: 25ch;
+  }
+}
+@media (max-width: 740px) {
+  #site-footer .foot-main {
+    grid-template-columns: 1fr auto;
+    gap: 34px 20px;
+    padding-block: 46px 32px;
+  }
+  #site-footer .foot-landscape {
+    object-position: 67% center;
+  }
+  .foot-intro {
+    grid-column: 1/-1;
+  }
+  #site-footer .wordmark {
+    font-size: clamp(24px, 6.4vw, 30px);
+  }
+  .foot-intro p {
+    margin-top: 12px;
+    max-width: 32ch;
+  }
+  #site-footer h2 {
+    font-size: 11px;
+    margin-bottom: 10px;
+  }
+  .foot-index a,
+  .foot-links :is(button, a) {
+    min-height: 44px;
+    font-size: 15px;
+  }
+  .foot-base {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 8px 10px;
+    font-size: 13px;
+    padding-bottom: max(25px, env(safe-area-inset-bottom));
+  }
+  .foot-base small {
+    grid-row: 2;
+    grid-column: 1/-1;
+    font-size: 13px;
+  }
+  .foot-info {
+    gap: 18px;
+  }
+  #back-top {
+    gap: 5px;
+  }
+}
+@media (max-width: 364px) {
+  .foot-index {
+    column-gap: 15px;
+  }
+  .foot-links :is(button, a) {
+    gap: 6px;
+  }
+  #site-footer .foot-main {
+    column-gap: 14px;
+  }
+  .foot-index a,
+  .foot-links :is(button, a) {
+    font-size: 14px;
+  }
+  .foot-info {
+    gap: 11px;
+  }
+}

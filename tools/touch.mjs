@@ -1,0 +1,67 @@
+import { launch, url } from './browser.mjs'
+import assert from 'node:assert/strict'
+
+const browser = await launch()
+try {
+  const page = await browser.newPage({
+    viewport: { width: 390, height: 844 },
+    hasTouch: true,
+    isMobile: true,
+    offline: true,
+    deviceScaleFactor: 2,
+  })
+  const errors = []
+  page.on('pageerror', (e) => errors.push(e.message))
+  const session = await page.context().newCDPSession(page)
+  const finger = async (type, x, y) =>
+    session.send('Input.dispatchTouchEvent', {
+      type,
+      touchPoints: type === 'touchEnd' ? [] : [{ id: 1, x, y }],
+    })
+  async function stroke(x, y, dx, dy) {
+    await finger('touchStart', x, y)
+    for (let n = 1; n <= 5; n++) await finger('touchMove', x + (dx * n) / 5, y + (dy * n) / 5)
+    await finger('touchEnd')
+  }
+  page.setDefaultTimeout(65000)
+  await page.goto(url + '#home')
+  await page.waitForSelector('#loading', { state: 'hidden' })
+  const wait = (chapter) =>
+    page.waitForFunction(
+      (id) =>
+        document.querySelector('#navigation [aria-current]')?.dataset.to === id &&
+        document.querySelector('#stage').getAttribute('aria-busy') === 'false',
+      chapter,
+    )
+  await wait('home')
+  assert.ok(await page.locator('#stage canvas').isVisible())
+  if (process.env.BOOK_SHOTS)
+    await page.screenshot({ path: process.env.BOOK_SHOTS + '/home.png', scale: 'css' })
+  const initialMode = await page.locator('html').getAttribute('data-theme')
+  await page.locator('#theme-switch').tap()
+  assert.notEqual(await page.locator('html').getAttribute('data-theme'), initialMode)
+  await page.locator('#orbit').tap()
+  assert.equal(await page.locator('#orbit').getAttribute('aria-pressed'), 'true')
+  await stroke(96, 192, 178, 57)
+  await wait('home')
+  await page.locator('#orbit').tap()
+  await stroke(334, 203, -222, 0)
+  await wait('about')
+  await page.locator('#theme-switch').tap()
+  assert.equal(await page.locator('html').getAttribute('data-theme'), initialMode)
+  await page.locator('#companion .actions [data-to="journey"]').tap()
+  await page.waitForSelector('dialog[open]')
+  await page.locator('#close').tap()
+  await stroke(52, 208, 219, 0)
+  await wait('home')
+  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), true)
+  await page.locator('#site-footer [data-to="privacy"]').tap()
+  await page.waitForSelector('dialog[open]')
+  await page.locator('#close').tap()
+  await page.locator('#back-top').tap()
+  await page.waitForFunction(() => window.scrollY === 0)
+  assert.deepEqual(errors, [])
+  console.log('Touchscreen emulation passed for orbit, chapter gestures and the article reader')
+} finally {
+  await browser.close()
+}

@@ -1,0 +1,5 @@
+The topography texture by Steve Schoger comes from Hero Patterns.
+https://heropatterns.com/
+https://creativecommons.org/licenses/by/4.0/
+The artwork is rendered as a low-opacity decorative background with a gradient mask.
+The code that supplies the pattern is licensed under the MIT License (hero-patterns.txt).

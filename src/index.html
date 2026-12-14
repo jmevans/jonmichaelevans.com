@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en" data-default-theme="@default-mode" data-theme="@default-mode">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="@chrome">
+<meta name="robots" content="noindex">
+<title>Beyond the Work · Jon Michael Evans</title>
+<script>/*BOOT*/</script>
+<style>/*PALETTES*/
+/*CSS*/</style>
+</head>
+<body>
+<button id="skip-book" type="button">Skip to chapter content</button>
+<header id="masthead">
+<a class="wordmark" id="name" href="#home"></a>
+<nav aria-label="Book chapters" id="navigation"></nav>
+<div class="counter" aria-hidden="true"><span id="number">01</span> / <span id="count">06</span></div>
+<div id="tools">
+<button type="button" id="replay" title="Replay the opening" aria-label="Replay the opening">
+<svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1.3 7M4 4v6h6"/></svg>
+</button>
+<button id="read" type="button" title="Read this chapter" aria-label="Read this chapter">
+<svg viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></svg>
+</button>
+<button type="button" id="theme-switch" role="switch" aria-label="Light mode" aria-checked="false" title="Switch to light mode">
+<svg viewBox="0 0 24 24" aria-hidden="true" class="moon"><path d="M20.75 13.6A9 9 0 0 1 10.4 3.25 9 9 0 1 0 20.75 13.6Z"/></svg>
+<svg viewBox="0 0 24 24" aria-hidden="true" class="sun"><circle cx="12" cy="12" r="4.4"/><path d="M12 1.6V4m0 16v2.4M4.6 4.6l1.7 1.7m11.4 11.4 1.7 1.7M1.6 12H4m16 0h2.4M4.6 19.4l1.7-1.7M17.7 6.3l1.7-1.7"/></svg>
+</button>
+</div>
+</header>
+<main>
+<section id="stage" aria-label="Interactive pop-up book" aria-describedby="instructions">
+<canvas aria-hidden="true"></canvas>
+<div id="targets"></div>
+<div id="view-controls">
+<span id="gesture"><svg viewBox="0 0 32 16"><path d="m7 2-6 6 6 6M1 8h30m-6-6 6 6-6 6"/></svg><span>Drag to turn</span></span>
+<div id="deck">
+<button id="prev" type="button" title="Previous chapter" aria-label="Previous chapter">
+<svg viewBox="0 0 24 24"><path d="m10 5-7 7 7 7M3 12h18"/></svg>
+</button>
+<div id="dots"></div>
+<button id="next" type="button" title="Next chapter" aria-label="Next chapter">
+<svg viewBox="0 0 24 24"><path d="m14 5 7 7-7 7M21 12H3"/></svg>
+</button>
+</div>
+<div class="view-options">
+<button type="button" id="orbit" aria-pressed="false" title="Orbit view · drag the scene to look around">
+<svg viewBox="0 0 24 24"><path d="m12 2 8.7 5v10L12 22l-8.7-5V7zM12 22V12m-8.7-5 8.7 5 8.7-5M8 4.3l8.4 5v4.4"/></svg>
+<span>Orbit view</span></button>
+<button type="button" id="to-chapter" aria-label="Scroll to chapter content" title="Scroll to chapter content">
+<svg viewBox="0 0 24 24"><path d="M12 4v16m-7-7 7 7 7-7"/></svg>
+</button>
+</div>
+</div>
+<div id="loading" aria-live="polite">Opening the book…</div>
+</section>
+<section id="companion" tabindex="-1" aria-labelledby="chapter-title"></section>
+<p id="instructions" class="sr">Drag left or right to turn a page, or use the arrow keys. Choose Orbit view and drag to look around. Use the book button to read a chapter as text. Press Escape to skip a transition.</p>
+<div id="live" aria-live="polite" class="sr"></div>
+</main>
+<footer id="site-footer"></footer>
+<dialog aria-labelledby="article-title">
+<div class="dialog-top"><span id="section"></span><button id="close" type="button" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></svg></button></div>
+<article></article>
+</dialog>
+<noscript>Enable JavaScript to open this interactive book.</noscript>
+<template>/*LICENSES*/</template>
+<script>/*APP*/</script>
+</body></html>

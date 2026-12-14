@@ -1,0 +1,102 @@
+{
+  "chapters": {
+    "home": {
+      "title": "Hi, I’m",
+      "accent": "Jon.",
+      "lead": "I’m a software engineer, solution architect and the founder of Alphanuity.",
+      "body": "I’ve led teams in the U.S. and Vietnam, building everything from medical imaging software to the applications behind California’s immunization registry.",
+      "photo": "portrait-room",
+      "actions": [
+        { "text": "Get to know me", "to": "about" },
+        { "text": "View résumé", "to": "resume" }
+      ],
+      "sections": [
+        { "kind": "projects", "title": "Selected work", "items": ["registry", "modulim", "alphanuity"], "more": { "text": "All work", "to": "work" } },
+        { "kind": "features", "title": "Beyond the work", "items": ["health", "travel"], "more": { "text": "Explore life", "to": "life" } }
+      ]
+    },
+    "about": {
+      "title": "From code",
+      "accent": "to teams.",
+      "photo": "portrait-street",
+      "sections": [
+        { "kind": "story", "title": "How I got here", "source": "journey" }
+      ]
+    },
+    "work": {
+      "title": "What I’ve",
+      "accent": "built.",
+      "body": "Some projects start with a new idea. Others start with a system people already depend on, where even a small change takes careful planning.",
+      "photo": "laptop",
+      "actions": [{ "text": "View résumé", "to": "resume" }, { "text": "Get in touch", "to": "contact" }],
+      "sections": [
+        { "kind": "projects", "title": "Projects & ventures", "items": ["registry", "modulim", "alphanuity", "gapr"] }
+      ]
+    },
+    "ideas": {
+      "title": "Field",
+      "accent": "notes.",
+      "lead": "A few questions I’m working through about building and maintaining software.",
+      "body": "What can a team learn from an AI prototype? Where do you start when you need to replace an application people use every day?",
+      "photo": "light",
+      "sections": [
+        { "kind": "notes", "title": "From my notebook", "source": "ideas" }
+      ]
+    },
+    "life": {
+      "title": "Off the",
+      "accent": "clock.",
+      "lead": "Most weeks, I divide my training between lifting weights and running.",
+      "body": "I’m figuring out how to balance the two and leave enough time for recovery. I’m also collecting ideas for where to go next.",
+      "photo": "ridgeline",
+      "sections": [
+        { "kind": "features", "title": "Interests", "items": ["health", "travel"] }
+      ]
+    },
+    "contact": {
+      "title": "Let’s",
+      "accent": "talk.",
+      "photo": "portrait-room",
+      "body": "If you’re reaching out about a project, tell me who will use it and what’s getting in their way.",
+      "actions": [{ "text": "Connect on LinkedIn", "to": "profile" }, { "text": "View résumé", "to": "resume" }],
+      "sections": []
+    }
+  },
+  "entries": {
+    "registry": {
+      "icon": "medical-cross",
+      "summary": "I led the engineering team behind five statewide public health applications."
+    },
+    "modulim": {
+      "icon": "cpu",
+      "summary": "I built the software that connects a medical imaging device to a clinical archive."
+    },
+    "alphanuity": {
+      "icon": "building",
+      "summary": "I founded Alphanuity in 2011 and helped set up our engineering team in Vietnam."
+    },
+    "gapr": {
+      "icon": "code",
+      "summary": "I’m a co-inventor on a project exploring how a soft knee support moves as the knee bends."
+    },
+    "health": {
+      "image": "run",
+      "icon": "run",
+      "caption": "Training journal"
+    },
+    "travel": {
+      "image": "coast",
+      "icon": "plane-tilt",
+      "caption": "A visual study"
+    }
+  },
+  "footer": {
+    "strapline": "Software engineering, healthcare and life beyond the screen.",
+    "landscape": "alpine",
+    "links": [
+      { "text": "LinkedIn", "to": "profile", "icon": "brand-linkedin" },
+      { "text": "Résumé", "to": "resume", "icon": "file-text" }
+    ],
+    "information": ["privacy", "accessibility"]
+  }
+}

@@ -1,0 +1,181 @@
+import assert from 'node:assert/strict'
+import { launch, url } from './browser.mjs'
+const browser = await launch(),
+  errors = []
+async function setup(options = {}, fragment = '', disable = false) {
+  const p = await browser.newPage({ offline: true, viewport: { width: 1152, height: 648 }, ...options })
+  p.setDefaultTimeout(60000)
+  p.on('pageerror', (e) => errors.push(e.message))
+  p.on('console', (m) => {
+    if (m.type() === 'error') errors.push(m.text().slice(0, 180))
+  })
+  p.on('request', (r) => {
+    if (/^https?:/.test(r.url())) errors.push('Unexpected network request')
+  })
+  if (disable)
+    await p.addInitScript(() => {
+      const get = HTMLCanvasElement.prototype.getContext
+      HTMLCanvasElement.prototype.getContext = function (type, ...args) {
+        return type === 'webgl2' ? null : get.call(this, type, ...args)
+      }
+    })
+  await p.goto(url + fragment)
+  await p.waitForSelector('#loading', { state: 'hidden' })
+  assert.equal(await p.locator('body').evaluate((el) => el.classList.contains('no-3d')), disable)
+  return p
+}
+async function at(p, id) {
+  await p.waitForFunction(
+    (id) =>
+      document.querySelector('#navigation [aria-current]')?.dataset.to === id &&
+      document.querySelector('#stage').getAttribute('aria-busy') === 'false' &&
+      document.title.includes(' · '),
+    id,
+  )
+  assert.equal(await p.locator('#navigation [aria-current]').count(), 1)
+  assert.equal(await p.locator('#footer-chapters [aria-current]').getAttribute('data-to'), id)
+  assert.equal(await p.locator('#companion').getAttribute('data-chapter'), id)
+  assert.ok(await p.locator('#chapter-title').isVisible())
+  assert.ok(await p.locator('#site-footer').isVisible())
+  assert.equal(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), true)
+}
+async function drag(p, x1, x2, via) {
+  const area = await p.locator('#stage').boundingBox()
+  const x = (v) => area.x + area.width * v,
+    y = area.y + area.height * 0.53
+  await p.mouse.move(x(x1), y)
+  await p.mouse.down()
+  if (via) await p.mouse.move(x(via), y, { steps: 3 })
+  await p.mouse.move(x(x2), y, { steps: 4 })
+  await p.mouse.up()
+}
+async function article(p, sel, expected) {
+  await p.locator(sel).click()
+  await p.waitForSelector('dialog[open]')
+  assert.match(await p.locator('article h1').innerText(), expected)
+  await p.keyboard.press('Escape')
+  await p.waitForSelector('dialog', { state: 'hidden' })
+}
+try {
+  const p = await setup()
+  await at(p, 'home')
+  assert.equal(await p.locator('#targets button').count(), 6)
+  await p.locator('#orbit').click()
+  assert.equal(await p.locator('#orbit').getAttribute('aria-pressed'), 'true')
+  const initialMode = await p.locator('html').getAttribute('data-theme')
+  const otherMode = initialMode === 'dark' ? 'light' : 'dark'
+  await p.locator('#theme-switch').click()
+  assert.equal(await p.locator('html').getAttribute('data-theme'), otherMode)
+  assert.equal(await p.locator('#orbit').getAttribute('aria-pressed'), 'true')
+  await drag(p, 0.71, 0.28)
+  await at(p, 'home')
+  await p.keyboard.press('ArrowUp')
+  await p.keyboard.press('ArrowLeft')
+  await at(p, 'home')
+  await p.keyboard.press('Escape')
+  assert.equal(await p.locator('#orbit').getAttribute('aria-pressed'), 'false')
+  console.log('Orbit mode, drag, keyboard pan and reset passed')
+  await p.locator('#targets [data-to="about"]').click()
+  await at(p, 'about')
+  assert.equal(await p.locator('html').getAttribute('data-theme'), otherMode)
+  await p.locator('#theme-switch').click()
+  await at(p, 'about')
+  assert.equal(await p.locator('html').getAttribute('data-theme'), initialMode)
+  await article(p, '#targets [data-to="journey"]', /writing code/i)
+  await article(p, '#targets [data-to="resume"]', /Jon Michael Evans/i)
+  await p.keyboard.press('ArrowLeft')
+  await at(p, 'home')
+  console.log('Opening, live targets, reader and keyboard return passed')
+  await drag(p, 0.84, 0.27)
+  await at(p, 'about')
+  await drag(p, 0.22, 0.28, 0.72)
+  await at(p, 'about')
+  await drag(p, 0.18, 0.63)
+  await at(p, 'home')
+  console.log('Forward, cancelled and reverse drags passed')
+  await p.locator('#next').click()
+  await at(p, 'about')
+  await p.goBack()
+  await at(p, 'home')
+  await p.goForward()
+  await at(p, 'about')
+  await p.locator('#prev').click()
+  await at(p, 'home')
+  await article(p, '#targets [data-to="travel"]', /Travel/i)
+  await p.locator('#replay').click()
+  await p.waitForSelector('#stage[aria-busy="true"]')
+  await p.keyboard.press('Escape')
+  await at(p, 'home')
+  await p.emulateMedia({ reducedMotion: 'reduce' })
+  for (const [id, detail, title] of [
+    ['work', 'modulim', /Modulim/i],
+    ['ideas', 'note-1', /Modernizing/i],
+    ['life', 'health', /Health/i],
+    ['contact', 'resume', /Jon Michael Evans/i],
+  ]) {
+    await p.locator('#dots [data-to="' + id + '"]').click()
+    await at(p, id)
+    await p.locator('#theme-switch').click()
+    await at(p, id)
+    await article(p, '#targets [data-to="' + detail + '"]', title)
+  }
+  console.log('History, skip control, all chapters, modal articles and reduced motion passed')
+  await p.locator('#footer-chapters [data-to="home"]').click()
+  await at(p, 'home')
+  await p.locator('#to-chapter').click()
+  assert.equal(await p.evaluate(() => document.activeElement.id), 'companion')
+  assert.ok(
+    await p.evaluate(
+      () =>
+        Math.abs(
+          document.querySelector('#companion').getBoundingClientRect().top -
+            document.querySelector('#masthead').offsetHeight,
+        ) < 2,
+    ),
+  )
+  await article(p, '.project-row[data-to="registry"]', /California Immunization Registry/i)
+  await article(p, '.feature-link[data-to="travel"]', /Travel/i)
+  await p.locator('.section-more[data-to="work"]').click()
+  await at(p, 'work')
+  assert.equal(await p.locator('.project-row').count(), 4)
+  assert.ok(await p.evaluate(() => scrollY > 0))
+  await p.goBack()
+  await at(p, 'home')
+  await article(p, '#site-footer [data-to="privacy"]', /Privacy/i)
+  await article(p, '#site-footer [data-to="accessibility"]', /Accessibility/i)
+  await article(p, '#site-footer [data-to="resume"]', /Jon Michael Evans/i)
+  assert.match(
+    await p.locator('#site-footer a[target="_blank"]').getAttribute('href'),
+    /^https:\/\/www\.linkedin\.com\/in\//,
+  )
+  await p.locator('#back-top').click()
+  assert.equal(await p.evaluate(() => window.scrollY), 0)
+  assert.equal(await p.evaluate(() => document.activeElement.id), 'name')
+  console.log('Desktop content links, history, footer, reading and back to top passed')
+  await p.setViewportSize({ width: 390, height: 844 })
+  await p.locator('#orbit').click()
+  await p.locator('#orbit').click()
+  await p.locator('#navigation [data-to="home"]').click()
+  await at(p, 'home')
+  await p.locator('#companion [data-to="about"]').first().click()
+  await at(p, 'about')
+  await article(p, '#companion .actions [data-to="journey"]', /writing code/i)
+  await p.locator('#read').click()
+  assert.match(await p.locator('dialog article').textContent(), /Vietnam/)
+  await p.keyboard.press('Escape')
+  await p.close()
+  console.log('Mobile layout and text reader passed')
+  const fallback = await setup({ viewport: { width: 320, height: 620 } }, '#work', true)
+  await at(fallback, 'work')
+  await article(fallback, '#companion [data-to="registry"]', /Immunization/i)
+  await fallback.locator('#footer-chapters [data-to="ideas"]').click()
+  await at(fallback, 'ideas')
+  await article(fallback, '.note-row[data-to="note-1"]', /Modernizing/i)
+  await fallback.locator('#navigation [data-to="life"]').click()
+  await at(fallback, 'life')
+  assert.deepEqual(errors, [])
+  console.log('Direct URL, WebGL fallback and offline checks passed')
+} finally {
+  if (errors.length) console.error(errors)
+  await browser.close()
+}

@@ -1,0 +1,158 @@
+dialog {
+  background: var(--surface);
+  color: var(--text);
+  max-width: min(685px, 92vw);
+  width: 100%;
+  padding: 0;
+  border: 1px solid var(--stroke);
+  border-top: 2px solid var(--sky);
+  border-radius: 7px;
+  max-height: 88svh;
+  overscroll-behavior: contain;
+  box-shadow: 0 25px 85px var(--shadow);
+}
+dialog::backdrop {
+  background: var(--backdrop);
+  backdrop-filter: blur(8px);
+}
+.dialog-top {
+  position: sticky;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--surface);
+  z-index: 1;
+  padding: 8px clamp(20px, 4vw, 40px);
+  border-bottom: 1px solid var(--stroke);
+  color: var(--sky);
+  font-weight: 800;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  font-size: 13px;
+}
+.dialog-top button {
+  width: 42px;
+  height: 42px;
+  color: var(--text);
+  font-size: 20px;
+}
+dialog article {
+  margin: auto;
+  padding: clamp(22px, 4vw, 42px);
+}
+dialog article h1 {
+  font:
+    italic 900 clamp(30px, 7.1vw, 47px) / 1.02 Inter,
+    sans-serif;
+  letter-spacing: -0.05em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+dialog article p,
+dialog article li {
+  font-size: clamp(16px, 2.84vw, 18px);
+  line-height: 1.63;
+  color: var(--muted);
+  margin: 1em 0;
+}
+dialog article h2,
+dialog article h3 {
+  letter-spacing: -0.03em;
+  margin-top: 1.3em;
+}
+dialog article .lead {
+  color: var(--text);
+}
+dialog article .meta {
+  font-size: 14px;
+  color: var(--muted);
+}
+dialog article figure {
+  margin: 23px 0;
+}
+dialog article img {
+  width: 100%;
+  max-height: 48vh;
+  object-fit: cover;
+  border-radius: 6px;
+}
+dialog article figcaption {
+  font-size: 14px;
+  color: var(--muted);
+}
+.photos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin: 25px 0 5px;
+}
+.photos > * {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  justify-content: flex-start;
+  align-items: flex-end;
+  background: #101010;
+  color: white;
+  min-height: clamp(108px, 31vw, 155px);
+  text-align: left;
+  padding: 13px;
+  border-radius: 5px;
+  border: 1px solid var(--stroke);
+  font-size: clamp(14px, 3.6vw, 18px);
+  font-weight: 800;
+  white-space: pre-line;
+  line-height: 1.18;
+  overflow: hidden;
+}
+.photos img,
+.photos > *:before {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  object-fit: cover;
+  z-index: -2;
+}
+.photos > *:before {
+  content: '';
+  z-index: -1;
+  background: linear-gradient(#0000000f, #00000060 36%, #000000f7);
+}
+.photos > :hover {
+  color: var(--photo-accent);
+}
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+dialog .actions {
+  margin-top: 30px;
+}
+dialog .actions > *:after {
+  content: '→';
+}
+dialog .actions a[target]:after {
+  content: '↗';
+}
+dialog .dialog-top button:hover {
+  color: var(--sky);
+}
+dialog article .lead {
+  font-size: clamp(18px, 2.1vw, 21px);
+  line-height: 1.5;
+}
+dialog article .meta {
+  color: var(--sky);
+  font-weight: 700;
+}
+dialog article :last-child {
+  margin-bottom: 0;
+}
+dialog article ul {
+  padding-left: 1.2em;
+}
+dialog article li::marker {
+  color: var(--sky);
+}

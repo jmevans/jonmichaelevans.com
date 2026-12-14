@@ -1,0 +1,796 @@
+{
+  "version": 1,
+  "name": "Jon Michael Evans",
+  "origin": "https://jonmichaelevans.com",
+  "profile": "https://www.linkedin.com/in/jon-michael-evans/",
+  "theme": "dark",
+  "series": "Beyond the Work",
+  "deck": "A look at the interests, routines, and experiences\nthat shape how I think, create, and lead.",
+  "motion": {
+    "effect": "rise",
+    "duration": 300,
+    "distance": 14,
+    "easing": "out",
+    "hover": true
+  },
+  "navigation": [
+    "home",
+    "about",
+    "work",
+    "ideas",
+    "life",
+    "contact"
+  ],
+  "pages": [
+    {
+      "id": "home",
+      "layout": "home",
+      "label": "Home",
+      "path": "/",
+      "title": "Beyond the Work",
+      "description": "Builder. Problem-Solver. Curious Explorer. Explore the work, ideas and interests of Jon Michael Evans.",
+      "visibility": "public",
+      "aliases": [],
+      "motion": {
+        "effect": "inherit",
+        "duration": 0
+      },
+      "heading": "Builder.\nProblem-Solver.\nCurious Explorer.",
+      "photo": "jon",
+      "alt": "Illustrated portrait of Jon Michael Evans in sunglasses and an olive jacket.",
+      "leftPhoto": "alpine",
+      "rightPhoto": "ridgeline",
+      "tiles": [
+        {
+          "label": "Work &\nProjects",
+          "to": "work",
+          "image": "laptop",
+          "icon": "device-laptop"
+        },
+        {
+          "label": "Health &\nPerformance",
+          "to": "health",
+          "image": "run",
+          "icon": "run"
+        },
+        {
+          "label": "Travel &\nExploration",
+          "to": "travel",
+          "image": "coast",
+          "icon": "plane-tilt"
+        },
+        {
+          "label": "Ideas &\nExperiments",
+          "to": "ideas",
+          "image": "light",
+          "icon": "bulb"
+        }
+      ],
+      "eyebrow": "Technology / Healthcare / People / Design / Life",
+      "lead": "I build things, solve complex problems, and stay curious about what’s next — in technology, healthcare, and in life.",
+      "actions": [
+        {
+          "text": "Get to Know Me",
+          "to": "about"
+        },
+        {
+          "text": "See My Work",
+          "to": "work"
+        }
+      ]
+    },
+    {
+      "id": "about",
+      "layout": "about",
+      "label": "About",
+      "path": "/about",
+      "title": "About",
+      "description": "Meet Jon Michael Evans, a software engineer, solution architect and entrepreneur working across technology and healthcare.",
+      "visibility": "public",
+      "aliases": [],
+      "motion": {
+        "effect": "inherit",
+        "duration": 0
+      },
+      "eyebrow": "About / Jon Michael Evans",
+      "heading": "The person\nbehind the work.",
+      "photo": "portrait-room",
+      "alt": "Jon Michael Evans in a navy blazer and white shirt.",
+      "lead": "I’m Jon. I started out writing software. These days I’m just as likely to be talking through a problem with a client as I am to be working on the code.",
+      "text": "Through Alphanuity, I’ve built engineering teams in the U.S. and Vietnam and worked on everything from medical imaging to California’s immunization registry.",
+      "actions": [
+        {
+          "text": "My journey",
+          "to": "journey"
+        },
+        {
+          "text": "View résumé",
+          "to": "resume"
+        }
+      ]
+    },
+    {
+      "id": "work",
+      "layout": "work",
+      "label": "Work",
+      "path": "/work",
+      "title": "Work & Projects",
+      "description": "Selected ventures and projects in public health, software engineering and medical device technology.",
+      "visibility": "public",
+      "aliases": [],
+      "motion": {
+        "effect": "inherit",
+        "duration": 0
+      },
+      "eyebrow": "Work / Projects & ventures",
+      "heading": "Ideas into\nreal-world\nsolutions.",
+      "photo": "laptop",
+      "alt": "",
+      "lead": "I build software, lead engineering teams and work with people who know the problem firsthand.",
+      "actions": []
+    },
+    {
+      "id": "ideas",
+      "layout": "ideas",
+      "label": "Ideas",
+      "path": "/ideas",
+      "title": "Ideas",
+      "description": "Draft questions on software engineering, artificial intelligence and medical image integration.",
+      "visibility": "unlisted",
+      "aliases": [],
+      "motion": {
+        "effect": "inherit",
+        "duration": 0
+      },
+      "eyebrow": "Ideas / Notes & experiments",
+      "heading": "Always asking\nwhat’s next.",
+      "photo": "light",
+      "alt": "",
+      "lead": "Open questions from software and healthcare.",
+      "notes": [
+        {
+          "title": "AI-assisted development",
+          "text": "If a team can try a coding assistant but can’t share the production codebase, what can it learn from a small, isolated prototype? A useful comparison would track what survives review, what needs rewriting and which tests catch the difference.",
+          "badge": "Draft"
+        },
+        {
+          "title": "Modernizing a live application",
+          "text": "Before replacing a part of an application, trace a single task through the old system. What does the user expect to see? Which other systems depend on that result? Those answers give the team a first set of tests for the replacement.",
+          "badge": "Draft"
+        },
+        {
+          "title": "Medical image integration",
+          "text": "A successful transfer only answers one question. Can the person who needs the image find it in the right place? Follow a sample image from acquisition to archive, then work backward from the point where someone would notice a missing study.",
+          "badge": "Draft"
+        }
+      ],
+      "actions": []
+    },
+    {
+      "id": "life",
+      "layout": "life",
+      "label": "Life",
+      "path": "/life",
+      "title": "Life",
+      "description": "Beyond the work, a look at health, performance and exploration.",
+      "visibility": "public",
+      "aliases": [],
+      "motion": {
+        "effect": "inherit",
+        "duration": 0
+      },
+      "eyebrow": "Life / Out of office",
+      "heading": "Beyond\nthe work.",
+      "caption": "Concept photography",
+      "actions": []
+    },
+    {
+      "id": "contact",
+      "layout": "contact",
+      "label": "Contact",
+      "path": "/contact",
+      "title": "Contact",
+      "description": "Connect with Jon Michael Evans on LinkedIn about collaborations, opportunities or personal introductions.",
+      "visibility": "public",
+      "aliases": [],
+      "motion": {
+        "effect": "inherit",
+        "duration": 0
+      },
+      "eyebrow": "Contact / Get in touch",
+      "heading": "Good things\nbegin with\na conversation.",
+      "photo": "portrait-street",
+      "alt": "Jon walking outdoors in an olive jacket and sunglasses.",
+      "lead": "Have a project in mind, an opportunity to share, or just want to catch up? You can reach me on LinkedIn.",
+      "actions": [
+        {
+          "text": "Connect on LinkedIn",
+          "to": "profile"
+        }
+      ]
+    },
+    {
+      "id": "journey",
+      "layout": "article",
+      "label": "My journey",
+      "path": "/about/journey",
+      "title": "My journey",
+      "description": "From software development and consulting to running a company and leading engineering teams.",
+      "visibility": "public",
+      "aliases": [],
+      "motion": {
+        "effect": "inherit",
+        "duration": 0
+      },
+      "parent": "about",
+      "heading": "From writing code to building teams.",
+      "eyebrow": "About / My journey",
+      "wide": false,
+      "blocks": [
+        {
+          "type": "lead",
+          "text": "At Avanade I worked as a software developer. At Neudesic I became a principal consultant. At Alphanuity I took on both sides of a project, from scoping the work with a client to getting the software into people’s hands."
+        },
+        {
+          "type": "h2",
+          "text": "Starting a company"
+        },
+        {
+          "type": "text",
+          "text": "In 2011 I started Alphanuity. Building a team meant finding people who could work well together across time zones. I helped set up operations in Vietnam, hired engineers and worked with local partners."
+        },
+        {
+          "type": "h2",
+          "text": "Working in healthcare"
+        },
+        {
+          "type": "text",
+          "text": "At Modulim, I worked on getting images from a medical device into a clinical archive. Later, on California’s immunization registry, I led engineers working on the applications behind a statewide public service."
+        },
+        {
+          "type": "h2",
+          "text": "How I work"
+        },
+        {
+          "type": "text",
+          "text": "I start with the person using the software. What do they need to do, and where do they get stuck? I stay close to the implementation so I can help the team work through the details behind those answers."
+        }
+      ],
+      "actions": [
+        {
+          "text": "View résumé",
+          "to": "resume"
+        }
+      ]
+    },
+    {
+      "id": "resume",
+      "layout": "article",
+      "label": "Résumé",
+      "path": "/about/resume",
+      "title": "Résumé",
+      "description": "Selected engineering, leadership and solution architecture experience.",
+      "visibility": "public",
+      "aliases": [],
+      "motion": {
+        "effect": "inherit",
+        "duration": 0
+      },
+      "parent": "about",
+      "heading": "Jon Michael Evans",
+      "eyebrow": "Résumé / Selected experience",
+      "wide": false,
+      "blocks": [
+        {
+          "type": "lead",
+          "text": "Software engineering, solution architecture and technical leadership"
+        },
+        {
+          "type": "print",
+          "text": "Print or save as PDF"
+        },
+        {
+          "type": "h2",
+          "text": "Alphanuity Corp"
+        },
+        {
+          "type": "text",
+          "text": "**Owner and solution architect · Since 2011**"
+        },
+        {
+          "type": "text",
+          "text": "Lead technical discovery, scope projects, assemble and manage engineering teams, design systems and contribute to implementation. Established operations in Vietnam."
+        },
+        {
+          "type": "h3",
+          "text": "Selected client engagements"
+        },
+        {
+          "type": "list",
+          "text": "**California Department of Public Health, 2024–2026.** Led technical strategy and delivery across five California Immunization Registry applications. Worked on cloud architecture, identity, observability and AI-assisted development practices.\n**National Association of Realtors, 2023–2024.** Led a mobile modernization engagement to move iOS and Android applications from Xamarin to Flutter.\n**Modulim, 2019–2023.** Designed medical device software architecture and built middleware connecting imaging software to the Ambra Health archive."
+        },
+        {
+          "type": "h2",
+          "text": "GAPR, Inc."
+        },
+        {
+          "type": "text",
+          "text": "Co-inventor and lead technologist on an early-stage knee brace research project."
+        },
+        {
+          "type": "h2",
+          "text": "Earlier roles"
+        },
+        {
+          "type": "text",
+          "text": "Principal Consultant, Neudesic\nSolution Developer, Avanade"
+        },
+        {
+          "type": "h2",
+          "text": "Technical background"
+        },
+        {
+          "type": "text",
+          "text": "C#, .NET, Angular, SQL Server, Azure, API design, application modernization and medical imaging integration."
+        },
+        {
+          "type": "profile",
+          "text": "LinkedIn"
+        }
+      ],
+      "actions": []
+    },
+    {
+      "id": "registry",
+      "layout": "project",
+      "label": "California Immunization Registry",
+      "path": "/work/public-health",
+      "title": "California Immunization Registry",
+      "description": "California Immunization Registry — selected public health work by Jon Michael Evans.",
+      "visibility": "public",
+      "aliases": [],
+      "motion": {
+        "effect": "inherit",
+        "duration": 0
+      },
+      "parent": "work",
+      "category": "Public health",
+      "heading": "California Immunization Registry",
+      "eyebrow": "Work / Public health",
+      "wide": false,
+      "blocks": [
+        {
+          "type": "meta",
+          "text": "California Department of Public Health · 2024–2026"
+        },
+        {
+          "type": "lead",
+          "text": "Before physicians can issue a medical exemption, they need to register. If the identity check fails, they can’t complete that first step."
+        },
+        {
+          "type": "h2",
+          "text": "My role"
+        },
+        {
+          "type": "text",
+          "text": "Through Alphanuity, I led engineering strategy and delivery across five statewide public health applications. I also worked directly on the architecture of the Azure-hosted services behind them."
+        },
+        {
+          "type": "h2",
+          "text": "At the point of sign-up"
+        },
+        {
+          "type": "text",
+          "text": "The registration process depended on an outside identity service. I worked with the provider and the team to coordinate planned changes and establish who to contact when the service was unavailable. During a production interruption we used that relationship to work through the issue together."
+        },
+        {
+          "type": "h2",
+          "text": "Inside the engineering team"
+        },
+        {
+          "type": "text",
+          "text": "The applications used Angular, .NET APIs and SQL Server. I helped the team evaluate AI-assisted development within the department’s restrictions. Work included isolated prototypes, code review and automated tests before integration."
+        }
+      ],
+      "actions": []
+    },
+    {
+      "id": "modulim",
+      "layout": "project",
+      "label": "Modulim",
+      "path": "/work/medical-imaging",
+      "title": "Modulim",
+      "description": "Modulim — selected medical imaging work by Jon Michael Evans.",
+      "visibility": "public",
+      "aliases": [],
+      "motion": {
+        "effect": "inherit",
+        "duration": 0
+      },
+      "parent": "work",
+      "category": "Medical imaging",
+      "heading": "Modulim",
+      "eyebrow": "Work / Medical imaging",
+      "wide": false,
+      "blocks": [
+        {
+          "type": "meta",
+          "text": "Medical device software · 2019–2023"
+        },
+        {
+          "type": "lead",
+          "text": "A device captures an image. The next person who needs it may be working in a different application altogether."
+        },
+        {
+          "type": "h2",
+          "text": "The handoff"
+        },
+        {
+          "type": "text",
+          "text": "Medical teams use a picture archiving and communication system, or PACS, to store and retrieve images. For Modulim, the integration challenge was getting images from the device software into that archive."
+        },
+        {
+          "type": "h2",
+          "text": "My contribution"
+        },
+        {
+          "type": "text",
+          "text": "Working through Alphanuity, I designed changes to the software architecture and built the middleware that connected Modulim’s imaging system to Ambra Health PACS."
+        },
+        {
+          "type": "h2",
+          "text": "Supporting the software"
+        },
+        {
+          "type": "text",
+          "text": "I also helped introduce Application Insights. This gave the support team a way to investigate what happened inside the application when a user reported a problem."
+        }
+      ],
+      "actions": []
+    },
+    {
+      "id": "alphanuity",
+      "layout": "project",
+      "label": "Alphanuity Corp",
+      "path": "/work/alphanuity",
+      "title": "Alphanuity Corp",
+      "description": "Alphanuity Corp — selected software & consulting work by Jon Michael Evans.",
+      "visibility": "public",
+      "aliases": [],
+      "motion": {
+        "effect": "inherit",
+        "duration": 0
+      },
+      "parent": "work",
+      "category": "Software & consulting",
+      "heading": "Alphanuity Corp",
+      "eyebrow": "Work / Software & consulting",
+      "wide": false,
+      "blocks": [
+        {
+          "type": "meta",
+          "text": "Software consulting · Founded in 2011"
+        },
+        {
+          "type": "lead",
+          "text": "Owning a software company has meant working on a project long before the first line of code and staying involved after release."
+        },
+        {
+          "type": "h2",
+          "text": "What I do"
+        },
+        {
+          "type": "text",
+          "text": "I meet with clients, define the scope, work out the budget and bring the engineering team together. My technical work includes system design, implementation and code review."
+        },
+        {
+          "type": "h2",
+          "text": "Building across borders"
+        },
+        {
+          "type": "text",
+          "text": "I established an operation in Vietnam, hired engineers and developed partnerships there. Our teams worked across locations on client projects."
+        },
+        {
+          "type": "h2",
+          "text": "Where that work led"
+        },
+        {
+          "type": "text",
+          "text": "Alphanuity’s client work spans real estate, healthcare and public services. My own assignments have included a mobile migration from Xamarin to Flutter, medical image integration and applications for California’s immunization registry."
+        }
+      ],
+      "actions": []
+    },
+    {
+      "id": "gapr",
+      "layout": "project",
+      "label": "GAPR, Inc.",
+      "path": "/work/gapr",
+      "title": "GAPR, Inc.",
+      "description": "GAPR, Inc. — selected medical device research work by Jon Michael Evans.",
+      "visibility": "public",
+      "aliases": [],
+      "motion": {
+        "effect": "inherit",
+        "duration": 0
+      },
+      "parent": "work",
+      "category": "Medical device research",
+      "heading": "GAPR, Inc.",
+      "eyebrow": "Work / Medical device research",
+      "wide": false,
+      "blocks": [
+        {
+          "type": "meta",
+          "text": "Medical device research · Early concept"
+        },
+        {
+          "type": "lead",
+          "text": "I’m a co-inventor and lead technologist on GAPR’s Intelligent Unloading Knee Brace project."
+        },
+        {
+          "type": "h2",
+          "text": "The concept"
+        },
+        {
+          "type": "text",
+          "text": "The patent-pending design uses a soft support with a roller behind the knee. The team is exploring how that structure behaves as the knee bends."
+        },
+        {
+          "type": "h2",
+          "text": "What the research can tell us"
+        },
+        {
+          "type": "text",
+          "text": "Early bench work examines mechanical behavior under controlled conditions. It does not establish a clinical benefit."
+        }
+      ],
+      "actions": []
+    },
+    {
+      "id": "health",
+      "layout": "article",
+      "label": "Health & performance",
+      "path": "/life/health",
+      "title": "Health & performance",
+      "description": "Draft personal note about running and strength training.",
+      "visibility": "unlisted",
+      "aliases": [],
+      "motion": {
+        "effect": "inherit",
+        "duration": 0
+      },
+      "parent": "life",
+      "heading": "Health & performance",
+      "eyebrow": "Life / Personal draft",
+      "wide": true,
+      "blocks": [
+        {
+          "type": "photo",
+          "image": "run",
+          "alt": "Concept image of a runner on a sunlit trail.",
+          "text": "Concept photography"
+        },
+        {
+          "type": "h2",
+          "text": "Running and strength training"
+        },
+        {
+          "type": "lead",
+          "text": "I split my training between lifting weights and running. On days I don’t run, I walk."
+        },
+        {
+          "type": "text",
+          "text": "One question I keep coming back to is how to fit all three into a week and still leave room for recovery."
+        }
+      ],
+      "actions": [
+        {
+          "text": "Travel & exploration",
+          "to": "travel"
+        }
+      ]
+    },
+    {
+      "id": "travel",
+      "layout": "article",
+      "label": "Travel & exploration",
+      "path": "/life/travel",
+      "title": "Travel & exploration",
+      "description": "An illustrative landscape study featuring a coastline and alpine ridge.",
+      "visibility": "unlisted",
+      "aliases": [],
+      "motion": {
+        "effect": "inherit",
+        "duration": 0
+      },
+      "parent": "life",
+      "heading": "Travel & exploration",
+      "eyebrow": "Life / Visual study",
+      "wide": true,
+      "blocks": [
+        {
+          "type": "lead",
+          "text": "A study in changing terrain, from the edge of the Pacific to a high alpine ridge."
+        },
+        {
+          "type": "meta",
+          "text": "These are generated concept images. They do not document a personal trip."
+        },
+        {
+          "type": "photo",
+          "image": "coast",
+          "alt": "Evening light on a rocky headland beside blue Pacific water.",
+          "text": "Coast · Evening light"
+        },
+        {
+          "type": "photo",
+          "image": "alpine",
+          "alt": "A snow-covered mountain rising from low clouds.",
+          "text": "Alpine ridge · Low cloud"
+        }
+      ],
+      "actions": [
+        {
+          "text": "Health & performance",
+          "to": "health"
+        }
+      ]
+    },
+    {
+      "id": "privacy",
+      "layout": "article",
+      "label": "Privacy",
+      "path": "/privacy",
+      "title": "Privacy",
+      "description": "About this site’s files and external links.",
+      "visibility": "public",
+      "aliases": [],
+      "motion": {
+        "effect": "inherit",
+        "duration": 0
+      },
+      "parent": "home",
+      "heading": "Privacy",
+      "eyebrow": "Site information",
+      "wide": false,
+      "blocks": [
+        {
+          "type": "lead",
+          "text": "This edition of Beyond the Work runs in your browser. Its pictures, fonts and interactive book are included in the page."
+        },
+        {
+          "type": "h2",
+          "text": "While you browse"
+        },
+        {
+          "type": "text",
+          "text": "The page uses the address bar and browser history to keep track of your chapter. It has no analytics, advertising cookies or contact form. You can explore the book offline."
+        },
+        {
+          "type": "h2",
+          "text": "Your theme preference"
+        },
+        {
+          "type": "text",
+          "text": "When browser storage is available, this page saves your light or dark mode preference on this device. Clearing the saved setting restores the default. If storage is blocked, the switch still works for the current page."
+        },
+        {
+          "type": "h2",
+          "text": "External links"
+        },
+        {
+          "type": "text",
+          "text": "Choosing LinkedIn opens my profile in a new tab. LinkedIn’s privacy practices apply when you visit its site."
+        }
+      ],
+      "actions": [
+        {
+          "text": "Contact me on LinkedIn",
+          "to": "profile"
+        }
+      ]
+    },
+    {
+      "id": "accessibility",
+      "layout": "article",
+      "label": "Accessibility",
+      "path": "/accessibility",
+      "title": "Accessibility",
+      "description": "Navigation, reading preferences and how to report an accessibility barrier.",
+      "visibility": "public",
+      "aliases": [],
+      "motion": {
+        "effect": "inherit",
+        "duration": 0
+      },
+      "parent": "home",
+      "heading": "Accessibility",
+      "eyebrow": "Site information",
+      "wide": false,
+      "blocks": [
+        {
+          "type": "lead",
+          "text": "Each chapter has a reading section below the book. Press Tab when the page opens, then Enter on “Skip to chapter content” to go there directly."
+        },
+        {
+          "type": "h2",
+          "text": "Using the keyboard"
+        },
+        {
+          "type": "text",
+          "text": "Press Tab or Shift+Tab to move between links and buttons. Press Enter to follow a link or Enter or Space to use a button. Press Escape to close a story or skip a page turn."
+        },
+        {
+          "type": "h2",
+          "text": "The interactive book"
+        },
+        {
+          "type": "text",
+          "text": "Use the left and right arrow keys to change chapters while the book is in view. In Orbit view, the arrow keys move the camera. Press Escape to reset it. The book icon in the header opens a text version of the chapter."
+        },
+        {
+          "type": "h2",
+          "text": "Light and dark modes"
+        },
+        {
+          "type": "text",
+          "text": "The switch at the right of the header changes the entire page, including the book and stories. On a small screen, choose the sun for light mode or the moon for dark mode. You can also reach the switch with Tab and press Space to change modes."
+        },
+        {
+          "type": "h2",
+          "text": "Motion and reading"
+        },
+        {
+          "type": "text",
+          "text": "The book skips opening and page turns when your device requests reduced motion. If 3D is unavailable, the navigation, reading sections and stories still work."
+        },
+        {
+          "type": "h2",
+          "text": "Feedback"
+        },
+        {
+          "type": "text",
+          "text": "If you run into a barrier, please tell me which chapter you were visiting and what you were trying to do. LinkedIn may require an account."
+        }
+      ],
+      "actions": [
+        {
+          "text": "Contact me on LinkedIn",
+          "to": "profile"
+        }
+      ]
+    },
+    {
+      "id": "missing",
+      "layout": "article",
+      "label": "Page not found",
+      "path": "/404",
+      "title": "Page not found",
+      "description": "Return to Beyond the Work.",
+      "visibility": "unlisted",
+      "aliases": [],
+      "motion": {
+        "effect": "inherit",
+        "duration": 0
+      },
+      "parent": "home",
+      "heading": "Page not found.",
+      "eyebrow": "Error / 404",
+      "wide": false,
+      "blocks": [
+        {
+          "type": "lead",
+          "text": "The link may have changed. Return to the cover or choose a chapter above."
+        }
+      ],
+      "actions": [
+        {
+          "text": "Back to Home",
+          "to": "home"
+        }
+      ]
+    }
+  ]
+}

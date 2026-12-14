@@ -1,0 +1,24 @@
+{
+  "name": "beyond-the-work-pop-up",
+  "private": true,
+  "type": "module",
+  "version": "0.1.0",
+  "scripts": {
+    "build": "tsc --noEmit && node tools/build.mjs",
+    "test": "npm run build && node tools/check.mjs && node tools/touch.mjs && node tools/themes.mjs",
+    "capture": "node tools/capture.mjs",
+    "tour": "node tools/capture.mjs --tour"
+  },
+  "dependencies": {
+    "three": "0.180.0"
+  },
+  "devDependencies": {
+    "@types/three": "0.180.0",
+    "clipper-lib": "6.4.2",
+    "esbuild": "0.25.12",
+    "fontkit": "2.0.4",
+    "playwright": "1.56.1",
+    "typescript": "5.9.3",
+    "wawoff2": "2.0.1"
+  }
+}
