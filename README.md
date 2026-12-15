@@ -18,7 +18,7 @@ This Three.js prototype opens flat. A river printed across both pages ties the s
 
 ## Scope
 
-The seven book chapters are Home, Work, Travel, Eats, Activities, Learnings and Contact. Each has a scrollable introduction and a shared footer. The spreads share the alpine scenery and illustrated pages, and all use the same reversible turn. About opens in the text reader from Home and the footer. Travel features a rotating Earth with clouds, terrain and a brass meridian. Its three photo cards cycle through the 41 places in the travel index. Select a card to open the full chapter. Eats cycles through 13 favorite cuisines and foods. Activities features a die-cut surfing scene above the strength, running and outdoors cards. Learnings has a layered brain cutout and cards for Artificial Intelligence, Books and Videos. The specific book and video selections, trip stories and transition films are future content.
+The seven book chapters are Home, Work, Travel, Eats, Activities, Learnings and Contact. Each has a scrollable introduction and a shared footer. The spreads share the alpine scenery and illustrated pages, and all use the same reversible turn. About opens in the text reader from Home and the footer. Travel features a rotating Earth with clouds, terrain and a brass meridian. Its three photo cards cycle through the 41 places in the travel index. Select a card to open the full chapter. Work features a suspension bridge on a processor. Eats pairs a bowl of phở with rotating cards for 13 favorite cuisines and foods. Select a card to read about the dish, choose **View menu** for all the pictures or use **Surprise me** for a random pick. The same dishes are available through the chapter reader. Activities features a die-cut surfing scene above the strength, running and outdoors cards. Learnings has a glass brain rising from an open book and cards for Artificial Intelligence, Books and Videos. The specific book and video selections, trip stories and transition films are future content.
 
 This is a **private design prototype** using a local copy of the portfolio content. It includes unlisted materials for review, including Health and draft notes in Learnings. Any text in an offline HTML can be inspected. Review the content, asset rights and links before public use. No live website, Studio CMS, Firebase project or public routing was changed.
 
@@ -95,7 +95,7 @@ Reorder the `sections` array to change the reading order. Reuse an item on multi
 | `story`    | A lead followed by sections of text    | `source` points to a page containing a lead and pairs of `h2` and `text` blocks.                        |
 | `notes`    | A list of draft notes and their status | `source` is `learnings`. Each note opens in the reader.                                                 |
 | `travel`   | Visited places grouped by region      | Region names and place names live in `content/travel.json`; the page computes its count.               |
-| `eats`     | Favorite cuisines and foods           | The two groups live in `content/eats.json`; add a food by editing an `items` array.                    |
+| `eats`     | Favorite cuisines and foods           | Edit an `items` array in `content/eats.json` and add the photo in `assets/food`.                    |
 | `insights` | Short editorial cards                 | Each `cards` entry has a `title` and `text` in `content/editorial.json`.                               |
 | `activities` | Activity cards linking to details  | Each entry in `content/activities.json` has an ID, title, summary, body, image and icon.              |
 
@@ -120,6 +120,27 @@ The order of the regions and places controls the card sequence. Set `rotation.vi
 
 The surfer's contour and opening under the arm live in `src/surf.ts`. Its points use the original square artwork scaled to 1254 units. The globe and stand are built in `src/globe.ts`. The globe uses geographic imagery and rotates independently of the destination cards. It does not mark the travel history on the surface.
 
+### Edit the menu
+
+Each entry in `content/eats.json` supplies a rotating card, a menu tile, a reader entry and the detail view. The first item gets the larger photo on the menu. Change the order within each group to rearrange the menu. Use a short unique ID and keep it stable when changing a dish.
+
+```json
+{
+  "id": "italian",
+  "name": "Italian",
+  "dish": "Tagliatelle al ragù",
+  "image": "food/italian",
+  "note": "Wide ribbons of pasta give the ragù plenty of room to cling.",
+  "detail": "Save a piece of bread for the sauce."
+}
+```
+
+Use a square WebP such as `assets/food/italian.webp`. For personal stories, replace the example dish and its two paragraphs with your own order and memories. The build checks image paths, missing text, duplicate IDs and minimum gallery size. Keep the layout, dish reader and styles together in `src/chapters/Eats.ts` and `src/chapters/Eats.css`.
+
+### Edit the layered illustrations
+
+The `photo` key in `content/site.json` selects the Work, Eats and Learnings cutouts. The matching transparent images are `assets/bridge.webp`, `assets/pho.webp` and `assets/brain.webp`. The two outlines in `src/cutouts.ts` use a 1254-unit square with its origin at the upper left. Trace a replacement image along the back silhouette and the raised foreground edge. Keep a small overlap behind the front piece so the joint stays closed during a page turn. The bridge uses alpha on both faces to keep the cables clear. A new photo key without a matching outline falls back to a rectangular print. The large images below the 3D book are configured independently in `content/editorial.json`.
+
 ### Change the pop-up sequence
 
 The book lies in the horizontal XZ plane. Its spine runs along Z. Positive Y is up and positive Z is toward the reader. The binding function calculates the height at the base of each paper piece. A fold records a local rotation about its bottom edge and a short displacement for the supporting fold.
@@ -134,7 +155,7 @@ The paper surfaces, cut edges, curved sheet and shadows use Three.js geometry. T
 2. Add its ID to `order` in `content/book.json`. Keep Home first. Add one to four cards under `chapters` using the entry format below. Each card contains a two-line caption, a destination ID, an image key and an SVG icon key.
 3. Use a chapter ID to turn the page or an article ID to open the reader. Place additional WebP or outline SVG files in `assets`. Use the file name without the extension for the key. The SVG loader accepts untransformed Tabler-style paths in a 24 × 24 view box.
 4. Add the new ID to `chapters` in `content/editorial.json`. Set `title`, `accent`, `photo` and `sections`. Use an empty array for a chapter with just an introduction.
-5. Rebuild and check that titles fit and every control opens the intended destination. Check mobile navigation spacing if you add a seventh item.
+5. Rebuild and check that titles fit and every control opens the intended destination. Check mobile navigation spacing when adding a chapter.
 
 ```json
 ["Public\nHealth", "registry", "laptop", "medical-cross"]
@@ -163,4 +184,4 @@ To export a 1280 × 720 demonstration from the current build, put FFmpeg on the 
 
 ## Credits
 
-Portfolio copy, original references and concept images are drawn from the existing Beyond the Work project. The surfer uses Jon-Michael’s supplied likeness. It, the destination art and the weights image are AI-generated illustrations. The Earth textures were adapted from [Solar System Scope](https://www.solarsystemscope.com/textures/) via Three.js under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See `licenses/earth.txt` for details. The book’s topographic patterns, materials and paper geometry are generated in the renderer. The background in the reading section uses the topography pattern by Steve Schoger from [Hero Patterns](https://heropatterns.com/) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Three.js and the Tabler icons use the MIT license. Manrope and Inter use the SIL Open Font License. See `licenses`. These notices are also embedded in the downloadable HTML.
+Portfolio copy, original references and concept images are drawn from the existing Beyond the Work project. The surfer uses Jon-Michael’s supplied likeness. The surfer, destination artwork, weights, and new Work, Learnings and Eats illustrations use AI-generated imagery. Dish examples and tasting notes are editorial drafts. The project illustrations do not depict actual client sites, products or patient information. The Earth textures were adapted from [Solar System Scope](https://www.solarsystemscope.com/textures/) via Three.js under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See `licenses/earth.txt` for details. The book’s topographic patterns, materials and paper geometry are generated in the renderer. The background in the reading section uses the topography pattern by Steve Schoger from [Hero Patterns](https://heropatterns.com/) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Three.js and the Tabler icons use the MIT license. Manrope and Inter use the SIL Open Font License. See `licenses`. These notices are also embedded in the downloadable HTML.

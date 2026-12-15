@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
 import { launch, url } from './browser.mjs'
 const browser = await launch(),
   errors = []
@@ -141,6 +142,45 @@ try {
     assert.match(await p.locator('dialog article').innerText(), expected)
     await p.keyboard.press('Escape')
   }
+  const menu = JSON.parse(readFileSync('content/eats.json')).groups.flatMap((g) => g.items)
+  const dishes = p.locator('#targets .tile')
+  const visible = await dishes.count()
+  const targets = () => dishes.evaluateAll((items) => items.map((el) => [el.ariaLabel, el.dataset.to]))
+  const subset = (offset) => menu.slice(offset, offset + visible).map((d) => [d.name, 'dish-' + d.id])
+  assert.deepEqual(await targets(), subset(0))
+  await p.mouse.move(0, 0)
+  await p.emulateMedia({ reducedMotion: 'no-preference' })
+  await p.waitForFunction(
+    (name) => document.querySelector('#targets .tile').ariaLabel !== name,
+    menu[0].name,
+  )
+  await p.emulateMedia({ reducedMotion: 'reduce' })
+  assert.deepEqual(await targets(), subset(visible))
+  await dishes.first().click()
+  assert.equal(await p.locator('#article-title').textContent(), menu[visible].dish)
+  await p.keyboard.press('Escape')
+  await p.locator('#targets [data-to="surprise"]').click()
+  const surprise = await p.locator('#article-title').textContent()
+  assert.ok(menu.some(({ dish }) => dish === surprise))
+  await p.keyboard.press('Escape')
+  await p.locator('#targets [data-to="eats"]').click()
+  assert.ok(await p.locator('.chapter-section:focus').count())
+  const entries = p.locator('.menu-item')
+  assert.equal(await entries.count(), menu.length)
+  const images = await entries.evaluateAll((buttons) => buttons.map((b) => b.querySelector('img').src.slice(0, 150)))
+  assert.equal(new Set(images).size, menu.length)
+  await entries.first().click()
+  for (const [i, dish] of menu.entries()) {
+    assert.equal(await p.locator('#article-title').textContent(), dish.dish)
+    assert.equal(await p.locator('.dish-photo').evaluate((img) => img.src.slice(0, 150)), images[i])
+    await p.locator('.dish-nav button').last().click()
+  }
+  assert.equal(await p.locator('#article-title').textContent(), menu[0].dish)
+  await p.locator('.dish-nav button').first().click()
+  assert.equal(await p.locator('#article-title').textContent(), menu.at(-1).dish)
+  await p.keyboard.press('Escape')
+  await p.locator('#back-top').click()
+  console.log('Eats rotation, menu, random pick and dish navigation passed')
   await p.locator('#dots [data-to="learnings"]').click()
   await at(p, 'learnings')
   assert.deepEqual(await p.locator('#targets button').evaluateAll((buttons) => buttons.map((button) => button.ariaLabel)), ['Artificial Intelligence', 'Books', 'Videos'])
@@ -215,6 +255,7 @@ try {
   await fallback.locator('#navigation [data-to="eats"]').click()
   await at(fallback, 'eats')
   assert.equal(await fallback.locator('.eats-group li').count(), 13)
+  await article(fallback, '.menu-item[data-to="dish-cambodian"]', /fish amok/i)
   await fallback.goto(url + '#ideas')
   await at(fallback, 'learnings')
   assert.deepEqual(errors, [])

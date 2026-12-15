@@ -1,4 +1,5 @@
-import { activities, assets, chapters, destinations, favorites, indexFor, name, pages, type Link, type Page, type Tile } from './content'
+import { activities, assets, chapters, destinations, indexFor, name, pages, type Link, type Page, type Tile } from './content'
+import { dishDetail, menuList } from './chapters/Eats'
 import { byId, el, action as nextButton } from './controls'
 const dialog = document.querySelector('dialog')!
 const article = document.querySelector<HTMLElement>('dialog article')!
@@ -55,16 +56,17 @@ function populate(p: Page) {
       article.append(n)
     }
   }
-  if (p.id === 'travel' || p.id === 'eats') {
-    const groups = p.id === 'travel'
-      ? destinations.regions.map((region) => ({ name: region.name, items: region.places }))
-      : favorites.groups
+  if (p.id === 'eats') {
+    article.append(menuList())
+    return
+  }
+  if (p.id === 'travel') {
     const index = el('div', '', 'reader-index')
-    for (const group of groups) {
+    for (const group of destinations.regions) {
       const section = el('section')
       section.append(el('h2', group.name))
       const list = el('ul')
-      for (const item of group.items) list.append(el('li', item))
+      for (const item of group.places) list.append(el('li', item))
       section.append(list)
       index.append(section)
     }
@@ -74,7 +76,12 @@ function populate(p: Page) {
 }
 export function read(id: string) {
   const i = indexFor(id)
-  if (id.startsWith('activity-')) {
+  if (id.startsWith('dish-') || id === 'surprise') {
+    const entry = dishDetail(id)
+    if (!entry) return
+    byId('section').textContent = entry.title
+    article.replaceChildren(...entry.nodes)
+  } else if (id.startsWith('activity-')) {
     const entry = activities.items.find((item) => `activity-${item.id}` === id)
     if (!entry) return
     populate({

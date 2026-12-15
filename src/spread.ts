@@ -31,7 +31,7 @@ import { hinge, score } from './landscape'
 import { smooth } from './motion'
 import { createGlobe } from './globe'
 import { createSurfCutout } from './surf'
-import { createBrainCutout } from './brain'
+import { createCutout, hasCutout } from './cutouts'
 
 export type Hit = {
   key: string
@@ -131,6 +131,7 @@ function card(parent: T.Group, t: Tile, i: number, n: number, folds: Fold[]) {
       paintTile(c, c.canvas.width, c.canvas.height, tile)
       print.needsUpdate = true
       hit.label = tile.label.replace(/\n/g, ' ')
+      hit.to = tile.to
     },
   }
   folds.push((rise) => {
@@ -251,7 +252,7 @@ export function createSpread(parent: T.Group, index: number, palette: BookPalett
   if (home || about) cutoutPortrait(art, about)
   else if (globe) folds.push(globe.fold)
   else if (p.id === 'activities') createSurfCutout(art)
-  else if (p.id === 'learnings') createBrainCutout(art)
+  else if (hasCutout(p.photo)) folds.push(createCutout(art, p.photo))
   else {
     const photo = paper(840, 1080, (c, w, h) => {
       printPhoto(c, p.photo, 0, 0, w, h, p.id === 'contact' ? 0 : 0.5)
@@ -267,12 +268,13 @@ export function createSpread(parent: T.Group, index: number, palette: BookPalett
   for (const side of globe ? [] : [-1, 1]) {
     const x = side * 0.81
     const support = mount(focus, x, 0, -0.082)
-    // The portrait stands on two hinged easels, visible in orbit view.
+    // Keep the brace below the open space between the book and the brain.
+    const height = p.id === 'learnings' ? 0.65 : 1.32
     const edge: Corner = [0, 0, -0.832],
       bottom: Corner = [0, 0, 0],
-      high: Corner = [0, 1.32, 0]
+      high: Corner = [0, height, 0]
     quad(support, bottom, edge, high, high, bronze)
-    quad(support, edge, [0.134, 0, -0.832], [0.134, 1.32, 0], high, '#7d5436')
+    quad(support, edge, [0.134, 0, -0.832], [0.134, height, 0], high, '#7d5436')
     gild(support, high, edge, 0.009)
     folds.push((r) => {
       const t = smooth(0.553, 0.831, r)
@@ -316,8 +318,8 @@ export function createSpread(parent: T.Group, index: number, palette: BookPalett
   const startX = home ? -2.254 : -2.884
   const y = home ? 3.38 : 3.607
   const step = home ? 0.515 : 0.496
-  const hasButtons = home || about
-  const actionsY = home ? 1.755 : 1.605
+  const hasButtons = home || about || p.id === 'eats'
+  const actionsY = home ? 1.755 : p.id === 'eats' ? 1.53 : 1.605
   const size = home ? 4.627 : 5.085
   const offset = home ? 0 : -0.287
   easel(
@@ -402,8 +404,12 @@ export function createSpread(parent: T.Group, index: number, palette: BookPalett
         hit.root.position.y = actionsY + 0.028 * hit.lift
       })
     })
-  // Leave space on the page for the tip of the surfboard and the globe stand.
-  const cards = mount(root, p.id === 'activities' ? -1.08 : globe ? -0.36 : 0)
+  // Reserve the right page for the sculpture and its foreground leaf.
+  const shift: Record<string, number> = {
+    activities: -1.08, travel: -0.36, learnings: -0.97, eats: -0.94, work: -1.06,
+  }
+  const cards = mount(root, shift[p.id] ?? 0)
+  if (p.id === 'work') cards.scale.x = 0.955
   p.tiles.forEach((tile, i) => hits.push(card(cards, tile, i, p.tiles.length, folds)))
   const gallery = p.rotation
   const tiles = hits.filter((hit) => hit.kind === 'tile')

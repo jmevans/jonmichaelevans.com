@@ -1,13 +1,118 @@
 {
-  "intro": "These are the cuisines and foods I love. I’ll add memorable meals and favorite places as I collect their stories.",
   "groups": [
     {
       "name": "Cuisines",
-      "items": ["Italian", "Vietnamese", "Thai", "Japanese", "Greek", "Turkish", "Mexican", "Spanish tapas", "Peruvian", "Cambodian"]
+      "items": [
+        {
+          "id": "italian",
+          "name": "Italian",
+          "dish": "Tagliatelle al ragù",
+          "image": "food/italian",
+          "note": "Wide ribbons of pasta give a slow-cooked ragù plenty of room to cling. A little grated Parmesan melts into the sauce as you twirl the first forkful.",
+          "detail": "The best bite might be the last one, when a piece of bread picks up everything left in the bowl."
+        },
+        {
+          "id": "vietnamese",
+          "name": "Vietnamese",
+          "dish": "Gỏi cuốn",
+          "image": "food/vietnamese",
+          "note": "You can see almost every ingredient through the rice paper. Shrimp, rice noodles, lettuce and herbs make a cool, springy roll with a little crunch.",
+          "detail": "A dip in peanut sauce brings out the sweetness of the shrimp. Fresh mint comes through at the end."
+        },
+        {
+          "id": "thai",
+          "name": "Thai",
+          "dish": "Green curry",
+          "image": "food/thai",
+          "note": "Green chilies give the curry its heat. Coconut milk softens the edges, and Thai basil brings a hint of anise to the broth.",
+          "detail": "Spoon a little over jasmine rice and let the grains soak up the curry before the next bite."
+        },
+        {
+          "id": "japanese",
+          "name": "Japanese",
+          "dish": "Nigiri",
+          "image": "food/japanese",
+          "note": "A slice of fish rests on a small mound of seasoned rice. The rice holds together just long enough to pick it up, then the grains separate as you take a bite.",
+          "detail": "Try salmon next to tuna. The same rice makes it easy to notice the difference in texture and richness."
+        },
+        {
+          "id": "greek",
+          "name": "Greek",
+          "dish": "Chicken souvlaki",
+          "image": "food/greek",
+          "note": "Small pieces of chicken pick up plenty of char on the grill. Warm pita catches the juices, and cold cucumber yogurt cools each bite.",
+          "detail": "Squeeze lemon over the chicken while it’s still hot. Add a few thin slices of red onion for crunch."
+        },
+        {
+          "id": "turkish",
+          "name": "Turkish",
+          "dish": "Lamb pide",
+          "image": "food/turkish",
+          "note": "The edges of this flatbread fold up around a filling of spiced lamb and peppers. The exposed rim browns in the oven while the center stays soft.",
+          "detail": "Cut across the narrow side so each piece gets some of the crisp crust and the juicy middle."
+        },
+        {
+          "id": "mexican",
+          "name": "Mexican",
+          "dish": "Tacos al pastor",
+          "image": "food/mexican",
+          "note": "Thin slices of chile-marinated pork bring crisp edges and a little smoke to a warm corn tortilla. Pineapple cuts through the richness.",
+          "detail": "A spoonful of chopped onion, fresh cilantro and a squeeze of lime finish the taco."
+        },
+        {
+          "id": "tapas",
+          "name": "Spanish tapas",
+          "dish": "Gambas al ajillo",
+          "image": "food/tapas",
+          "note": "You can hear this dish reach the table. Shrimp sizzle in olive oil with slivers of garlic and a little dried chile.",
+          "detail": "Save a few pieces of crusty bread for the garlic oil. It’s worth passing the dish around a second time."
+        },
+        {
+          "id": "peruvian",
+          "name": "Peruvian",
+          "dish": "Ceviche",
+          "image": "food/peruvian",
+          "note": "Tart lime and thin slices of red onion give the fish a sharp, bright bite. Sweet potato and plump kernels of corn take the edge off the acidity.",
+          "detail": "Scoop up a little of the citrusy juice at the bottom of the bowl. That’s the leche de tigre."
+        },
+        {
+          "id": "cambodian",
+          "name": "Cambodian",
+          "dish": "Fish amok",
+          "image": "food/cambodian",
+          "note": "Fish steams with coconut milk and a fragrant spice paste in a folded banana leaf. The mixture sets into a tender, savory custard.",
+          "detail": "Break the surface with a spoon and the scent of lemongrass and lime leaf rises with the steam."
+        }
+      ]
     },
     {
-      "name": "Other favorites",
-      "items": ["BBQ", "Burgers", "Steaks"]
+      "name": "From the grill",
+      "items": [
+        {
+          "id": "bbq",
+          "name": "BBQ",
+          "dish": "Smoked brisket",
+          "image": "food/bbq",
+          "note": "A long stretch in the smoker turns a tough cut of beef tender. On the outside, pepper and smoke build a dark crust called bark.",
+          "detail": "A slice from the edge gives you both the bark and the soft, rich center. A cold pickle makes a good follow-up."
+        },
+        {
+          "id": "burgers",
+          "name": "Burgers",
+          "dish": "Double cheeseburger",
+          "image": "food/burgers",
+          "note": "Two thin patties give you twice the browned edges. Melted cheese holds them together, and a toasted bun keeps the juices in check.",
+          "detail": "A few sharp pickles and a cold, crisp leaf of lettuce make a big difference against the hot beef."
+        },
+        {
+          "id": "steaks",
+          "name": "Steaks",
+          "dish": "Seared ribeye",
+          "image": "food/steaks",
+          "note": "A ribeye has two textures worth looking for. The center has a firm, even bite, while the curved cap along the edge is especially rich and tender.",
+          "detail": "A browned crust and a few flakes of salt let you taste both cuts in the same steak."
+        }
+      ]
     }
   ]
 }

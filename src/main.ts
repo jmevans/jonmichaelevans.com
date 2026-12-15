@@ -145,6 +145,7 @@ function paint(elapsed: number) {
     scene.hits(active).forEach((hit, i) => {
       const button = targets.children[i] as HTMLElement
       if (button.ariaLabel !== hit.label) button.ariaLabel = hit.label
+      if (button.dataset.to !== hit.to) button.dataset.to = hit.to
       scene!.position(hit, button)
     })
   return animating
@@ -224,6 +225,15 @@ function changeInPlace(i: number) {
 function go(to: string, origin: HTMLElement) {
   const i = indexFor(to)
   if (i !== -1) {
+    if (to === 'eats' && targets.contains(origin) && i === active) {
+      const menu = companion.querySelector<HTMLElement>('.chapter-section')
+      if (menu) {
+        menu.tabIndex = -1
+        menu.focus({ preventScroll: true })
+        menu.scrollIntoView({ block: 'start', behavior: reduced.matches ? 'instant' : 'smooth' })
+        return
+      }
+    }
     const below =
       companion.contains(origin) ||
       (reading() && stage.getBoundingClientRect().bottom <= byId('masthead').offsetHeight)

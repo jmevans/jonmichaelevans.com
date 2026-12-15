@@ -33,11 +33,10 @@ export const pages = Object.fromEntries(
 type Rotation = { visible: number; intervalMs: number; icon: string }
 const overrides: Record<string, { photo?: string; cards?: string[][]; rotation?: Rotation }> =
   book.chapters
-const galleries: Record<string, { name: string; image: string }[]> = {
+export const dishes = eats.groups.flatMap(group => group.items)
+const galleries: Record<string, { name: string; image: string; to?: string }[]> = {
   travel: travel.regions.flatMap((region) => region.places),
-  eats: eats.groups.flatMap((group) =>
-    group.items.map((name) => ({ name, image: book.chapters.eats.photo })),
-  ),
+  eats: dishes.map(({ name, image, id }) => ({ name, image, to: 'dish-' + id })),
 }
 export const chapters = book.order.map((id) => {
   const p = pages[id],
@@ -45,11 +44,11 @@ export const chapters = book.order.map((id) => {
   const rotation = custom?.rotation
   const deck =
     rotation &&
-    galleries[id].map(({ name, image }) => ({
+    galleries[id].map(({ name, image, to }) => ({
       label: name,
       image,
       icon: rotation.icon,
-      to: id,
+      to: to ?? id,
     }))
   return {
     ...p,

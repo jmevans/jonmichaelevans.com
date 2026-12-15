@@ -1,37 +1,163 @@
-.eats-index {
-  display: grid;
-  gap: clamp(32px, 4vw, 58px);
-}
-.eats-intro {
-  max-width: 55ch;
-  line-height: 1.7;
-  color: var(--muted);
-  font-size: clamp(17px, 1.45vw, 21px);
+#companion[data-chapter='eats'] .chapter-section {
+  scroll-margin-top: var(--bar);
+  outline: 0;
 }
 .eats-group {
-  border-top: 1px solid var(--stroke);
-  padding-top: 22px;
-}
-.eats-group h3 {
-  color: var(--text);
-  font-size: clamp(20px, 1.85vw, 28px);
-  letter-spacing: -0.03em;
-  margin-bottom: 22px;
-}
-.eats-group ul {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(10px, 1.3vw, 20px);
   padding: 0;
+  margin: 0;
   list-style: none;
 }
 .eats-group li {
-  color: var(--text);
-  background: var(--surface);
-  border: 1px solid var(--stroke);
-  border-radius: 100px;
-  padding: 12px 20px;
-  line-height: 1.3;
-  font-weight: 700;
+  aspect-ratio: 1.12;
+  min-width: 0;
+}
+.eats-group li:first-child {
+  grid-column: span 2;
+  grid-row: span 2;
+  aspect-ratio: auto;
+}
+.menu-item {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  width: 100%;
+  height: 100%;
+  padding: clamp(15px, 1.5vw, 24px);
+  overflow: hidden;
+  background: #19140f;
+  color: white;
+  text-align: left;
+}
+.menu-item img,
+.menu-item::after {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+}
+.menu-item::after {
+  content: '';
+  background: linear-gradient(0deg, #050404fa, #05040499 28%, transparent 68%);
+  z-index: -1;
+}
+.menu-caption {
+  display: grid;
+  gap: 4px;
+}
+.menu-caption span {
+  font-size: clamp(10px, .8vw, 13px);
+  font-weight: 800;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--photo-accent);
+}
+.menu-caption strong {
+  text-wrap: balance;
+  font-size: clamp(19px, 1.6vw, 26px);
+  line-height: 1.12;
+  letter-spacing: -.035em;
+}
+.menu-item .symbol {
+  width: 21px;
+  flex-shrink: 0;
+  margin-left: 5px;
+}
+.eats-group li:first-child .menu-item {
+  padding: clamp(22px, 2.4vw, 38px);
+}
+.eats-group li:first-child strong {
+  font-size: clamp(28px, 3vw, 49px);
+}
+.menu-item:is(:hover, :focus-visible) {
+  color: var(--photo-accent);
+}
+.menu-list button,
+.dish-nav,
+.dish-nav button {
+  display: flex;
+  align-items: center;
+  gap: .5em;
+  font-size: clamp(14px, 2vw, 17px);
+}
+.menu-list button {
+  width: 100%;
+  border-bottom: 1px solid var(--stroke);
+  text-align: left;
+  padding-block: 15px;
+}
+.menu-list button span {
+  color: var(--muted);
+  margin-left: auto;
+  text-align: right;
+}
+.menu-list .symbol,
+.dish-nav .symbol {
+  color: var(--sky);
+  flex-shrink: 0;
+}
+dialog article .dish-photo {
+  display: block;
+  aspect-ratio: 1.9;
+  object-position: center 45%;
+  margin-top: 20px;
+  border-radius: 0;
+}
+.dish-nav {
+  border-top: 1px solid var(--stroke);
+  justify-content: space-between;
+  font-weight: 800;
+  padding-top: 12px;
+}
+.dish-nav button {
+  min-height: 44px;
+}
+.dish-nav button:first-child svg {
+  transform: rotate(180deg);
+}
+.dish-nav span {
+  font-size: .88em;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+@media (max-width: 940px) {
+  .eats-group {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .eats-group li:first-child {
+    grid-column: 1 / -1;
+    grid-row: auto;
+    aspect-ratio: 2.6;
+  }
+  .eats-group li {
+    aspect-ratio: .97;
+  }
+}
+@media (max-width: 690px) {
+  .eats-group {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .eats-group li:first-child {
+    aspect-ratio: 1.68;
+  }
+  .menu-item { padding: 14px; }
+  .menu-item .symbol { position: absolute; top: 12px; right: 12px; filter: drop-shadow(0 0 4px #000); }
+  .menu-caption strong { font-size: clamp(17px, 4.4vw, 21px); }
+  .menu-item::after { background: linear-gradient(0deg, #030303fa, #03030388 42%, transparent 80%); }
+}
+@media (max-width: 374px) {
+  .menu-item { padding: 10px; }
+  .menu-caption span { letter-spacing: .05em; }
+  .dish-nav button { gap: 3px; font-size: 13px; }
+  .dish-nav span { font-size: 11px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .menu-item img { transition: transform .5s ease; }
+  .menu-item:is(:hover, :focus-visible) img { transform: scale(1.05); }
 }

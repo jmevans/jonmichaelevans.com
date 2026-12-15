@@ -199,12 +199,13 @@ function grove(parent: T.Group, seed: number) {
   }
 }
 
-function riseLine(g: T.Group, w: number, h: number, seed: number) {
+function riseLine(g: T.Group, w: number, h: number, seed: number, base = 0) {
   const r = rand(seed)
   const line = []
   for (let i = 0; i <= 44; i++) {
     const t = i / 44
-    line.push(new T.Vector2(w * (t - 0.5), (0.54 + 0.34 * Math.cos(t * 6.28 + seed) + 0.12 * r()) * h))
+    const height = 0.54 + 0.34 * Math.cos(t * 6.28 + seed) + 0.12 * r()
+    line.push(new T.Vector2(w * (t - 0.5), base + height * (h - base)))
   }
   const path = new T.Shape([...line, new T.Vector2(w / 2, 0), new T.Vector2(-w / 2, 0)])
   const geo = new T.ExtrudeGeometry(path, { depth: 0.036, bevelEnabled: false })
@@ -249,10 +250,13 @@ export function landscape(parent: T.Group) {
   ridge(right, false).scale.set(-1.102, 0.987, 1)
   const blue = hinge(root, -2.753, -2.167, 0.26, 0.131, 0.516, folds, { ahead: true })
   ridge(blue, false).scale.set(0.943, 0.807, 1)
+  // Close the gap at the spine and cover the square foot of the tree strips.
+  const valley = hinge(root, 0, -1.94, 0, 0.163, 0.546, folds, { ahead: true })
+  riseLine(valley, 2.46, 1.25, 3)
   for (const side of [-1, 1]) {
     const screen = hinge(root, side * 2.77, -1.5, -side * 0.16, 0.184, 0.561, folds, { ahead: true })
     forest(mount(screen, 0, 1.018, 0), side)
-    riseLine(screen, 5.22, 1.33, side > 0 ? 5 : 3)
+    riseLine(screen, 5.22, 1.33, side > 0 ? 5 : 3, 0.7)
     const crags = hinge(root, side * 2.964, -1.089, -side * 0.165, 0.225, 0.603, folds, { ahead: true })
     riseLine(crags, 4.85, 1.165, side > 0 ? 19 : 93)
   }

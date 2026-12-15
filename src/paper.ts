@@ -108,6 +108,7 @@ export function shade(
   return sheet(parent, x, y, z, w, h, ink(shadow, { transparent: true, opacity, depthWrite: false }))
 }
 // The outline and UVs are calculated in the same units as the printed photograph.
+const cutoutTextures = new Map<string, T.Texture>()
 export function dieCut(
   parent: T.Object3D,
   photo: string,
@@ -117,12 +118,17 @@ export function dieCut(
   aspect = 1,
   rim = 0.014,
   openings: Point[][] = [],
+  pierced = false,
 ) {
   const img = pictures[photo]
-  const tex = new T.Texture(img)
-  tex.colorSpace = T.SRGBColorSpace
-  tex.anisotropy = 4
-  tex.needsUpdate = true
+  let tex = cutoutTextures.get(photo)
+  if (!tex) {
+    tex = new T.Texture(img)
+    tex.colorSpace = T.SRGBColorSpace
+    tex.anisotropy = 4
+    tex.needsUpdate = true
+    cutoutTextures.set(photo, tex)
+  }
   const g = mount(parent)
   const vertex = ([x, y]: Point) =>
     new T.Vector2((x - origin[0]) * scale, (origin[1] - y) * scale * aspect)
@@ -137,8 +143,9 @@ export function dieCut(
     bevelSize: rim,
     bevelThickness: 0.012,
   })
-  mesh(g, board, [ink('#dfb987'), ink('#996d45')], 0, 0, -0.055).castShadow = true
-  const geo = new T.ShapeGeometry(shape)
+  // On intricate cutouts, keep the gaps between cables and other fine details
+  // open through both caps. Only the outer, gilded edge is continuous.
+  const geo = pierced ? board : new T.ShapeGeometry(shape)
   const uv = geo.getAttribute('uv'),
     v = geo.getAttribute('position')
   for (let i = 0; i < v.count; i++)
@@ -147,7 +154,10 @@ export function dieCut(
       (v.getX(i) / scale + origin[0]) / 360,
       1 - (origin[1] - v.getY(i) / scale / aspect) / ((360 * img.height) / img.width),
     )
-  mesh(g, geo, ink(tex, { alphaTest: 0.35, color: '#ffffff' }), 0, 0, 0.005)
+  const print = ink(tex, { alphaTest: 0.35 })
+  const backing = pierced ? print : ink('#dfb987')
+  mesh(g, board, [backing, ink('#996d45')], 0, 0, -0.055).castShadow = true
+  if (!pierced) mesh(g, geo, print, 0, 0, 0.005)
   const rimVertices: number[] = []
   for (let i = 0; i < outline.length; i++) {
     const a = outline[i],

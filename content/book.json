@@ -4,17 +4,17 @@
   "chapters": {
     "work": {
       "cards": [
-        ["California\nRegistry", "registry", "laptop", "medical-cross"],
-        ["Modulim", "modulim", "light", "cpu"],
-        ["Alphanuity\nCorp", "alphanuity", "coast", "building"],
-        ["GAPR, Inc.", "gapr", "alpine", "code"]
+        ["California\nRegistry", "registry", "capitol", "medical-cross"],
+        ["Modulim", "modulim", "optics", "cpu"],
+        ["Alphanuity\nCorp", "alphanuity", "office", "building"],
+        ["GAPR, Inc.", "gapr", "knee", "heart"]
       ]
     },
     "learnings": {
       "cards": [
-        ["Artificial\nIntelligence", "learnings", "laptop", "code"],
-        ["Books", "learnings", "light", "bulb"],
-        ["Videos", "learnings", "alpine", "bulb"]
+        ["Artificial\nIntelligence", "learnings", "ai", "cpu"],
+        ["Books", "learnings", "books", "book"],
+        ["Videos", "learnings", "projector", "video"]
       ]
     },
     "travel": {
@@ -22,8 +22,7 @@
       "rotation": { "visible": 3, "intervalMs": 4800, "icon": "plane-tilt" }
     },
     "eats": {
-      "photo": "eats",
-      "rotation": { "visible": 3, "intervalMs": 3600, "icon": "heart" }
+      "rotation": { "visible": 3, "intervalMs": 4800, "icon": "cutlery" }
     },
     "activities": {
       "photo": "run",

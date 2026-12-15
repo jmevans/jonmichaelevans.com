@@ -55,7 +55,14 @@ for (const { name, image } of travel.regions.flatMap(region => region.places)) {
     throw Error('Missing destination image for ' + name + ' / ' + image)
   images[image] = uri(image + '.webp', 'image/webp')
 }
-for (const key of ['earth-day', 'earth-detail', 'surf']) check(images[key], key)
+const dishes = eats.groups.flatMap((group) => group.items)
+check(new Set(dishes.map((item) => item.id)).size === dishes.length, 'duplicate dish ID')
+for (const { id, name, image, dish, note, detail } of dishes) {
+  check(/^[a-z0-9-]+$/.test(id) && name?.trim() && dish?.trim() && note?.trim() && detail?.trim(), 'dish ' + name)
+  check(/^food\/[a-z0-9-]+$/.test(image) && fs.existsSync('assets/' + image + '.webp'), 'dish image ' + name)
+  images[image] = uri(image + '.webp', 'image/webp')
+}
+for (const key of ['earth-day', 'earth-detail', 'surf', 'bridge', 'pho', 'brain']) check(images[key], key)
 // Shape the display type before bundling. No font parser has to run on the device.
 const font = create(
   Buffer.from(await woff2.decompress(fs.readFileSync('assets/inter.woff2'))),
@@ -102,8 +109,10 @@ const ids = new Set(site.pages.filter((p) => p.visibility !== 'draft').map((p) =
 const valid = new Set([
   ...ids,
   'profile',
+  'surprise',
   ...site.pages.find((p) => p.id === 'learnings').notes.map((_, i) => 'note-' + i),
   ...activities.items.map((item) => 'activity-' + item.id),
+  ...dishes.map((item) => 'dish-' + item.id),
 ])
 if (new Set(book.order).size !== book.order.length || book.order[0] !== 'home')
   throw Error('Check book order')
@@ -144,7 +153,8 @@ for (const id of book.order) {
     } else if (spec.kind === 'insights') {
       check(spec.cards?.length && spec.cards.every((card) => card.title?.trim() && card.text?.trim()), spec.title)
     } else if (spec.kind === 'eats') {
-      check(eats.groups?.length && eats.groups.every((group) => group.name && group.items?.length && group.items.every((item) => typeof item === 'string' && item.trim())), spec.title)
+      check(eats.groups.length && eats.groups.every((group) => group.name && group.items?.length), spec.title)
+      check(dishes.length >= (book.chapters.eats.rotation?.visible ?? 1), 'too few dishes for the rotation')
     } else if (spec.kind === 'travel') {
       check(travel.regions?.length && travel.regions.every((region) => region.name && region.places?.length && region.places.every((place) => place.name?.trim())), spec.title)
       const places = travel.regions.flatMap((region) => region.places.map(place => place.name))

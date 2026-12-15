@@ -125,8 +125,8 @@
       },
       "eyebrow": "Work / Projects & ventures",
       "heading": "Ideas into\nreal-world\nsolutions.",
-      "photo": "laptop",
-      "alt": "",
+      "photo": "bridge",
+      "alt": "A miniature Golden Gate Bridge spans a circuit board.",
       "lead": "I build software, lead engineering teams and work with people who know the problem firsthand.",
       "actions": []
     },
@@ -145,8 +145,8 @@
       },
       "eyebrow": "Learnings / AI, books & videos",
       "heading": "Ideas worth\nexploring.",
-      "photo": "light",
-      "alt": "",
+      "photo": "brain",
+      "alt": "A glass brain with gold filaments rises from an open book.",
       "lead": "Artificial intelligence, books and videos that shape what I explore next.",
       "notes": [
         {
@@ -211,11 +211,14 @@
       "aliases": [],
       "motion": { "effect": "inherit", "duration": 0 },
       "eyebrow": "Eats / Favorite flavors",
-      "heading": "Good food.\nGreat stories.",
-      "photo": "eats",
-      "alt": "Illustrated plate of pasta on a dark table.",
-      "lead": "A growing collection of the cuisines and foods I love.",
-      "actions": []
+      "heading": "Good food.\nGreat company.",
+      "photo": "pho",
+      "alt": "Chopsticks lift a tangle of rice noodles from a bowl of beef phở.",
+      "lead": "From a bowl of phở to slow-smoked brisket, here’s what I’d put on the table.",
+      "actions": [
+        { "text": "View menu", "to": "eats" },
+        { "text": "Surprise me", "to": "surprise" }
+      ]
     },
     {
       "id": "activities",

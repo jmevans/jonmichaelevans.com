@@ -33,7 +33,7 @@
       "accent": "built.",
       "lead": "From public health applications to medical imaging and mobile modernization, my work has usually involved software people already depend on.",
       "body": "I lead discovery and design, assemble teams and still get involved in implementation. The work below shows both sides: building something new and changing a live system without losing what people rely on.",
-      "photo": "laptop",
+      "photo": "workshop",
       "actions": [{ "text": "View résumé", "to": "resume" }, { "text": "Get in touch", "to": "contact" }],
       "sections": [
         { "kind": "insights", "title": "Where I spend my time", "cards": [
@@ -48,13 +48,13 @@
       "title": "Always",
       "accent": "learning.",
       "lead": "Artificial intelligence, books and videos that shape what I explore next.",
-      "body": "I’m collecting useful ideas and working notes here. Specific books and videos can be added as I write about what I took from them.",
-      "photo": "light",
+      "body": "A useful idea usually leaves me with a question. How would that work on a real project? What would make it fail? My notes are where I work through those questions.",
+      "photo": "library",
       "sections": [
         { "kind": "insights", "title": "Explore the shelf", "cards": [
           { "title": "Artificial intelligence", "text": "Experiments with AI tools, practical limits and what I learn from applying them to real software work." },
-          { "title": "Books", "text": "A place for books and the ideas that stay with me. Recommendations and notes will appear here as I write them." },
-          { "title": "Videos", "text": "Talks, demonstrations and films that explain an idea particularly well. I’ll add specific picks and why they matter." }
+          { "title": "Books", "text": "I’m interested in the ideas that stick around long after the last chapter, especially the ones that change how I approach a problem." },
+          { "title": "Videos", "text": "I like watching someone work through a difficult problem. The false starts often explain a decision better than a polished demo can." }
         ] },
         { "kind": "notes", "title": "From my notebook", "source": "learnings" }
       ]
@@ -82,11 +82,12 @@
     "eats": {
       "title": "A seat at",
       "accent": "the table.",
-      "lead": "Italian, Vietnamese, Thai, Japanese, Greek, Turkish, Mexican, Spanish tapas, Peruvian and Cambodian are all on my favorites list.",
-      "body": "And sometimes a great burger, steak or BBQ is exactly what I want. I’ll add individual meals and places here when I have the details to tell their stories properly.",
+      "lead": "My ideal table has enough people to order one of everything.",
+      "body": "I’d start with Vietnamese summer rolls or a few plates of Spanish tapas. Ask me what comes next and it’s a toss-up between a bowl of pasta and a double cheeseburger.",
       "photo": "eats",
+      "actions": [{ "text": "Pick a dish for me", "to": "surprise" }],
       "sections": [
-        { "kind": "eats", "title": "What I love" }
+        { "kind": "eats", "title": "On the menu" }
       ]
     },
     "activities": {

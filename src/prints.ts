@@ -196,30 +196,12 @@ export function tilePrint(t: Tile) {
 }
 export function paintTile(c: Ctx, w: number, h: number, t: Tile) {
   c.clearRect(0, 0, w, h)
-  if (t.image.startsWith('travel/')) {
+  if (t.image.startsWith('travel/') || t.image.startsWith('food/')) {
     // Undo the slant of the mounting board so towers and horizons stay upright.
     c.save()
     c.transform(1, 0, 0.24, 1, -0.24 * h, 0)
     printPhoto(c, t.image, 0, 0, w + 0.24 * h, h, 0)
     c.restore()
-  } else if (t.to === 'eats') {
-    c.fillStyle = fade(c, 0, 0, w, h, ['#403020', '#121b1c'])
-    c.fillRect(0, 0, w, h)
-    c.fillStyle = '#e2cfae'
-    c.beginPath()
-    c.ellipse(325, 235, 170, 130, 0, 0, Math.PI * 2)
-    c.fill()
-    c.fillStyle = '#4b7063'
-    c.beginPath()
-    c.ellipse(325, 235, 123, 89, 0, 0, Math.PI * 2)
-    c.fill()
-    c.strokeStyle = '#eab675'
-    c.lineWidth = 7
-    for (let i = 0; i < 6; i++) {
-      c.beginPath()
-      c.arc(325, 235, 28 + i * 13, 0.3 + i * 0.22, 4.4 + i * 0.12)
-      c.stroke()
-    }
   } else printPhoto(c, t.image, 0, 0, w, h, 0.475)
   fill(c, fade(c, 0, 0, 0, h, ['#0000', '#0000', '#0a0b0d05', '#05050797', '#06070af9', '#0a0909']))
   // Counter-skew the lettering on each slanted photo mount.
@@ -236,7 +218,7 @@ export function paintTile(c: Ctx, w: number, h: number, t: Tile) {
   c.shadowBlur = 9
   c.shadowColor = '#000'
   const lines =
-    t.image.startsWith('travel/') && t.label.length > 10
+    (t.image.startsWith('travel/') || t.image.startsWith('food/')) && t.label.length > 10
       ? t.label.replace(' ', '\n').split('\n')
       : t.label.split('\n')
   lines.forEach((s, i) =>
