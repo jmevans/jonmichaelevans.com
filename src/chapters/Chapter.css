@@ -144,6 +144,34 @@
 .chapter-section:last-child {
   padding-bottom: var(--space);
 }
+.chapter-insights {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(13px, 1.4vw, 24px);
+}
+.insight-card {
+  background: var(--surface);
+  border: 1px solid var(--stroke);
+  padding: clamp(23px, 2.3vw, 36px);
+  min-height: 240px;
+}
+.insight-card h3 {
+  color: var(--text);
+  font-size: clamp(22px, 1.85vw, 29px);
+  line-height: 1.2;
+  letter-spacing: -0.04em;
+  margin-bottom: 0.75em;
+}
+.insight-card p {
+  color: var(--muted);
+  font-size: clamp(16px, 1.2vw, 18px);
+  line-height: 1.65;
+  text-wrap: pretty;
+}
+@media (max-width: 850px) {
+  .chapter-insights { grid-template-columns: 1fr; }
+  .insight-card { min-height: 0; }
+}
 .section-heading {
   display: flex;
   align-items: center;

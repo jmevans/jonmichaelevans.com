@@ -150,17 +150,32 @@
       "notes": [
         {
           "title": "AI-assisted development",
-          "text": "If a team can try a coding assistant but can’t share the production codebase, what can it learn from a small, isolated prototype? A useful comparison would track what survives review, what needs rewriting and which tests catch the difference.",
+          "text": "If a team can try a coding assistant but cannot share its production codebase, what can it learn from a small, isolated prototype? I would start with a real but bounded task, document the constraints and compare the generated result with the code the team would actually merge. Which assumptions did the tool make? What needed rewriting to fit the architecture? Which tests caught a problem, and what did a human reviewer catch that the tests missed? The useful measure is not how quickly a prototype appeared. It is how much of that work survived review and helped the team deliver safely.",
           "badge": "Draft"
         },
         {
           "title": "Modernizing a live application",
-          "text": "Before replacing a part of an application, trace a single task through the old system. What does the user expect to see? Which other systems depend on that result? Those answers give the team a first set of tests for the replacement.",
+          "text": "Before replacing a part of an application, trace a single task through the old system. What does the user expect to see, and which other systems depend on that result? Document the inputs, decisions, side effects and recovery paths. Those answers become a first set of tests for the replacement. I prefer to move one meaningful workflow at a time, keeping the old and new paths observable while the team learns. The migration is complete only when the new path works for the people using it and the team can support it without relying on hidden knowledge of the old one.",
           "badge": "Draft"
         },
         {
           "title": "Medical image integration",
-          "text": "A successful transfer only answers one question. Can the person who needs the image find it in the right place? Follow a sample image from acquisition to archive, then work backward from the point where someone would notice a missing study.",
+          "text": "A successful transfer only answers one question. Can the person who needs the image find it in the right place, associated with the right study? I would follow a sample image from acquisition through the integration and into the archive. Then I would work backward from the moment someone might notice a missing study: what signal would the support team see, what could it retry, and who owns the handoff? The technical interface is only part of the workflow. The result needs to be discoverable and trustworthy where the next person works.",
+          "badge": "Draft"
+        },
+        {
+          "title": "AI governance in a real delivery team",
+          "text": "A policy that simply says yes or no to AI tools misses the daily decisions engineers face. Which data may enter a tool? Can it inspect the repository? How should generated code be reviewed, tested and attributed? On a restricted project, a team may start with mockups or isolated examples before integrating anything into a production codebase. I would make the allowed paths explicit, keep pull requests and automated checks in place, and record what the team learns. The goal is a process that people can follow under delivery pressure.",
+          "badge": "Draft"
+        },
+        {
+          "title": "Designing for a production incident",
+          "text": "The most useful architecture conversation may begin with a service that is unavailable. How would the team know? What would the user experience? Who can make the first decision, and how would they contact an outside provider? A dependency diagram is useful, but I also want a practical path for diagnosis and recovery. That means meaningful logs, a clear escalation channel and a shared understanding of what can be retried or worked around safely.",
+          "badge": "Draft"
+        },
+        {
+          "title": "What makes a good handoff",
+          "text": "Teams often treat handoff as a final document. I think it begins much earlier. Can another engineer explain why a decision was made? Can the support team reproduce a problem? Can the next person release a change without asking the original author to stand beside them? Small habits during the work—clear names, reviewed changes, useful tests and a record of tradeoffs—make that possible. Documentation matters most when it helps someone take the next action.",
           "badge": "Draft"
         }
       ],
@@ -258,6 +273,14 @@
         },
         {
           "type": "h2",
+          "text": "From discovery to delivery"
+        },
+        {
+          "type": "text",
+          "text": "Running a company put me in conversations with clients before a project had a technical plan. I learned to ask what they needed to change, what the existing system already did well and what a team could realistically deliver. I still like staying close to the implementation: architecture, code review, testing and the decisions that arise once the work is underway."
+        },
+        {
+          "type": "h2",
           "text": "Working in healthcare"
         },
         {
@@ -266,11 +289,27 @@
         },
         {
           "type": "h2",
+          "text": "Working across disciplines"
+        },
+        {
+          "type": "text",
+          "text": "The best technical decision often needs a conversation with someone outside engineering. I have worked with product owners, analysts, quality teams, operations and people who use the software day to day. I try to make the tradeoffs clear enough that the whole team can make a sound decision together."
+        },
+        {
+          "type": "h2",
           "text": "How I work"
         },
         {
           "type": "text",
           "text": "I start with the person using the software. What do they need to do, and where do they get stuck? I stay close to the implementation so I can help the team work through the details behind those answers."
+        },
+        {
+          "type": "h2",
+          "text": "Beyond the desk"
+        },
+        {
+          "type": "text",
+          "text": "Outside work I lift, run and make time to explore. Travel has taken me to 41 places beyond the United States, and food is part of how I stay curious about a place. This site brings those interests together with the work rather than pretending they live in separate boxes."
         }
       ],
       "actions": [
@@ -394,6 +433,14 @@
         },
         {
           "type": "h2",
+          "text": "The system around the applications"
+        },
+        {
+          "type": "text",
+          "text": "The work covered more than screens and APIs. Identity, data access, observability, release processes and integrations all affected whether a person could complete a task. I worked with the team to understand those dependencies and make changes that could be reviewed and supported in a public health environment."
+        },
+        {
+          "type": "h2",
           "text": "At the point of sign-up"
         },
         {
@@ -407,6 +454,14 @@
         {
           "type": "text",
           "text": "The applications used Angular, .NET APIs and SQL Server. I helped the team evaluate AI-assisted development within the department’s restrictions. Work included isolated prototypes, code review and automated tests before integration."
+        },
+        {
+          "type": "h2",
+          "text": "Using new tools with care"
+        },
+        {
+          "type": "text",
+          "text": "We explored coding assistants while respecting limits on what could be shared with them. In some cases that meant working from a separate prototype or mockup rather than pointing a tool at the production repository. Generated work still had to fit the architecture, pass through a pull request and go through the same quality and security checks as other changes."
         }
       ],
       "actions": []
@@ -456,11 +511,27 @@
         },
         {
           "type": "h2",
+          "text": "Modernizing while the product kept moving"
+        },
+        {
+          "type": "text",
+          "text": "The desktop application was already in use, so changing it required more than a new design. I worked through the existing behavior and introduced improvements in stages, keeping compatibility and the next release in view. For medical device software, a change also needs a clear path through verification and validation."
+        },
+        {
+          "type": "h2",
           "text": "Supporting the software"
         },
         {
           "type": "text",
           "text": "I also helped introduce Application Insights. This gave the support team a way to investigate what happened inside the application when a user reported a problem."
+        },
+        {
+          "type": "h2",
+          "text": "A useful result"
+        },
+        {
+          "type": "text",
+          "text": "The integration connected an imaging workflow to the archive where a clinical team could use its results. For me, the engineering lesson is to follow the image all the way to the next person in the process, then make failures visible enough to investigate."
         }
       ],
       "actions": []
@@ -502,11 +573,27 @@
         },
         {
           "type": "h2",
+          "text": "Making a plan people can use"
+        },
+        {
+          "type": "text",
+          "text": "Early discovery should make the work smaller and clearer. I try to identify the people involved, the current workflow, the systems that have to connect and the risks that could change the schedule. That gives a team a basis for sequencing work and explaining tradeoffs to a client."
+        },
+        {
+          "type": "h2",
           "text": "Building across borders"
         },
         {
           "type": "text",
           "text": "I established an operation in Vietnam, hired engineers and developed partnerships there. Our teams worked across locations on client projects."
+        },
+        {
+          "type": "h2",
+          "text": "Leading across roles"
+        },
+        {
+          "type": "text",
+          "text": "Delivery has meant working with engineers, product and project leads, analysts and quality teams. I have mentored people across those roles, helped resolve technical disagreements and stayed involved when a production issue needed a calm path to an answer."
         },
         {
           "type": "h2",

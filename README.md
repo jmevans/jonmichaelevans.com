@@ -94,6 +94,7 @@ Reorder the `sections` array to change the reading order. Reuse an item on multi
 | `notes`    | A list of draft notes and their status | `source` is `ideas`. Each note opens in the reader.                                                     |
 | `travel`   | Visited places grouped by region      | Region names and place names live in `content/travel.json`; the page computes its count.               |
 | `eats`     | Favorite cuisines and foods           | The two groups live in `content/eats.json`; add a food by editing an `items` array.                    |
+| `insights` | Short editorial cards                 | Each `cards` entry has a `title` and `text` in `content/editorial.json`.                               |
 
 An optional `more` action on a section takes a text label and a destination. For example, the following section lists two projects in the chosen order and links to the full Work chapter.
 

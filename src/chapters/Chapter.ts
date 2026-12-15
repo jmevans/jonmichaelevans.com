@@ -134,6 +134,16 @@ function travelPlaces() {
   return wrap
 }
 
+function insights(cards: { title: string; text: string }[]) {
+  const list = el('div', '', 'chapter-insights')
+  for (const [index, card] of cards.entries()) {
+    const item = el('article', '', 'insight-card')
+    item.append(el('span', two(index + 1), 'entry-category'), el('h3', card.title), el('p', card.text))
+    list.append(item)
+  }
+  return list
+}
+
 export function updateCompanion(index: number) {
   const p = chapters[index]
   const region = byId('companion')
@@ -161,6 +171,9 @@ export function updateCompanion(index: number) {
         break
       case 'eats':
         section.append(eatsIndex())
+        break
+      case 'insights':
+        section.append(insights(spec.cards!))
         break
     }
     body.append(section)

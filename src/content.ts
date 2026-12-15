@@ -41,9 +41,10 @@ export const chapters = book.order.map((id) => {
 })
 export type Chapter = (typeof chapters)[number]
 type Section = {
-  kind: 'projects' | 'notes' | 'story' | 'features' | 'travel' | 'eats'
+  kind: 'projects' | 'notes' | 'story' | 'features' | 'travel' | 'eats' | 'insights'
   title: string
   items?: string[]
+  cards?: { title: string; text: string }[]
   source?: string
   more?: Link
 }

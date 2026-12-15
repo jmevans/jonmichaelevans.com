@@ -121,9 +121,11 @@ for (const id of book.order) {
   const p = site.pages.find((p) => p.id === id)
   for (const link of entry.actions ?? p.actions) check(valid.has(link.to), id + ' / ' + link.to)
   for (const spec of entry.sections) {
-    check(spec.title && ['story', 'projects', 'features', 'notes', 'travel', 'eats'].includes(spec.kind), id)
+    check(spec.title && ['story', 'projects', 'features', 'notes', 'travel', 'eats', 'insights'].includes(spec.kind), id)
     if (spec.more) check(valid.has(spec.more.to), spec.title)
-    if (spec.kind === 'eats') {
+    if (spec.kind === 'insights') {
+      check(spec.cards?.length && spec.cards.every((card) => card.title?.trim() && card.text?.trim()), spec.title)
+    } else if (spec.kind === 'eats') {
       check(eats.groups?.length && eats.groups.every((group) => group.name && group.items?.length && group.items.every((item) => typeof item === 'string' && item.trim())), spec.title)
     } else if (spec.kind === 'travel') {
       check(travel.regions?.length && travel.regions.every((region) => region.name && region.places?.length && region.places.every((place) => typeof place === 'string' && place.trim())), spec.title)

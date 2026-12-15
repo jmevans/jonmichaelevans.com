@@ -3,8 +3,8 @@
     "home": {
       "title": "Hi, I’m",
       "accent": "Jon-Michael.",
-      "lead": "I’m a software engineer, solution architect and the founder of Alphanuity.",
-      "body": "I’ve led teams in the U.S. and Vietnam, building everything from medical imaging software to the applications behind California’s immunization registry.",
+      "lead": "I build software, lead teams and stay curious about the world beyond the screen.",
+      "body": "For more than two decades, I’ve worked where technology meets real people and complicated systems. Through Alphanuity, I’ve led teams in the U.S. and Vietnam and helped deliver software for healthcare, public services and other industries.",
       "photo": "portrait-room",
       "actions": [
         { "text": "Get to know me", "to": "about" },
@@ -12,6 +12,11 @@
       ],
       "sections": [
         { "kind": "projects", "title": "Selected work", "items": ["registry", "modulim", "alphanuity"], "more": { "text": "All work", "to": "work" } },
+        { "kind": "insights", "title": "How I approach the work", "cards": [
+          { "title": "Understand the real task", "text": "I start by asking who needs the software, what they are trying to accomplish and where the current process breaks down. The answer often changes what the team should build first." },
+          { "title": "Stay close to the details", "text": "Architecture matters most when it survives implementation. I work through tradeoffs with the engineers, review the code and make room for testing and support from the start." },
+          { "title": "Build people and systems", "text": "I’ve hired and mentored engineers and worked alongside product, delivery and quality teams. Good delivery depends on the people who will keep improving the system after launch." }
+        ] },
         { "kind": "features", "title": "Beyond the work", "items": ["health", "travel"], "more": { "text": "Explore travel", "to": "travel" } }
       ]
     },
@@ -26,18 +31,24 @@
     "work": {
       "title": "What I’ve",
       "accent": "built.",
-      "body": "Some projects start with a new idea. Others start with a system people already depend on, where even a small change takes careful planning.",
+      "lead": "From public health applications to medical imaging and mobile modernization, my work has usually involved software people already depend on.",
+      "body": "I lead discovery and design, assemble teams and still get involved in implementation. The work below shows both sides: building something new and changing a live system without losing what people rely on.",
       "photo": "laptop",
       "actions": [{ "text": "View résumé", "to": "resume" }, { "text": "Get in touch", "to": "contact" }],
       "sections": [
+        { "kind": "insights", "title": "Where I spend my time", "cards": [
+          { "title": "Application modernization", "text": "I help teams understand an existing application before replacing parts of it: the workflows, integrations, data and behaviors that cannot disappear during a migration." },
+          { "title": "Healthcare technology", "text": "My work has included statewide public health applications and software that moves medical images from a device into a clinical archive. Reliability and a clear handoff matter in both." },
+          { "title": "Engineering leadership", "text": "I bring people together around a practical plan, then stay involved in architecture, review, testing and release. I’ve built teams across the U.S. and Vietnam." }
+        ] },
         { "kind": "projects", "title": "Projects & ventures", "items": ["registry", "modulim", "alphanuity", "gapr"] }
       ]
     },
     "ideas": {
       "title": "Field",
       "accent": "notes.",
-      "lead": "A few questions I’m working through about building and maintaining software.",
-      "body": "What can a team learn from an AI prototype? Where do you start when you need to replace an application people use every day?",
+      "lead": "Questions from years of building, modernizing and supporting software.",
+      "body": "These are working notes rather than finished articles. I’m interested in the decisions teams make when requirements are incomplete, systems are already in use and new tools arrive faster than the rules for using them.",
       "photo": "light",
       "sections": [
         { "kind": "notes", "title": "From my notebook", "source": "ideas" }
@@ -57,7 +68,7 @@
       "title": "Places I’ve",
       "accent": "been.",
       "lead": "Forty-one places outside the United States, and many more stories to tell.",
-      "body": "From cities and coastlines to mountains and markets, I keep finding reasons to explore.",
+      "body": "The list spans Europe, Asia, the Americas, Africa, the Indian Ocean and Oceania. It is a starting point for the stories and photographs I want to add over time.",
       "photo": "coast",
       "sections": [
         { "kind": "travel", "title": "The places" }
@@ -66,8 +77,8 @@
     "eats": {
       "title": "A seat at",
       "accent": "the table.",
-      "lead": "From Italian and Vietnamese to tapas and BBQ, I love discovering what people make and share.",
-      "body": "This is my growing list of favorite cuisines and foods. The meals and places that stand out will have their own stories here.",
+      "lead": "Italian, Vietnamese, Thai, Japanese, Greek, Turkish, Mexican, Spanish tapas, Peruvian and Cambodian are all on my favorites list.",
+      "body": "And sometimes a great burger, steak or BBQ is exactly what I want. I’ll add individual meals and places here when I have the details to tell their stories properly.",
       "photo": "eats",
       "sections": [
         { "kind": "eats", "title": "What I love" }
@@ -77,9 +88,16 @@
       "title": "Let’s",
       "accent": "talk.",
       "photo": "portrait-room",
-      "body": "If you’re reaching out about a project, tell me who will use it and what’s getting in their way.",
+      "lead": "I’m always interested in a thoughtful conversation about a problem worth solving.",
+      "body": "If you’re reaching out about a project, tell me who will use it and what is getting in their way. If we’ve worked together before, I’d be glad to reconnect.",
       "actions": [{ "text": "Connect on LinkedIn", "to": "profile" }, { "text": "View résumé", "to": "resume" }],
-      "sections": []
+      "sections": [
+        { "kind": "insights", "title": "Start a conversation", "cards": [
+          { "title": "A project to discuss", "text": "Share the goal, the people it serves and the constraints the team is facing. A clear problem is a useful place to begin." },
+          { "title": "A role or collaboration", "text": "I’m open to conversations about engineering leadership, solution architecture and work that connects technology with the people using it." },
+          { "title": "Just catching up", "text": "If our paths have crossed before, I’d enjoy hearing what you’re working on now. LinkedIn is the easiest way to reach me here." }
+        ] }
+      ]
     }
   },
   "entries": {

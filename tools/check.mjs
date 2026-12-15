@@ -142,6 +142,7 @@ try {
     ),
   )
   await article(p, '.project-row[data-to="registry"]', /California Immunization Registry/i)
+  assert.equal(await p.locator('.insight-card').count(), 3)
   await p.locator('.feature-link[data-to="travel"]').click()
   await at(p, 'travel')
   assert.equal(await p.locator('.travel-region li').count(), 41)
@@ -150,6 +151,7 @@ try {
   await p.locator('.section-more[data-to="work"]').click()
   await at(p, 'work')
   assert.equal(await p.locator('.project-row').count(), 4)
+  assert.equal(await p.locator('.insight-card').count(), 3)
   assert.ok(await p.evaluate(() => scrollY > 0))
   await p.goBack()
   await at(p, 'home')
@@ -180,6 +182,7 @@ try {
   await article(fallback, '#companion [data-to="registry"]', /Immunization/i)
   await fallback.locator('#footer-chapters [data-to="ideas"]').click()
   await at(fallback, 'ideas')
+  assert.equal(await fallback.locator('.note-row').count(), 6)
   await article(fallback, '.note-row[data-to="note-1"]', /Modernizing/i)
   await fallback.locator('#navigation [data-to="eats"]').click()
   await at(fallback, 'eats')
