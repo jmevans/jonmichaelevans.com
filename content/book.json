@@ -1,5 +1,5 @@
 {
-  "order": ["home", "work", "ideas", "travel", "eats", "contact"],
+  "order": ["home", "work", "travel", "eats", "activities", "learnings", "contact"],
   "motion": { "openMs": 3870, "turnMs": 2280, "dragThreshold": 0.33, "parallax": 0.071 },
   "chapters": {
     "work": {
@@ -10,7 +10,7 @@
         ["GAPR, Inc.", "gapr", "alpine", "code"]
       ]
     },
-    "ideas": {
+    "learnings": {
       "cards": [
         ["AI-assisted\nDevelopment", "note-0", "laptop", "code"],
         ["Modernizing\nLive Apps", "note-1", "light", "bulb"],
@@ -29,6 +29,14 @@
       "cards": [
         ["Cuisines &\nFavorites", "eats", "eats", "heart"],
         ["Places\nVisited", "travel", "coast", "plane-tilt"]
+      ]
+    },
+    "activities": {
+      "photo": "run",
+      "cards": [
+        ["Strength\nTraining", "activity-strength", "strength", "heart"],
+        ["Running", "activity-running", "run", "run"],
+        ["Hiking &\nWalking", "activity-outdoors", "alpine", "heart"]
       ]
     },
     "contact": {

@@ -14,13 +14,13 @@ This Three.js prototype opens flat. A river printed across both pages ties the s
 - The open book fills the viewport beneath the header. **Scroll to explore** takes you to the chapter content below it.
 - The footer shows the current chapter and links to the résumé, the LinkedIn profile, privacy information and accessibility help. The year follows the device clock.
 - On portrait phones the book is paired with full-size controls and text. Reduced motion skips automatic movement and page turns. If WebGL 2 is unavailable the text view remains usable.
-- Use a chapter fragment such as `#travel` or `#eats` for direct access. A plain URL opens the book from the cover.
+- Use a chapter fragment such as `#travel`, `#activities` or `#learnings` for direct access. Older `#ideas` and `#reads` links still open Learnings. A plain URL opens the book from the cover.
 
 ## Scope
 
-The six book chapters are Home, Work, Ideas, Travel, Eats and Contact. Each has a scrollable introduction and a shared footer. The spreads share the alpine scenery and illustrated pages, and all use the same reversible turn. About opens in the text reader from Home and the footer. Health and performance remains reachable from Home. Travel lists the 41 places Jon-Michael supplied; the landscape photographs are concept images and do not document those trips. Eats displays cuisines and foods he identified as favorites, with an original illustration. The globe, destination geography, personal trip stories and transition films are future work.
+The seven book chapters are Home, Work, Travel, Eats, Activities, Learnings and Contact. Each has a scrollable introduction and a shared footer. The spreads share the alpine scenery and illustrated pages, and all use the same reversible turn. About opens in the text reader from Home and the footer. Activities covers strength training, running, hiking and walking. Travel lists the 41 places Jon-Michael supplied; the landscape photographs are concept images and do not document those trips. Eats displays cuisines and foods he identified as favorites, with an original illustration. Learnings contains draft notes on technology and delivery. The globe, destination geography, personal trip stories and transition films are future work.
 
-This is a **private design prototype** using a local copy of the portfolio content. It includes unlisted materials for review, including Health and draft notes in Ideas. Any text in an offline HTML can be inspected. Review the content, asset rights and links before public use. No live website, Studio CMS, Firebase project or public routing was changed.
+This is a **private design prototype** using a local copy of the portfolio content. It includes unlisted materials for review, including Health and draft notes in Learnings. Any text in an offline HTML can be inspected. Review the content, asset rights and links before public use. No live website, Studio CMS, Firebase project or public routing was changed.
 
 ## Edit and rebuild
 
@@ -41,8 +41,10 @@ The output is a single file at `dist/index.html`. Reopen it after building. To c
 | Introduction text, photo, links, section order, project summaries and footer | `content/editorial.json`                                 |
 | Travel regions and places visited                                             | `content/travel.json`                                    |
 | Favorite cuisines and foods                                                   | `content/eats.json`                                      |
+| Activities and their detail stories                                           | `content/activities.json`                                |
 | Reading components and scoped styles                                         | `src/chapters/Chapter.ts` and `src/chapters/Chapter.css` |
 | Eats index and scoped styles                                                  | `src/chapters/Eats.ts` and `src/chapters/Eats.css`       |
+| Activities cards and scoped styles                                            | `src/chapters/Activities.ts` and `src/chapters/Activities.css` |
 | Footer component and scoped styles                                           | `src/footer/Footer.ts` and `src/footer/Footer.css`       |
 | Shared actions and icons                                                     | `src/controls.ts`                                        |
 | Chapter names, headings, action labels, article copy, LinkedIn URL           | `content/site.json`                                      |
@@ -91,10 +93,11 @@ Reorder the `sections` array to change the reading order. Reuse an item on multi
 | `projects` | Rows linking to project articles       | `items` holds page IDs. Set `icon` and `summary` in `entries`. The page supplies its name and category. |
 | `features` | Photo links to stories                 | `items` holds page IDs. Set `icon`, `image` and `caption` in `entries`.                                 |
 | `story`    | A lead followed by sections of text    | `source` points to a page containing a lead and pairs of `h2` and `text` blocks.                        |
-| `notes`    | A list of draft notes and their status | `source` is `ideas`. Each note opens in the reader.                                                     |
+| `notes`    | A list of draft notes and their status | `source` is `learnings`. Each note opens in the reader.                                                 |
 | `travel`   | Visited places grouped by region      | Region names and place names live in `content/travel.json`; the page computes its count.               |
 | `eats`     | Favorite cuisines and foods           | The two groups live in `content/eats.json`; add a food by editing an `items` array.                    |
 | `insights` | Short editorial cards                 | Each `cards` entry has a `title` and `text` in `content/editorial.json`.                               |
+| `activities` | Activity cards linking to details  | Each entry in `content/activities.json` has an ID, title, summary, body, image and icon.              |
 
 An optional `more` action on a section takes a text label and a destination. For example, the following section lists two projects in the chosen order and links to the full Work chapter.
 

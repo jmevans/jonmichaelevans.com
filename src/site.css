@@ -302,6 +302,21 @@ canvas,
     display: none;
   }
 }
+@media (max-width: 440px) and (orientation: portrait) {
+  :root { --bar: 145px; }
+  #masthead {
+    grid-template-rows: 56px 86px;
+  }
+  #navigation {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-rows: repeat(2, 43px);
+  }
+  #navigation a {
+    justify-content: center;
+    font-size: clamp(12px, 3.3vw, 15px);
+  }
+}
 @media (max-height: 520px) and (orientation: landscape) {
   :root {
     --bar: 43px;

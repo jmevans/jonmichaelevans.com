@@ -1,4 +1,4 @@
-import { assets, chapters, destinations, favorites, indexFor, name, pages, type Link, type Page, type Tile } from './content'
+import { activities, assets, chapters, destinations, favorites, indexFor, name, pages, type Link, type Page, type Tile } from './content'
 import { byId, el, action as nextButton } from './controls'
 const dialog = document.querySelector('dialog')!
 const article = document.querySelector<HTMLElement>('dialog article')!
@@ -74,13 +74,26 @@ function populate(p: Page) {
 }
 export function read(id: string) {
   const i = indexFor(id)
-  if (id.startsWith('note-')) {
-    const note = pages.ideas.notes![Number(id.slice(5))]
+  if (id.startsWith('activity-')) {
+    const entry = activities.items.find((item) => `activity-${item.id}` === id)
+    if (!entry) return
+    populate({
+      ...pages.activities,
+      id,
+      eyebrow: 'Activities / ' + entry.title,
+      heading: entry.title,
+      lead: entry.short,
+      text: entry.body,
+      blocks: [],
+      actions: [],
+    })
+  } else if (id.startsWith('note-')) {
+    const note = pages.learnings.notes![Number(id.slice(5))]
     if (!note) return
     populate({
-      ...pages.ideas,
+      ...pages.learnings,
       id,
-      eyebrow: note.badge + ' / Ideas',
+      eyebrow: note.badge + ' / Learnings',
       heading: note.title,
       lead: note.text,
     })

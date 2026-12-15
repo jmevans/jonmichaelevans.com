@@ -16,9 +16,10 @@
   "navigation": [
     "home",
     "work",
-    "ideas",
     "travel",
     "eats",
+    "activities",
+    "learnings",
     "contact"
   ],
   "pages": [
@@ -48,8 +49,8 @@
           "icon": "device-laptop"
         },
         {
-          "label": "Health &\nPerformance",
-          "to": "health",
+          "label": "Activities &\nPerformance",
+          "to": "activities",
           "image": "run",
           "icon": "run"
         },
@@ -60,8 +61,8 @@
           "icon": "plane-tilt"
         },
         {
-          "label": "Ideas &\nExperiments",
-          "to": "ideas",
+          "label": "Learnings &\nNotes",
+          "to": "learnings",
           "image": "light",
           "icon": "bulb"
         }
@@ -130,20 +131,20 @@
       "actions": []
     },
     {
-      "id": "ideas",
-      "layout": "ideas",
-      "label": "Ideas",
-      "path": "/ideas",
-      "title": "Ideas",
+      "id": "learnings",
+      "layout": "learnings",
+      "label": "Learnings",
+      "path": "/learnings",
+      "title": "Learnings",
       "description": "Draft questions on software engineering, artificial intelligence and medical image integration.",
       "visibility": "unlisted",
-      "aliases": [],
+      "aliases": ["ideas", "reads"],
       "motion": {
         "effect": "inherit",
         "duration": 0
       },
-      "eyebrow": "Ideas / Notes & experiments",
-      "heading": "Always asking\nwhat’s next.",
+      "eyebrow": "Learnings / Notes & ideas",
+      "heading": "Ideas worth\nexploring.",
       "photo": "light",
       "alt": "",
       "lead": "Open questions from software and healthcare.",
@@ -214,6 +215,23 @@
       "photo": "eats",
       "alt": "Illustrated plate of pasta on a dark table.",
       "lead": "A growing collection of the cuisines and foods I love.",
+      "actions": []
+    },
+    {
+      "id": "activities",
+      "layout": "activities",
+      "label": "Activities",
+      "path": "/activities",
+      "title": "Activities",
+      "description": "Strength training, running, hiking and walking beyond the work.",
+      "visibility": "public",
+      "aliases": [],
+      "motion": { "effect": "inherit", "duration": 0 },
+      "eyebrow": "Activities / Away from the screen",
+      "heading": "Keep moving.\nKeep exploring.",
+      "photo": "run",
+      "alt": "Concept image of a runner on a sunlit trail.",
+      "lead": "Strength training, running and time outdoors are regular parts of my week.",
       "actions": []
     },
     {

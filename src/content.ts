@@ -3,6 +3,7 @@ import site from '../content/site.json'
 import book from '../content/book.json'
 import travel from '../content/travel.json'
 import eats from '../content/eats.json'
+import activityData from '../content/activities.json'
 
 export type Link = { to: string; text: string }
 export type Tile = { label: string; to: string; image: string; icon: string }
@@ -15,6 +16,7 @@ export type Page = {
   eyebrow: string
   actions: Link[]
   visibility: string
+  aliases?: string[]
   lead?: string
   text?: string
   description: string
@@ -41,7 +43,7 @@ export const chapters = book.order.map((id) => {
 })
 export type Chapter = (typeof chapters)[number]
 type Section = {
-  kind: 'projects' | 'notes' | 'story' | 'features' | 'travel' | 'eats' | 'insights'
+  kind: 'projects' | 'notes' | 'story' | 'features' | 'travel' | 'eats' | 'insights' | 'activities'
   title: string
   items?: string[]
   cards?: { title: string; text: string }[]
@@ -65,9 +67,10 @@ export const editorial = {
 }
 export const destinations = travel
 export const favorites = eats
+export const activities = activityData
 export const { profile, name, series } = site
 export const { motion } = book
-export const indexFor = (id: string) => chapters.findIndex((p) => p.id === id)
+export const indexFor = (id: string) => chapters.findIndex((p) => p.id === id || p.aliases?.includes(id))
 export const two = (n: number) => String(n).padStart(2, '0')
 export type Lettering = { width: number; shapes: [number, number][][][] }
 declare const BOOK_ASSETS: {

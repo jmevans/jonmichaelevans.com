@@ -111,7 +111,7 @@ try {
   await p.emulateMedia({ reducedMotion: 'reduce' })
   for (const [id, detail, title] of [
     ['work', 'modulim', /Modulim/i],
-    ['ideas', 'note-1', /Modernizing/i],
+    ['learnings', 'note-1', /Modernizing/i],
     ['contact', 'resume', /Jon Michael Evans/i],
   ]) {
     await p.locator('#dots [data-to="' + id + '"]').click()
@@ -127,6 +127,9 @@ try {
     assert.match(await p.locator('dialog article').innerText(), expected)
     await p.keyboard.press('Escape')
   }
+  await p.locator('#dots [data-to="activities"]').click()
+  await at(p, 'activities')
+  await article(p, '#targets [data-to="activity-running"]', /Running/i)
   console.log('History, skip control, all chapters, modal articles and reduced motion passed')
   await p.locator('#footer-chapters [data-to="home"]').click()
   await at(p, 'home')
@@ -180,13 +183,19 @@ try {
   const fallback = await setup({ viewport: { width: 320, height: 620 } }, '#work', true)
   await at(fallback, 'work')
   await article(fallback, '#companion [data-to="registry"]', /Immunization/i)
-  await fallback.locator('#footer-chapters [data-to="ideas"]').click()
-  await at(fallback, 'ideas')
+  await fallback.locator('#footer-chapters [data-to="learnings"]').click()
+  await at(fallback, 'learnings')
   assert.equal(await fallback.locator('.note-row').count(), 6)
   await article(fallback, '.note-row[data-to="note-1"]', /Modernizing/i)
+  await fallback.locator('#navigation [data-to="activities"]').click()
+  await at(fallback, 'activities')
+  assert.equal(await fallback.locator('.activity-card').count(), 3)
+  await article(fallback, '.activity-card[data-to="activity-strength"]', /Strength training/i)
   await fallback.locator('#navigation [data-to="eats"]').click()
   await at(fallback, 'eats')
   assert.equal(await fallback.locator('.eats-group li').count(), 13)
+  await fallback.goto(url + '#ideas')
+  await at(fallback, 'learnings')
   assert.deepEqual(errors, [])
   console.log('Direct URL, WebGL fallback and offline checks passed')
 } finally {

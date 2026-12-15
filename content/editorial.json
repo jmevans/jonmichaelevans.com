@@ -44,14 +44,14 @@
         { "kind": "projects", "title": "Projects & ventures", "items": ["registry", "modulim", "alphanuity", "gapr"] }
       ]
     },
-    "ideas": {
-      "title": "Field",
-      "accent": "notes.",
+    "learnings": {
+      "title": "Things I’m",
+      "accent": "thinking about.",
       "lead": "Questions from years of building, modernizing and supporting software.",
       "body": "These are working notes rather than finished articles. I’m interested in the decisions teams make when requirements are incomplete, systems are already in use and new tools arrive faster than the rules for using them.",
       "photo": "light",
       "sections": [
-        { "kind": "notes", "title": "From my notebook", "source": "ideas" }
+        { "kind": "notes", "title": "From my notebook", "source": "learnings" }
       ]
     },
     "life": {
@@ -82,6 +82,16 @@
       "photo": "eats",
       "sections": [
         { "kind": "eats", "title": "What I love" }
+      ]
+    },
+    "activities": {
+      "title": "Move.",
+      "accent": "Explore.",
+      "lead": "Strength training, running and time outdoors are regular parts of my week.",
+      "body": "I keep returning to activities that reward consistency and give me a reason to step away from a screen. The details change with the season, but movement stays in the picture.",
+      "photo": "run",
+      "sections": [
+        { "kind": "activities", "title": "What keeps me moving" }
       ]
     },
     "contact": {

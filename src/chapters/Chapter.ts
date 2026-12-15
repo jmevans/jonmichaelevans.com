@@ -1,6 +1,7 @@
 import { assets, chapters, destinations, editorial, pages, two, type Chapter, type Link } from '../content'
 import { action, byId, el, icon } from '../controls'
 import { eatsIndex } from './Eats'
+import { activityCards } from './Activities'
 
 function intro(p: Chapter) {
   const copy = editorial.chapters[p.id]
@@ -174,6 +175,9 @@ export function updateCompanion(index: number) {
         break
       case 'insights':
         section.append(insights(spec.cards!))
+        break
+      case 'activities':
+        section.append(activityCards())
         break
     }
     body.append(section)

@@ -39,6 +39,7 @@ const book = JSON.parse(read('content/book.json'))
 const editorial = JSON.parse(read('content/editorial.json'))
 const travel = JSON.parse(read('content/travel.json'))
 const eats = JSON.parse(read('content/eats.json'))
+const activities = JSON.parse(read('content/activities.json'))
 const uri = (file, type) =>
   'data:' + type + ';base64,' + fs.readFileSync('assets/' + file).toString('base64')
 const images = {},
@@ -95,10 +96,12 @@ const ids = new Set(site.pages.filter((p) => p.visibility !== 'draft').map((p) =
 const valid = new Set([
   ...ids,
   'profile',
-  ...site.pages.find((p) => p.id === 'ideas').notes.map((_, i) => 'note-' + i),
+  ...site.pages.find((p) => p.id === 'learnings').notes.map((_, i) => 'note-' + i),
+  ...activities.items.map((item) => 'activity-' + item.id),
 ])
 if (new Set(book.order).size !== book.order.length || book.order[0] !== 'home')
   throw Error('Check book order')
+if (site.navigation.join(',') !== book.order.join(',')) throw Error('Navigation and book order differ')
 for (const id of book.order) {
   const p = site.pages.find((p) => p.id === id)
   if (!ids.has(id)) throw Error('Unknown or draft chapter ' + id)
@@ -121,9 +124,12 @@ for (const id of book.order) {
   const p = site.pages.find((p) => p.id === id)
   for (const link of entry.actions ?? p.actions) check(valid.has(link.to), id + ' / ' + link.to)
   for (const spec of entry.sections) {
-    check(spec.title && ['story', 'projects', 'features', 'notes', 'travel', 'eats', 'insights'].includes(spec.kind), id)
+    check(spec.title && ['story', 'projects', 'features', 'notes', 'travel', 'eats', 'insights', 'activities'].includes(spec.kind), id)
     if (spec.more) check(valid.has(spec.more.to), spec.title)
-    if (spec.kind === 'insights') {
+    if (spec.kind === 'activities') {
+      check(activities.items?.length && activities.items.every((item) => item.id && item.title && item.short && item.body && images[item.image] && icons[item.icon]?.length), spec.title)
+      check(new Set(activities.items.map((item) => item.id)).size === activities.items.length, spec.title)
+    } else if (spec.kind === 'insights') {
       check(spec.cards?.length && spec.cards.every((card) => card.title?.trim() && card.text?.trim()), spec.title)
     } else if (spec.kind === 'eats') {
       check(eats.groups?.length && eats.groups.every((group) => group.name && group.items?.length && group.items.every((item) => typeof item === 'string' && item.trim())), spec.title)
@@ -135,7 +141,7 @@ for (const id of book.order) {
       const page = site.pages.find((p) => p.id === spec.source)
       check(
         ids.has(spec.source) &&
-          (spec.kind === 'story' ? page.blocks?.length : page.id === 'ideas' && page.notes?.length),
+          (spec.kind === 'story' ? page.blocks?.length : page.id === 'learnings' && page.notes?.length),
         spec.title,
       )
     } else {
@@ -180,7 +186,7 @@ const html = read('src/index.html')
   .replace('/*BOOT*/', () => bundle('boot'))
   .replace('/*PALETTES*/', () => paletteCss)
   .replace('/*CSS*/', () =>
-    ['site', 'theme/ThemeSwitch', 'reader', 'chapters/Chapter', 'chapters/Eats', 'footer/Footer']
+    ['site', 'theme/ThemeSwitch', 'reader', 'chapters/Chapter', 'chapters/Eats', 'chapters/Activities', 'footer/Footer']
       .map((key) => read('src/' + key + '.css'))
       .join('\n'),
   )
