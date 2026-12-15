@@ -18,6 +18,7 @@
     "about",
     "work",
     "ideas",
+    "travel",
     "life",
     "contact"
   ],
@@ -96,7 +97,7 @@
       "heading": "The person\nbehind the work.",
       "photo": "portrait-room",
       "alt": "Jon Michael Evans in a navy blazer and white shirt.",
-      "lead": "I’m Jon. I started out writing software. These days I’m just as likely to be talking through a problem with a client as I am to be working on the code.",
+      "lead": "I’m Jon-Michael. I started out writing software. These days I’m just as likely to be talking through a problem with a client as I am to be working on the code.",
       "text": "Through Alphanuity, I’ve built engineering teams in the U.S. and Vietnam and worked on everything from medical imaging to California’s immunization registry.",
       "actions": [
         {
@@ -595,19 +596,18 @@
     {
       "id": "travel",
       "layout": "article",
-      "label": "Travel & exploration",
-      "path": "/life/travel",
-      "title": "Travel & exploration",
-      "description": "An illustrative landscape study featuring a coastline and alpine ridge.",
-      "visibility": "unlisted",
+      "label": "Travel",
+      "path": "/travel",
+      "title": "Travel",
+      "description": "Places Jon-Michael Evans has visited outside the United States, with room for stories and photos from future entries.",
+      "visibility": "public",
       "aliases": [],
       "motion": {
         "effect": "inherit",
         "duration": 0
       },
-      "parent": "life",
-      "heading": "Travel & exploration",
-      "eyebrow": "Life / Visual study",
+      "heading": "The world\nis an open\nbook.",
+      "eyebrow": "Travel / Places visited",
       "wide": true,
       "blocks": [
         {

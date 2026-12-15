@@ -1,4 +1,4 @@
-import { assets, chapters, editorial, pages, two, type Chapter, type Link } from '../content'
+import { assets, chapters, destinations, editorial, pages, two, type Chapter, type Link } from '../content'
 import { action, byId, el, icon } from '../controls'
 
 function intro(p: Chapter) {
@@ -117,6 +117,22 @@ function story(id: string) {
   return strip
 }
 
+function travelPlaces() {
+  const wrap = el('div', '', 'travel-places')
+  const count = destinations.regions.reduce((total, region) => total + region.places.length, 0)
+  wrap.append(el('p', `${count} places visited outside the United States`, 'travel-total'))
+  wrap.append(el('p', destinations.intro, 'travel-intro'))
+  for (const region of destinations.regions) {
+    const group = el('section', '', 'travel-region')
+    group.append(el('h3', region.name))
+    const list = el('ul')
+    for (const place of region.places) list.append(el('li', place))
+    group.append(list)
+    wrap.append(group)
+  }
+  return wrap
+}
+
 export function updateCompanion(index: number) {
   const p = chapters[index]
   const region = byId('companion')
@@ -138,6 +154,9 @@ export function updateCompanion(index: number) {
         break
       case 'notes':
         section.append(notes(spec.source!))
+        break
+      case 'travel':
+        section.append(travelPlaces())
         break
     }
     body.append(section)

@@ -17,7 +17,7 @@ This Three.js prototype opens flat. A river printed across both pages ties the s
 
 ## Scope
 
-Home and About have individual compositions. Each of the six chapters has its own scrollable introduction and a shared footer. The six spreads share the alpine scenery and illustrated pages. Work, Ideas, Life and Contact use a shared chapter layout. All chapters use the same reversible turn. Travel opens the existing concept photography and captions. The globe, destination geography, personal trip stories and transition films are future work.
+Home and About have individual compositions. Each of the seven chapters has its own scrollable introduction and a shared footer. The seven spreads share the alpine scenery and illustrated pages. Work, Ideas, Travel, Life and Contact use a shared chapter layout. All chapters use the same reversible turn. Travel lists the 41 places Jon-Michael supplied; the photographs are concept images and do not document those trips. The globe, destination geography, personal trip stories and transition films are future work.
 
 This is a **private design prototype** using a local copy of the portfolio content. It includes unlisted materials for review, including Ideas, Health and Travel. Any text in an offline HTML can be inspected. Review the content, asset rights and links before public use. No live website, Studio CMS, Firebase project or public routing was changed.
 
@@ -38,6 +38,7 @@ The output is a single file at `dist/index.html`. Reopen it after building. To c
 | Default theme for visitors without a saved preference                        | `theme` in `content/site.json`                           |
 | Theme control, storage, first paint and book palette                         | `src/theme/`                                             |
 | Introduction text, photo, links, section order, project summaries and footer | `content/editorial.json`                                 |
+| Travel regions and places visited                                             | `content/travel.json`                                    |
 | Reading components and scoped styles                                         | `src/chapters/Chapter.ts` and `src/chapters/Chapter.css` |
 | Footer component and scoped styles                                           | `src/footer/Footer.ts` and `src/footer/Footer.css`       |
 | Shared actions and icons                                                     | `src/controls.ts`                                        |
@@ -88,6 +89,7 @@ Reorder the `sections` array to change the reading order. Reuse an item on multi
 | `features` | Photo links to stories                 | `items` holds page IDs. Set `icon`, `image` and `caption` in `entries`.                                 |
 | `story`    | A lead followed by sections of text    | `source` points to a page containing a lead and pairs of `h2` and `text` blocks.                        |
 | `notes`    | A list of draft notes and their status | `source` is `ideas`. Each note opens in the reader.                                                     |
+| `travel`   | Visited places grouped by region      | Region names and place names live in `content/travel.json`; the page computes its count.               |
 
 An optional `more` action on a section takes a text label and a destination. For example, the following section lists two projects in the chosen order and links to the full Work chapter.
 

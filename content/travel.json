@@ -1,0 +1,25 @@
+{
+  "intro": "A record of places I’ve visited outside the United States. Some are countries; others are territories or regions. Stories, photographs and favorite meals can be added as I revisit each trip.",
+  "regions": [
+    {
+      "name": "Europe & Mediterranean",
+      "places": ["Portugal", "Spain", "France", "Monaco", "England", "Belgium", "Netherlands", "Germany", "Italy", "Vatican City", "Czech Republic", "Austria", "Hungary", "Croatia", "Greece", "Turkey"]
+    },
+    {
+      "name": "Asia",
+      "places": ["Thailand", "Cambodia", "Vietnam", "Malaysia", "Singapore", "Hong Kong", "Taiwan", "China", "Indonesia", "Japan", "Korea", "Philippines"]
+    },
+    {
+      "name": "Americas & Caribbean",
+      "places": ["Canada", "Mexico", "Costa Rica", "Cuba", "Bahamas", "Cayman Islands"]
+    },
+    {
+      "name": "Africa & Indian Ocean",
+      "places": ["South Africa", "Seychelles", "Maldives", "Zimbabwe"]
+    },
+    {
+      "name": "Oceania",
+      "places": ["Australia", "Fiji", "New Zealand"]
+    }
+  ]
+}

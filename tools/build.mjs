@@ -37,6 +37,7 @@ const paletteCss = modes
   .join('\n')
 const book = JSON.parse(read('content/book.json'))
 const editorial = JSON.parse(read('content/editorial.json'))
+const travel = JSON.parse(read('content/travel.json'))
 const uri = (file, type) =>
   'data:' + type + ';base64,' + fs.readFileSync('assets/' + file).toString('base64')
 const images = {},
@@ -119,9 +120,13 @@ for (const id of book.order) {
   const p = site.pages.find((p) => p.id === id)
   for (const link of entry.actions ?? p.actions) check(valid.has(link.to), id + ' / ' + link.to)
   for (const spec of entry.sections) {
-    check(spec.title && ['story', 'projects', 'features', 'notes'].includes(spec.kind), id)
+    check(spec.title && ['story', 'projects', 'features', 'notes', 'travel'].includes(spec.kind), id)
     if (spec.more) check(valid.has(spec.more.to), spec.title)
-    if (spec.kind === 'story' || spec.kind === 'notes') {
+    if (spec.kind === 'travel') {
+      check(travel.regions?.length && travel.regions.every((region) => region.name && region.places?.length && region.places.every((place) => typeof place === 'string' && place.trim())), spec.title)
+      const places = travel.regions.flatMap((region) => region.places)
+      check(new Set(places).size === places.length, spec.title + ' / duplicate place')
+    } else if (spec.kind === 'story' || spec.kind === 'notes') {
       const page = site.pages.find((p) => p.id === spec.source)
       check(
         ids.has(spec.source) &&

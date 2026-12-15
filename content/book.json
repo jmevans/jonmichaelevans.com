@@ -1,5 +1,5 @@
 {
-  "order": ["home", "about", "work", "ideas", "life", "contact"],
+  "order": ["home", "about", "work", "ideas", "travel", "life", "contact"],
   "motion": { "openMs": 3870, "turnMs": 2280, "dragThreshold": 0.33, "parallax": 0.071 },
   "chapters": {
     "about": {
@@ -22,6 +22,13 @@
         ["AI-assisted\nDevelopment", "note-0", "laptop", "code"],
         ["Modernizing\nLive Apps", "note-1", "light", "bulb"],
         ["Medical\nImaging", "note-2", "alpine", "medical-cross"]
+      ]
+    },
+    "travel": {
+      "photo": "coast",
+      "cards": [
+        ["Places\nVisited", "travel", "coast", "plane-tilt"],
+        ["Beyond\nthe Work", "life", "ridgeline", "heart"]
       ]
     },
     "life": {

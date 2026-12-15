@@ -55,6 +55,7 @@ try {
   await stroke(52, 208, 219, 0)
   await wait('home')
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), true)
+  await page.locator('#site-footer [data-to="privacy"]').scrollIntoViewIfNeeded()
   await page.locator('#site-footer [data-to="privacy"]').tap()
   await page.waitForSelector('dialog[open]')
   await page.locator('#close').tap()

@@ -53,6 +53,16 @@
         { "kind": "features", "title": "Interests", "items": ["health", "travel"] }
       ]
     },
+    "travel": {
+      "title": "Places I’ve",
+      "accent": "been.",
+      "lead": "Forty-one places outside the United States, and many more stories to tell.",
+      "body": "From cities and coastlines to mountains and markets, I keep finding reasons to explore.",
+      "photo": "coast",
+      "sections": [
+        { "kind": "travel", "title": "The places" }
+      ]
+    },
     "contact": {
       "title": "Let’s",
       "accent": "talk.",

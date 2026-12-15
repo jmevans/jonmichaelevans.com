@@ -1,6 +1,7 @@
 import copy from '../content/editorial.json'
 import site from '../content/site.json'
 import book from '../content/book.json'
+import travel from '../content/travel.json'
 
 export type Link = { to: string; text: string }
 export type Tile = { label: string; to: string; image: string; icon: string }
@@ -39,7 +40,7 @@ export const chapters = book.order.map((id) => {
 })
 export type Chapter = (typeof chapters)[number]
 type Section = {
-  kind: 'projects' | 'notes' | 'story' | 'features'
+  kind: 'projects' | 'notes' | 'story' | 'features' | 'travel'
   title: string
   items?: string[]
   source?: string
@@ -60,6 +61,7 @@ export const editorial = {
   entries: copy.entries as Record<string, Entry>,
   footer: copy.footer,
 }
+export const destinations = travel
 export const { profile, name, series } = site
 export const { motion } = book
 export const indexFor = (id: string) => chapters.findIndex((p) => p.id === id)
