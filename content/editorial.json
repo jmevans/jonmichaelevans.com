@@ -45,12 +45,17 @@
       ]
     },
     "learnings": {
-      "title": "Things I’m",
-      "accent": "thinking about.",
-      "lead": "Questions from years of building, modernizing and supporting software.",
-      "body": "These are working notes rather than finished articles. I’m interested in the decisions teams make when requirements are incomplete, systems are already in use and new tools arrive faster than the rules for using them.",
+      "title": "Always",
+      "accent": "learning.",
+      "lead": "Artificial intelligence, books and videos that shape what I explore next.",
+      "body": "I’m collecting useful ideas and working notes here. Specific books and videos can be added as I write about what I took from them.",
       "photo": "light",
       "sections": [
+        { "kind": "insights", "title": "Explore the shelf", "cards": [
+          { "title": "Artificial intelligence", "text": "Experiments with AI tools, practical limits and what I learn from applying them to real software work." },
+          { "title": "Books", "text": "A place for books and the ideas that stay with me. Recommendations and notes will appear here as I write them." },
+          { "title": "Videos", "text": "Talks, demonstrations and films that explain an idea particularly well. I’ll add specific picks and why they matter." }
+        ] },
         { "kind": "notes", "title": "From my notebook", "source": "learnings" }
       ]
     },

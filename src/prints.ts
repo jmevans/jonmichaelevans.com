@@ -175,8 +175,34 @@ export function turnPrint(palette: BookPalette, n: number, label: string) {
   })
 }
 export function tilePrint(t: Tile) {
-  return paper(640, 600, (c, w, h) => {
-    printPhoto(c, t.image, 0, 0, w, h, 0.475)
+  return paper(640, 600, (c, w, h) => paintTile(c, w, h, t))
+}
+export function paintTile(c: Ctx, w: number, h: number, t: Tile) {
+    c.clearRect(0, 0, w, h)
+    if (t.to === 'travel') {
+      c.fillStyle = fade(c, 0, 0, w, h, ['#123f53', '#09232c'])
+      c.fillRect(0, 0, w, h)
+      c.strokeStyle = 'rgba(218,182,118,.35)'
+      c.lineWidth = 2
+      for (let n = 0; n < 14; n++) {
+        c.beginPath()
+        c.ellipse(w * .52, h * .43, 95 + n * 17, 54 + n * 13, -.28, 0, Math.PI * 2)
+        c.stroke()
+      }
+      c.fillStyle = '#d0b27d'
+      c.beginPath(); c.arc(w * .52, h * .38, 85, 0, Math.PI * 2); c.fill()
+      c.strokeStyle = '#f7ddb1'; c.lineWidth = 8
+      c.beginPath(); c.arc(w * .52, h * .38, 85, 0, Math.PI * 2); c.stroke()
+      c.strokeStyle = '#247f87'; c.lineWidth = 13
+      c.beginPath(); c.moveTo(280, 220); c.lineTo(350, 280); c.lineTo(388, 206); c.stroke()
+    } else if (t.to === 'eats') {
+      c.fillStyle = fade(c, 0, 0, w, h, ['#403020', '#121b1c'])
+      c.fillRect(0, 0, w, h)
+      c.fillStyle = '#e2cfae'; c.beginPath(); c.ellipse(325, 235, 170, 130, 0, 0, Math.PI * 2); c.fill()
+      c.fillStyle = '#4b7063'; c.beginPath(); c.ellipse(325, 235, 123, 89, 0, 0, Math.PI * 2); c.fill()
+      c.strokeStyle = '#eab675'; c.lineWidth = 7
+      for (let i=0;i<6;i++) { c.beginPath(); c.arc(325,235,28+i*13,.3+i*.22,4.4+i*.12); c.stroke() }
+    } else printPhoto(c, t.image, 0, 0, w, h, 0.475)
     fill(c, fade(c, 0, 0, 0, h, ['#0000', '#0000', '#0a0b0d05', '#05050797', '#06070af9', '#0a0909']))
     // Counter-skew the lettering on each slanted photo mount.
     c.save()
@@ -195,7 +221,6 @@ export function tilePrint(t: Tile) {
     lines.forEach((s, i) => stamp(c, s, 193, lines.length === 1 ? 499 : 460 + i * 70, 66, 'white', 388))
     c.restore()
     grain(c, 6)
-  })
 }
 export function actionPrint(palette: BookPalette, label: string, primary: boolean) {
   return themedPaper(palette, 720, 172, (c, w, h, { book, ui }) => {

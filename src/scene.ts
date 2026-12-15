@@ -95,6 +95,7 @@ export function buildScene(stage: HTMLElement, canvas: HTMLCanvasElement, mode: 
       }
     }
     spread.fold(rise)
+    const looping = rise > 0.99 && spread.tick(elapsed)
     shell(angle)
     hills(rise)
     leaf(phase, frame)
@@ -157,7 +158,7 @@ export function buildScene(stage: HTMLElement, canvas: HTMLCanvasElement, mode: 
     camera.setViewOffset(w, h, 0, (-mid * h) / extent, w, h)
     camera.updateProjectionMatrix()
     renderer.render(scene, camera)
-    return settling
+    return settling || looping
   }
   function position(hit: Hit, el: HTMLElement) {
     const [a, b, c, d] = hit.bounds

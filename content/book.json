@@ -12,23 +12,25 @@
     },
     "learnings": {
       "cards": [
-        ["AI-assisted\nDevelopment", "note-0", "laptop", "code"],
-        ["Modernizing\nLive Apps", "note-1", "light", "bulb"],
-        ["Medical\nImaging", "note-2", "alpine", "medical-cross"]
+        ["Artificial\nIntelligence", "learnings", "laptop", "code"],
+        ["Books", "learnings", "light", "bulb"],
+        ["Videos", "learnings", "alpine", "bulb"]
       ]
     },
     "travel": {
       "photo": "coast",
       "cards": [
-        ["Places\nVisited", "travel", "coast", "plane-tilt"],
-        ["At the\nTable", "eats", "eats", "heart"]
+        ["Portugal", "travel", "coast", "plane-tilt"],
+        ["Spain", "travel", "coast", "plane-tilt"],
+        ["France", "travel", "coast", "plane-tilt"]
       ]
     },
     "eats": {
       "photo": "eats",
       "cards": [
-        ["Cuisines &\nFavorites", "eats", "eats", "heart"],
-        ["Places\nVisited", "travel", "coast", "plane-tilt"]
+        ["Italian", "eats", "eats", "heart"],
+        ["Vietnamese", "eats", "eats", "heart"],
+        ["Thai", "eats", "eats", "heart"]
       ]
     },
     "activities": {

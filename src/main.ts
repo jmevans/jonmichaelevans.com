@@ -137,7 +137,11 @@ function paint(elapsed: number) {
   if (!scene) return false
   const animating = scene.paint(frame, x, y, hover, elapsed, yaw, elevation)
   if (!targets.hidden)
-    scene.hits(active).forEach((hit, i) => scene!.position(hit, targets.children[i] as HTMLElement))
+    scene.hits(active).forEach((hit, i) => {
+      const button = targets.children[i] as HTMLElement
+      button.setAttribute('aria-label', hit.label)
+      scene!.position(hit, button)
+    })
   return animating
 }
 function draw(time: number) {
@@ -219,7 +223,7 @@ function go(to: string, origin: HTMLElement) {
       companion.contains(origin) ||
       (reading() && stage.getBoundingClientRect().bottom <= byId('masthead').offsetHeight)
     if (reading()) dismiss()
-    if (below) {
+    if (below || (i === active && targets.contains(origin))) {
       changeInPlace(i)
       showContent()
     } else {
@@ -400,6 +404,9 @@ async function start() {
     })
     observer.observe(stage)
     canvas.addEventListener('webglcontextlost', fallback)
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) refresh()
+    })
     reduced.addEventListener('change', () => {
       targetX = targetY = 0
       if (anim) finish()

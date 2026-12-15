@@ -111,7 +111,6 @@ try {
   await p.emulateMedia({ reducedMotion: 'reduce' })
   for (const [id, detail, title] of [
     ['work', 'modulim', /Modulim/i],
-    ['learnings', 'note-1', /Modernizing/i],
     ['contact', 'resume', /Jon Michael Evans/i],
   ]) {
     await p.locator('#dots [data-to="' + id + '"]').click()
@@ -127,6 +126,13 @@ try {
     assert.match(await p.locator('dialog article').innerText(), expected)
     await p.keyboard.press('Escape')
   }
+  await p.locator('#dots [data-to="learnings"]').click()
+  await at(p, 'learnings')
+  assert.deepEqual(await p.locator('#targets button').evaluateAll((buttons) => buttons.map((button) => button.ariaLabel)), ['Artificial Intelligence', 'Books', 'Videos'])
+  await p.locator('#targets button').first().click()
+  assert.equal(await p.evaluate(() => document.activeElement.id), 'companion')
+  assert.equal(await p.locator('.insight-card').count(), 3)
+  await article(p, '.note-row[data-to="note-1"]', /Modernizing/i)
   await p.locator('#dots [data-to="activities"]').click()
   await at(p, 'activities')
   await article(p, '#targets [data-to="activity-running"]', /Running/i)

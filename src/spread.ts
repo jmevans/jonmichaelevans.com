@@ -1,6 +1,6 @@
 import * as T from 'three'
 import type { BookPalette } from './theme/BookPalette'
-import { assets, chapters, type Tile, type Link } from './content'
+import { assets, chapters, destinations, favorites, type Tile, type Link } from './content'
 import {
   mount,
   ink,
@@ -23,11 +23,15 @@ import {
   themedPaper,
   printPhoto,
   tilePrint,
+  paintTile,
   actionPrint,
   bioPrint,
 } from './prints'
 import { hinge, score } from './landscape'
 import { smooth } from './motion'
+import { createGlobe } from './globe'
+import { createSurfCutout } from './surf'
+import { createBrainCutout } from './brain'
 
 export type Hit = {
   key: string
@@ -37,6 +41,7 @@ export type Hit = {
   bounds: [number, number, number, number]
   lift: number
   kind: 'tile' | 'action'
+  update?: (tile: Tile) => void
 }
 type Fold = (t: number) => void
 const bronze = new T.MeshLambertMaterial({ color: '#9c774d', side: T.DoubleSide })
@@ -70,7 +75,8 @@ function card(parent: T.Group, t: Tile, i: number, n: number, folds: Fold[]) {
     back = points(0, -0.055)
   face(edge, '#ffe3b9')
   face(back, '#865939')
-  face(points(0.019, 0.003), tilePrint(t))
+  const print = tilePrint(t)
+  face(points(0.019, 0.003), print)
   for (let j = 0; j < 4; j++) {
     const k = (j + 1) % 4
     quad(pivot, edge[j], edge[k], back[k], back[j], j % 2 === 0 ? trim : bronze)
@@ -96,6 +102,12 @@ function card(parent: T.Group, t: Tile, i: number, n: number, folds: Fold[]) {
     bounds: [-half + 0.11, 0.035, half + u - 0.13, h],
     lift: 0,
     kind: 'tile',
+    update(tile) {
+      const c = (print.image as HTMLCanvasElement).getContext('2d')!
+      paintTile(c, c.canvas.width, c.canvas.height, tile)
+      print.needsUpdate = true
+      hit.label = tile.label.replace(/\n/g, ' ')
+    },
   }
   folds.push((rise) => {
     const t = smooth(0.507 + i * 0.044, 0.87 + i * 0.042, rise)
@@ -197,7 +209,11 @@ export function createSpread(parent: T.Group, index: number, palette: BookPalett
   )
   const art = mount(focus)
   art.scale.setScalar(home ? 0.884 : 0.901)
+  let spinGlobe: ((elapsed: number) => void) | undefined
   if (home || about) cutoutPortrait(art, about)
+  else if (p.id === 'travel') spinGlobe = createGlobe(art)
+  else if (p.id === 'activities') createSurfCutout(art)
+  else if (p.id === 'learnings') createBrainCutout(art)
   else {
     const photo = paper(840, 1080, (c, w, h) => {
       printPhoto(c, p.photo, 0, 0, w, h, p.id === 'contact' ? 0 : 0.5)
@@ -349,12 +365,32 @@ export function createSpread(parent: T.Group, index: number, palette: BookPalett
       })
     })
   p.tiles.forEach((tile, i) => hits.push(card(root, tile, i, p.tiles.length, folds)))
+  const rotating = p.id === 'travel'
+    ? destinations.regions.flatMap((region) => region.places)
+    : p.id === 'eats' ? favorites.groups.flatMap((group) => group.items) : []
+  let nextRotation = performance.now() + 3600
+  let rotation = 0
   return {
     root,
     hits,
     fold(rise: number) {
       root.visible = rise > 0.001
       if (root.visible) for (const fn of folds) fn(rise)
+    },
+    tick(elapsed: number) {
+      if (document.hidden || matchMedia('(prefers-reduced-motion: reduce)').matches) return false
+      spinGlobe?.(elapsed)
+      if (rotating.length) {
+        if (performance.now() >= nextRotation) {
+          nextRotation = performance.now() + 3600
+          rotation = (rotation + p.tiles.length) % rotating.length
+          for (let i = 0; i < p.tiles.length; i++) {
+            const name = rotating[(rotation + i) % rotating.length]
+            hits[i].update?.({ ...p.tiles[i], label: name })
+          }
+        }
+      }
+      return !!spinGlobe || rotating.length > 0
     },
   }
 }

@@ -136,18 +136,18 @@
       "label": "Learnings",
       "path": "/learnings",
       "title": "Learnings",
-      "description": "Draft questions on software engineering, artificial intelligence and medical image integration.",
+      "description": "Artificial intelligence, books, videos and working notes.",
       "visibility": "unlisted",
       "aliases": ["ideas", "reads"],
       "motion": {
         "effect": "inherit",
         "duration": 0
       },
-      "eyebrow": "Learnings / Notes & ideas",
+      "eyebrow": "Learnings / AI, books & videos",
       "heading": "Ideas worth\nexploring.",
       "photo": "light",
       "alt": "",
-      "lead": "Open questions from software and healthcare.",
+      "lead": "Artificial intelligence, books and videos that shape what I explore next.",
       "notes": [
         {
           "title": "AI-assisted development",
