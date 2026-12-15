@@ -1,6 +1,6 @@
 import * as T from 'three'
 import type { BookPalette } from './theme/BookPalette'
-import { assets, chapters, destinations, favorites, type Tile, type Link } from './content'
+import { assets, chapters, type Tile, type Link } from './content'
 import {
   mount,
   ink,
@@ -69,7 +69,7 @@ function card(parent: T.Group, t: Tile, i: number, n: number, folds: Fold[]) {
     [half + u - pad, h - pad, z],
     [-half + u + pad, h - pad, z],
   ]
-  const face = (coords: Corner[], map: T.Texture | string) =>
+  const face = (coords: Corner[], map: T.Texture | T.Material | string) =>
     quad(pivot, coords[0], coords[1], coords[2], coords[3], map)
   const edge = points(0, 0),
     back = points(0, -0.055)
@@ -77,6 +77,28 @@ function card(parent: T.Group, t: Tile, i: number, n: number, folds: Fold[]) {
   face(back, '#865939')
   const print = tilePrint(t)
   face(points(0.019, 0.003), print)
+  // The last image fades off the new print. Reuse the two canvases on each turn.
+  function previousPrint() {
+    const map = paper(print.image.width, print.image.height, () => {})
+    const surface = ink(map, { transparent: true, depthWrite: false })
+    const overlay = face(points(0.019, 0.006), surface)
+    const context = (map.image as HTMLCanvasElement).getContext('2d')!
+    let start = 0
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)')
+    folds.push(() => {
+      if (!overlay.visible) return
+      surface.opacity = reduced.matches ? 0 : 1 - smooth(0, 360, performance.now() - start)
+      overlay.visible = surface.opacity > 0
+    })
+    return () => {
+      context.drawImage(print.image, 0, 0)
+      map.needsUpdate = true
+      overlay.visible = true
+      surface.opacity = 1
+      start = performance.now()
+    }
+  }
+  let dissolve: (() => void) | undefined
   for (let j = 0; j < 4; j++) {
     const k = (j + 1) % 4
     quad(pivot, edge[j], edge[k], back[k], back[j], j % 2 === 0 ? trim : bronze)
@@ -103,6 +125,8 @@ function card(parent: T.Group, t: Tile, i: number, n: number, folds: Fold[]) {
     lift: 0,
     kind: 'tile',
     update(tile) {
+      dissolve ??= previousPrint()
+      dissolve()
       const c = (print.image as HTMLCanvasElement).getContext('2d')!
       paintTile(c, c.canvas.width, c.canvas.height, tile)
       print.needsUpdate = true
@@ -121,7 +145,14 @@ function card(parent: T.Group, t: Tile, i: number, n: number, folds: Fold[]) {
   return hit
 }
 
-function action(palette: BookPalette, parent: T.Group, link: Link, i: number, x: number, y: number) {
+function action(
+  palette: BookPalette,
+  parent: T.Group,
+  link: Link,
+  i: number,
+  x: number,
+  y: number,
+) {
   const g = mount(parent, x, y, 0.23)
   const w = 1.769,
     h = 0.424
@@ -176,7 +207,14 @@ function easel(palette: BookPalette, parent: T.Group, w: number, h: number) {
       base: Corner = [x, 0, -0.047]
     quad(parent, base, back, top, top, bronze)
   }
-  quad(parent, [-a + 0.118, gap, 0], [-a, h, 0], [-a - 0.25, h, -0.23], [-a + 0.118, gap, -0.2], wood)
+  quad(
+    parent,
+    [-a + 0.118, gap, 0],
+    [-a, h, 0],
+    [-a - 0.25, h, -0.23],
+    [-a + 0.118, gap, -0.2],
+    wood,
+  )
   quad(parent, [a - 0.118, gap, 0], [a, h, 0], [a + 0.25, h, -0.23], [a - 0.118, gap, -0.2], wood)
   gild(parent, [a, h, 0.012], [-a, h, 0.012], 0.014)
 }
@@ -209,9 +247,9 @@ export function createSpread(parent: T.Group, index: number, palette: BookPalett
   )
   const art = mount(focus)
   art.scale.setScalar(home ? 0.884 : 0.901)
-  let spinGlobe: ((elapsed: number) => void) | undefined
+  const globe = p.id === 'travel' ? createGlobe(art) : undefined
   if (home || about) cutoutPortrait(art, about)
-  else if (p.id === 'travel') spinGlobe = createGlobe(art)
+  else if (globe) folds.push(globe.fold)
   else if (p.id === 'activities') createSurfCutout(art)
   else if (p.id === 'learnings') createBrainCutout(art)
   else {
@@ -226,7 +264,7 @@ export function createSpread(parent: T.Group, index: number, palette: BookPalett
     block(art, 0, 2.21, 0, 3.28, 4.42, 0.095, bronze)
     sheet(art, 0, 2.21, 0.051, 3.287, 4.42, photo)
   }
-  for (const side of [-1, 1]) {
+  for (const side of globe ? [] : [-1, 1]) {
     const x = side * 0.81
     const support = mount(focus, x, 0, -0.082)
     // The portrait stands on two hinged easels, visible in orbit view.
@@ -364,12 +402,13 @@ export function createSpread(parent: T.Group, index: number, palette: BookPalett
         hit.root.position.y = actionsY + 0.028 * hit.lift
       })
     })
-  p.tiles.forEach((tile, i) => hits.push(card(root, tile, i, p.tiles.length, folds)))
-  const rotating = p.id === 'travel'
-    ? destinations.regions.flatMap((region) => region.places)
-    : p.id === 'eats' ? favorites.groups.flatMap((group) => group.items) : []
-  let nextRotation = performance.now() + 3600
-  let rotation = 0
+  // Leave space on the page for the tip of the surfboard and the globe stand.
+  const cards = mount(root, p.id === 'activities' ? -1.08 : globe ? -0.36 : 0)
+  p.tiles.forEach((tile, i) => hits.push(card(cards, tile, i, p.tiles.length, folds)))
+  const gallery = p.rotation
+  const tiles = hits.filter((hit) => hit.kind === 'tile')
+  let nextRotation = 0
+  let first = 0
   return {
     root,
     hits,
@@ -377,20 +416,19 @@ export function createSpread(parent: T.Group, index: number, palette: BookPalett
       root.visible = rise > 0.001
       if (root.visible) for (const fn of folds) fn(rise)
     },
-    tick(elapsed: number) {
-      if (document.hidden || matchMedia('(prefers-reduced-motion: reduce)').matches) return false
-      spinGlobe?.(elapsed)
-      if (rotating.length) {
-        if (performance.now() >= nextRotation) {
-          nextRotation = performance.now() + 3600
-          rotation = (rotation + p.tiles.length) % rotating.length
-          for (let i = 0; i < p.tiles.length; i++) {
-            const name = rotating[(rotation + i) % rotating.length]
-            hits[i].update?.({ ...p.tiles[i], label: name })
-          }
-        }
+    tick(elapsed: number, hover: string) {
+      if (!gallery) return false
+      globe?.spin(Math.min(100, elapsed))
+      const now = performance.now()
+      if (!nextRotation || hover) nextRotation = now + gallery.intervalMs
+      if (now >= nextRotation) {
+        nextRotation = now + gallery.intervalMs
+        first = (first + tiles.length) % gallery.cards.length
+        tiles.forEach((hit, slot) =>
+          hit.update?.(gallery.cards[(first + slot) % gallery.cards.length]),
+        )
       }
-      return !!spinGlobe || rotating.length > 0
+      return true
     },
   }
 }

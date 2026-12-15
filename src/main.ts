@@ -18,6 +18,7 @@ const wrap = (i: number) => (i + count) % count
 const initial = indexFor(location.hash.slice(1))
 let active = Math.max(0, initial)
 let scene: Scene | undefined
+let onScreen = true
 let frame: Frame = idle(active)
 let anim: { from: number; to: number; start: number; ms: number } | undefined
 let drag: { x: number; y: number; id: number; moving: boolean } | undefined
@@ -135,11 +136,15 @@ function refresh() {
 }
 function paint(elapsed: number) {
   if (!scene) return false
-  const animating = scene.paint(frame, x, y, hover, elapsed, yaw, elevation)
+  const play = onScreen && !document.hidden && !reduced.matches && !preview && !reading()
+  const focused = targets.contains(document.activeElement)
+    ? (document.activeElement as HTMLElement).dataset.key
+    : undefined
+  const animating = scene.paint(frame, x, y, focused || hover, elapsed, yaw, elevation, play)
   if (!targets.hidden)
     scene.hits(active).forEach((hit, i) => {
       const button = targets.children[i] as HTMLElement
-      button.setAttribute('aria-label', hit.label)
+      if (button.ariaLabel !== hit.label) button.ariaLabel = hit.label
       scene!.position(hit, button)
     })
   return animating
@@ -403,6 +408,12 @@ async function start() {
       refresh()
     })
     observer.observe(stage)
+    const visibility = new IntersectionObserver(([entry]) => {
+      onScreen = entry.isIntersecting
+      if (onScreen) refresh()
+    })
+    visibility.observe(canvas)
+    document.querySelector('dialog')!.addEventListener('close', refresh)
     canvas.addEventListener('webglcontextlost', fallback)
     document.addEventListener('visibilitychange', () => {
       if (!document.hidden) refresh()

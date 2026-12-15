@@ -30,15 +30,36 @@ export type Page = {
 export const pages = Object.fromEntries(
   site.pages.filter((p) => p.visibility !== 'draft').map((p) => [p.id, p]),
 ) as Record<string, Page>
-const overrides: Record<string, { photo?: string; cards: string[][] }> = book.chapters
+type Rotation = { visible: number; intervalMs: number; icon: string }
+const overrides: Record<string, { photo?: string; cards?: string[][]; rotation?: Rotation }> =
+  book.chapters
+const galleries: Record<string, { name: string; image: string }[]> = {
+  travel: travel.regions.flatMap((region) => region.places),
+  eats: eats.groups.flatMap((group) =>
+    group.items.map((name) => ({ name, image: book.chapters.eats.photo })),
+  ),
+}
 export const chapters = book.order.map((id) => {
   const p = pages[id],
     custom = overrides[id]
+  const rotation = custom?.rotation
+  const deck =
+    rotation &&
+    galleries[id].map(({ name, image }) => ({
+      label: name,
+      image,
+      icon: rotation.icon,
+      to: id,
+    }))
   return {
     ...p,
     photo: custom?.photo || p.photo || 'alpine',
+    rotation: rotation && deck ? { cards: deck, intervalMs: rotation.intervalMs } : undefined,
     tiles:
-      custom?.cards.map(([label, to, image, icon]) => ({ label, to, image, icon })) || p.tiles || [],
+      deck?.slice(0, rotation?.visible) ||
+      custom?.cards?.map(([label, to, image, icon]) => ({ label, to, image, icon })) ||
+      p.tiles ||
+      [],
   }
 })
 export type Chapter = (typeof chapters)[number]
@@ -65,12 +86,19 @@ export const editorial = {
   entries: copy.entries as Record<string, Entry>,
   footer: copy.footer,
 }
-export const destinations = travel
+export const destinations = {
+  intro: travel.intro,
+  regions: travel.regions.map(({ name, places }) => ({
+    name,
+    places: places.map((place) => place.name),
+  })),
+}
 export const favorites = eats
 export const activities = activityData
 export const { profile, name, series } = site
 export const { motion } = book
-export const indexFor = (id: string) => chapters.findIndex((p) => p.id === id || p.aliases?.includes(id))
+export const indexFor = (id: string) =>
+  chapters.findIndex((p) => p.id === id || p.aliases?.includes(id))
 export const two = (n: number) => String(n).padStart(2, '0')
 export type Lettering = { width: number; shapes: [number, number][][][] }
 declare const BOOK_ASSETS: {

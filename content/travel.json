@@ -3,23 +3,69 @@
   "regions": [
     {
       "name": "Europe & Mediterranean",
-      "places": ["Portugal", "Spain", "France", "Monaco", "England", "Belgium", "Netherlands", "Germany", "Italy", "Vatican City", "Czech Republic", "Austria", "Hungary", "Croatia", "Greece", "Turkey"]
+      "places": [
+        { "name": "Portugal", "image": "travel/portugal" },
+        { "name": "Spain", "image": "travel/spain" },
+        { "name": "France", "image": "travel/france" },
+        { "name": "Monaco", "image": "travel/monaco" },
+        { "name": "England", "image": "travel/england" },
+        { "name": "Belgium", "image": "travel/belgium" },
+        { "name": "Netherlands", "image": "travel/netherlands" },
+        { "name": "Germany", "image": "travel/germany" },
+        { "name": "Italy", "image": "travel/italy" },
+        { "name": "Vatican City", "image": "travel/vatican-city" },
+        { "name": "Czech Republic", "image": "travel/czech-republic" },
+        { "name": "Austria", "image": "travel/austria" },
+        { "name": "Hungary", "image": "travel/hungary" },
+        { "name": "Croatia", "image": "travel/croatia" },
+        { "name": "Greece", "image": "travel/greece" },
+        { "name": "Turkey", "image": "travel/turkey" }
+      ]
     },
     {
       "name": "Asia",
-      "places": ["Thailand", "Cambodia", "Vietnam", "Malaysia", "Singapore", "Hong Kong", "Taiwan", "China", "Indonesia", "Japan", "Korea", "Philippines"]
+      "places": [
+        { "name": "Thailand", "image": "travel/thailand" },
+        { "name": "Cambodia", "image": "travel/cambodia" },
+        { "name": "Vietnam", "image": "travel/vietnam" },
+        { "name": "Malaysia", "image": "travel/malaysia" },
+        { "name": "Singapore", "image": "travel/singapore" },
+        { "name": "Hong Kong", "image": "travel/hong-kong" },
+        { "name": "Taiwan", "image": "travel/taiwan" },
+        { "name": "China", "image": "travel/china" },
+        { "name": "Indonesia", "image": "travel/indonesia" },
+        { "name": "Japan", "image": "travel/japan" },
+        { "name": "Korea", "image": "travel/korea" },
+        { "name": "Philippines", "image": "travel/philippines" }
+      ]
     },
     {
       "name": "Americas & Caribbean",
-      "places": ["Canada", "Mexico", "Costa Rica", "Cuba", "Bahamas", "Cayman Islands"]
+      "places": [
+        { "name": "Canada", "image": "travel/canada" },
+        { "name": "Mexico", "image": "travel/mexico" },
+        { "name": "Costa Rica", "image": "travel/costa-rica" },
+        { "name": "Cuba", "image": "travel/cuba" },
+        { "name": "Bahamas", "image": "travel/bahamas" },
+        { "name": "Cayman Islands", "image": "travel/cayman-islands" }
+      ]
     },
     {
       "name": "Africa & Indian Ocean",
-      "places": ["South Africa", "Seychelles", "Maldives", "Zimbabwe"]
+      "places": [
+        { "name": "South Africa", "image": "travel/south-africa" },
+        { "name": "Seychelles", "image": "travel/seychelles" },
+        { "name": "Maldives", "image": "travel/maldives" },
+        { "name": "Zimbabwe", "image": "travel/zimbabwe" }
+      ]
     },
     {
       "name": "Oceania",
-      "places": ["Australia", "Fiji", "New Zealand"]
+      "places": [
+        { "name": "Australia", "image": "travel/australia" },
+        { "name": "Fiji", "image": "travel/fiji" },
+        { "name": "New Zealand", "image": "travel/new-zealand" }
+      ]
     }
   ]
 }

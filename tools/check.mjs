@@ -102,6 +102,21 @@ try {
   await at(p, 'home')
   await p.locator('#targets [data-to="travel"]').click()
   await at(p, 'travel')
+  const gallery = p.locator('#targets button')
+  const labels = () => gallery.evaluateAll((buttons) => buttons.map((button) => button.ariaLabel))
+  const places = await p.locator('.travel-region li').allTextContents()
+  const first = await labels()
+  assert.deepEqual(first, places.slice(0, first.length))
+  await p.mouse.move(0, 0)
+  await p.waitForFunction(
+    (label) => document.querySelector('#targets button')?.ariaLabel !== label,
+    first[0],
+  )
+  assert.deepEqual(await labels(), places.slice(first.length, first.length * 2))
+  await gallery.first().click()
+  assert.equal(await p.evaluate(() => document.activeElement.id), 'companion')
+  await p.locator('#back-top').click()
+  await p.waitForFunction(() => scrollY === 0)
   await p.locator('#navigation [data-to="home"]').click()
   await at(p, 'home')
   await p.locator('#replay').click()

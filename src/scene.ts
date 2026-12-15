@@ -81,6 +81,7 @@ export function buildScene(stage: HTMLElement, canvas: HTMLCanvasElement, mode: 
     elapsed: number,
     orbitX = 0,
     orbitY = 0,
+    play = false,
   ) {
     const { angle, arrival, rise, overhead, leaf: phase, vista } = sample(frame)
     const spread = getSpread(arrival)
@@ -95,7 +96,7 @@ export function buildScene(stage: HTMLElement, canvas: HTMLCanvasElement, mode: 
       }
     }
     spread.fold(rise)
-    const looping = rise > 0.99 && spread.tick(elapsed)
+    const looping = play && rise > 0.99 && spread.tick(elapsed, hover)
     shell(angle)
     hills(rise)
     leaf(phase, frame)

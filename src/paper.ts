@@ -116,6 +116,7 @@ export function dieCut(
   scale: number,
   aspect = 1,
   rim = 0.014,
+  openings: Point[][] = [],
 ) {
   const img = pictures[photo]
   const tex = new T.Texture(img)
@@ -123,10 +124,11 @@ export function dieCut(
   tex.anisotropy = 4
   tex.needsUpdate = true
   const g = mount(parent)
-  const outline = points.map(
-    ([x, y]) => new T.Vector2((x - origin[0]) * scale, (origin[1] - y) * scale * aspect),
-  )
+  const vertex = ([x, y]: Point) =>
+    new T.Vector2((x - origin[0]) * scale, (origin[1] - y) * scale * aspect)
+  const outline = points.map(vertex)
   const shape = new T.Shape(outline)
+  shape.holes = openings.map((loop) => new T.Path(loop.map(vertex)))
   const board = new T.ExtrudeGeometry(shape, {
     steps: 1,
     depth: 0.038,

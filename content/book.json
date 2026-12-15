@@ -19,24 +19,16 @@
     },
     "travel": {
       "photo": "coast",
-      "cards": [
-        ["Portugal", "travel", "coast", "plane-tilt"],
-        ["Spain", "travel", "coast", "plane-tilt"],
-        ["France", "travel", "coast", "plane-tilt"]
-      ]
+      "rotation": { "visible": 3, "intervalMs": 4800, "icon": "plane-tilt" }
     },
     "eats": {
       "photo": "eats",
-      "cards": [
-        ["Italian", "eats", "eats", "heart"],
-        ["Vietnamese", "eats", "eats", "heart"],
-        ["Thai", "eats", "eats", "heart"]
-      ]
+      "rotation": { "visible": 3, "intervalMs": 3600, "icon": "heart" }
     },
     "activities": {
       "photo": "run",
       "cards": [
-        ["Strength\nTraining", "activity-strength", "strength", "heart"],
+        ["Strength\nTraining", "activity-strength", "weights", "heart"],
         ["Running", "activity-running", "run", "run"],
         ["Hiking &\nWalking", "activity-outdoors", "alpine", "heart"]
       ]

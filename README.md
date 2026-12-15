@@ -18,7 +18,7 @@ This Three.js prototype opens flat. A river printed across both pages ties the s
 
 ## Scope
 
-The seven book chapters are Home, Work, Travel, Eats, Activities, Learnings and Contact. Each has a scrollable introduction and a shared footer. The spreads share the alpine scenery and illustrated pages, and all use the same reversible turn. About opens in the text reader from Home and the footer. Travel has a rotating, stylized globe and cycles through all 41 places Jon-Michael supplied on its three cards; the cards open the full place index below. The globe is decorative and its simplified land shapes do not show political borders or mark visited locations. Eats cycles through his 13 favorite cuisines and foods, with cards opening the full list below. Activities has a layered surfing cutout; its regular strength, running and outdoors cards remain. Learnings has a layered brain cutout and cards for Artificial Intelligence, Books and Videos. The specific book and video selections, trip stories and transition films are future content.
+The seven book chapters are Home, Work, Travel, Eats, Activities, Learnings and Contact. Each has a scrollable introduction and a shared footer. The spreads share the alpine scenery and illustrated pages, and all use the same reversible turn. About opens in the text reader from Home and the footer. Travel features a rotating Earth with clouds, terrain and a brass meridian. Its three photo cards cycle through the 41 places in the travel index. Select a card to open the full chapter. Eats cycles through 13 favorite cuisines and foods. Activities features a die-cut surfing scene above the strength, running and outdoors cards. Learnings has a layered brain cutout and cards for Artificial Intelligence, Books and Videos. The specific book and video selections, trip stories and transition films are future content.
 
 This is a **private design prototype** using a local copy of the portfolio content. It includes unlisted materials for review, including Health and draft notes in Learnings. Any text in an offline HTML can be inspected. Review the content, asset rights and links before public use. No live website, Studio CMS, Firebase project or public routing was changed.
 
@@ -39,7 +39,7 @@ The output is a single file at `dist/index.html`. Reopen it after building. To c
 | Default theme for visitors without a saved preference                        | `theme` in `content/site.json`                           |
 | Theme control, storage, first paint and book palette                         | `src/theme/`                                             |
 | Introduction text, photo, links, section order, project summaries and footer | `content/editorial.json`                                 |
-| Travel regions and places visited                                             | `content/travel.json`                                    |
+| Travel regions, places and image keys                                        | `content/travel.json` and `assets/travel/`                                    |
 | Favorite cuisines and foods                                                   | `content/eats.json`                                      |
 | Activities and their detail stories                                           | `content/activities.json`                                |
 | Reading components and scoped styles                                         | `src/chapters/Chapter.ts` and `src/chapters/Chapter.css` |
@@ -112,6 +112,14 @@ An optional `more` action on a section takes a text label and a destination. For
 
 Run `npm run build` after editing. The build checks chapter references, image keys, icons and destinations. Shared layout widths, colors, typography and the contour pattern live in `src/site.css`. The reader, chapter and footer styles are combined at build time for the single offline HTML.
 
+### Replace the destination artwork
+
+Each place in `content/travel.json` pairs a display name with an image key. For example, `{ "name": "Japan", "image": "travel/japan" }` uses `assets/travel/japan.webp`. To replace a picture, overwrite the matching WebP and rebuild. For a new destination, add a matching entry to a region and a WebP file in the same folder. Use lower-case letters, digits and hyphens in the filename. Square crops around 400 pixels wide work well. Keep the landmark in the upper two thirds, above the caption.
+
+The order of the regions and places controls the card sequence. Set `rotation.visible` and `rotation.intervalMs` for Travel or Eats in `content/book.json` to change the group size and timing. Hovering or focusing a card holds the current set. Reduced motion stops automatic rotation. The Home travel link uses the independent coast image in `content/site.json`.
+
+The surfer's contour and opening under the arm live in `src/surf.ts`. Its points use the original square artwork scaled to 1254 units. The globe and stand are built in `src/globe.ts`. The globe uses geographic imagery and rotates independently of the destination cards. It does not mark the travel history on the surface.
+
 ### Change the pop-up sequence
 
 The book lies in the horizontal XZ plane. Its spine runs along Z. Positive Y is up and positive Z is toward the reader. The binding function calculates the height at the base of each paper piece. A fold records a local rotation about its bottom edge and a short displacement for the supporting fold.
@@ -136,7 +144,7 @@ The portrait and rider outlines depend on the original crops. Replacing these ph
 
 ### Architecture and future integration
 
-The chapter data is separate from the view. `content.ts` adapts the site snapshot and book settings into chapter objects. The pure function `sample(frame)` in `motion.ts` calculates folds, camera distance and leaf progress independently of the DOM or Three.js. The renderer consumes that state. Native buttons are positioned from projected 3D locations, and the reader uses the same chapter records. The renderer stops drawing when motion settles.
+The chapter data is separate from the view. `content.ts` adapts the site snapshot and book settings into chapter objects. The pure function `sample(frame)` in `motion.ts` calculates folds, camera distance and leaf progress independently of the DOM or Three.js. The renderer consumes that state. Native buttons are positioned from projected 3D locations, and the reader uses the same chapter records. The renderer stops drawing when motion settles, except while the animated Travel or Eats spread is in view.
 
 The camera fits the projected page corners and high points of the scenery in the viewport. Orbit mode temporarily disables the clickable 3D labels to prevent accidental navigation while looking around. Chapter selection resets the camera.
 
@@ -155,4 +163,4 @@ To export a 1280 × 720 demonstration from the current build, put FFmpeg on the 
 
 ## Credits
 
-Portfolio copy, original references and concept images are drawn from the existing Beyond the Work project. The book’s topographic patterns, materials and paper geometry are generated in the renderer. The background in the reading section uses the topography pattern by Steve Schoger from [Hero Patterns](https://heropatterns.com/) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Three.js and the Tabler icons use the MIT license. Manrope and Inter use the SIL Open Font License. See `licenses`. These notices are also embedded in the downloadable HTML.
+Portfolio copy, original references and concept images are drawn from the existing Beyond the Work project. The surfer uses Jon-Michael’s supplied likeness. It, the destination art and the weights image are AI-generated illustrations. The Earth textures were adapted from [Solar System Scope](https://www.solarsystemscope.com/textures/) via Three.js under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See `licenses/earth.txt` for details. The book’s topographic patterns, materials and paper geometry are generated in the renderer. The background in the reading section uses the topography pattern by Steve Schoger from [Hero Patterns](https://heropatterns.com/) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Three.js and the Tabler icons use the MIT license. Manrope and Inter use the SIL Open Font License. See `licenses`. These notices are also embedded in the downloadable HTML.

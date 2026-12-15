@@ -1,0 +1,11 @@
+Earth imagery © Solar System Scope, https://www.solarsystemscope.com/textures/
+Licensed under Creative Commons Attribution 4.0 International
+https://creativecommons.org/licenses/by/4.0/
+
+Earth day and packed bump, roughness and cloud maps from the Three.js examples
+https://github.com/mrdoob/three.js/tree/dev/examples/textures/planets
+earth_day_4096.jpg (b9410c7bea22e43c368b0757582160d0cf4cff03)
+earth_bump_roughness_clouds_4096.jpg (155558847a495729e7d5200fb07c0e93ffdddbd1)
+
+The maps were resized and converted to WebP. The globe renderer adds color
+grading, lighting and an atmosphere and animates the surface and cloud cover.

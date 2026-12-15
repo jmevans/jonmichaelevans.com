@@ -1,43 +1,114 @@
-import * as T from 'three'
-import { mount, sheet, shade } from './paper'
-import { paper } from './prints'
+import type { Group } from 'three'
+import { dieCut, type Point } from './paper'
 
-export function createSurfCutout(parent: T.Group) {
-  const group = mount(parent)
-  const wave = paper(800, 920, (c, w, h) => {
-    c.clearRect(0, 0, w, h)
-    const sea = c.createLinearGradient(0, 250, 0, h)
-    sea.addColorStop(0, '#05cbd6')
-    sea.addColorStop(0.46, '#087d91')
-    sea.addColorStop(1, '#063d60')
-    c.fillStyle = sea
-    c.beginPath()
-    c.moveTo(18, 900)
-    c.bezierCurveTo(35, 450, 125, 250, 390, 305)
-    c.bezierCurveTo(605, 345, 610, 145, 740, 75)
-    c.bezierCurveTo(687, 345, 790, 530, 796, 900)
-    c.closePath(); c.fill()
-    c.strokeStyle = '#d5f8ef'; c.lineWidth = 21
-    c.beginPath(); c.moveTo(42, 855); c.bezierCurveTo(88, 400, 167, 258, 387, 305); c.bezierCurveTo(608, 353, 602, 145, 740, 75); c.stroke()
-    c.strokeStyle = 'rgba(215,252,247,.7)'; c.lineWidth = 7
-    for (let i = 0; i < 6; i++) {
-      c.beginPath(); c.moveTo(60+i*79, 755+i*17); c.quadraticCurveTo(220+i*76, 695+i*12, 420+i*48, 800+i*11); c.stroke()
-    }
-  })
-  sheet(group, 0, 2.14, 0, 3.55, 4.18, new T.MeshBasicMaterial({ map: wave, transparent: true, side: T.DoubleSide, depthWrite: false, alphaTest: 0.08 }))
-  const surfer = paper(640, 800, (c) => {
-    c.clearRect(0, 0, 640, 800)
-    c.fillStyle = '#162f37'; c.strokeStyle = '#f0c58d'; c.lineWidth = 8
-    const limb = (a:number,b:number,x:number,y:number,width:number) => { c.beginPath(); c.moveTo(a,b); c.lineTo(x,y); c.lineWidth=width; c.strokeStyle='#10272c'; c.lineCap='round'; c.stroke() }
-    c.beginPath(); c.ellipse(342, 185, 47, 50, -.25, 0, Math.PI*2); c.fill()
-    c.beginPath(); c.moveTo(292,245); c.lineTo(397,230); c.lineTo(385,425); c.lineTo(321,464); c.closePath(); c.fill()
-    limb(310,280,170,370,25); limb(390,270,505,370,24)
-    limb(348,427,223,575,37); limb(380,420,473,538,38)
-    limb(223,575,123,592,21); limb(473,538,554,602,21)
-    c.fillStyle='#f0c58d'; c.beginPath(); c.ellipse(320, 193, 42, 44, -.2,0,Math.PI*2); c.fill()
-    c.fillStyle='#092a3c'; c.beginPath(); c.ellipse(344,632,255,20,-.13,0,Math.PI*2); c.fill()
-    c.strokeStyle='#f6db9b'; c.lineWidth=6; c.stroke()
-  })
-  sheet(group, 0.22, 2.17, 0.2, 3.15, 3.95, new T.MeshBasicMaterial({ map: surfer, transparent: true, side: T.DoubleSide, depthWrite: false, alphaTest: 0.08 }))
-  shade(group, 0, 0.16, -0.1, 3.1, 0.66)
+// The cut follows the hands, the clear space under the arm and the breaking
+// wave. Coordinates refer to the 1254 px square reference before WebP export.
+const contour: Point[] = [
+  [32, 1235],
+  [21, 1187],
+  [18, 1107],
+  [39, 1046],
+  [28, 997],
+  [39, 909],
+  [85, 859],
+  [121, 853],
+  [193, 784],
+  [238, 765],
+  [271, 762],
+  [312, 733],
+  [345, 743],
+  [400, 696],
+  [452, 678],
+  [454, 650],
+  [432, 610],
+  [420, 566],
+  [432, 512],
+  [410, 462],
+  [371, 422],
+  [306, 467],
+  [235, 515],
+  [168, 547],
+  [161, 579],
+  [145, 615],
+  [130, 606],
+  [126, 583],
+  [105, 577],
+  [73, 603],
+  [40, 609],
+  [17, 598],
+  [16, 577],
+  [70, 536],
+  [115, 516],
+  [143, 494],
+  [201, 431],
+  [248, 400],
+  [289, 355],
+  [304, 323],
+  [359, 282],
+  [354, 240],
+  [340, 213],
+  [346, 184],
+  [336, 158],
+  [343, 103],
+  [357, 71],
+  [392, 40],
+  [455, 34],
+  [492, 52],
+  [525, 94],
+  [531, 137],
+  [523, 197],
+  [605, 165],
+  [651, 150],
+  [707, 151],
+  [814, 143],
+  [856, 149],
+  [911, 86],
+  [964, 56],
+  [988, 12],
+  [1013, 9],
+  [1050, 32],
+  [1083, 12],
+  [1127, 36],
+  [1148, 71],
+  [1186, 82],
+  [1208, 65],
+  [1234, 101],
+  [1220, 129],
+  [1235, 172],
+  [1217, 209],
+  [1236, 255],
+  [1220, 357],
+  [1236, 432],
+  [1228, 525],
+  [1240, 590],
+  [1212, 676],
+  [1229, 759],
+  [1203, 909],
+  [1157, 992],
+  [1180, 1065],
+  [1107, 1158],
+  [1084, 1235],
+]
+
+export function createSurfCutout(parent: Group) {
+  const toPaper = 360 / 1254
+  const point = ([x, y]: Point): Point => [x * toPaper, y * toPaper]
+  const underArm: Point[] = [
+    [686, 367],
+    [703, 287],
+    [721, 255],
+    [819, 225],
+    [892, 237],
+    [851, 288],
+    [832, 308],
+    [786, 322],
+    [769, 343],
+    [742, 349],
+    [715, 394],
+    [689, 402],
+  ]
+  const surfer = dieCut(parent, 'surf', contour.map(point), point([598, 1235]), 0.0128, 1, 0.012, [
+    underArm.map(point),
+  ])
+  surfer.position.x = 0.29
 }

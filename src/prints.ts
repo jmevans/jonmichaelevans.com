@@ -64,7 +64,15 @@ export function grain(c: Ctx, strength = 13) {
   }
   c.putImageData(data, 0, 0)
 }
-export function printPhoto(c: Ctx, id: string, x: number, y: number, w: number, h: number, focus = 0.5) {
+export function printPhoto(
+  c: Ctx,
+  id: string,
+  x: number,
+  y: number,
+  w: number,
+  h: number,
+  focus = 0.5,
+) {
   const img = pictures[id],
     s = Math.max(w / img.width, h / img.height)
   const sw = w / s,
@@ -168,7 +176,16 @@ export function turnPrint(palette: BookPalette, n: number, label: string) {
     c.strokeRect(12, 12, w - 24, h - 24)
     c.strokeRect(19, 19, w - 38, h - 38)
     c.textAlign = 'center'
-    stamp(c, two(n), w / 2, 343, 250, fade(c, 0, 150, 0, 330, [ui.sky, book.lowerNumber]), 500, true)
+    stamp(
+      c,
+      two(n),
+      w / 2,
+      343,
+      250,
+      fade(c, 0, 150, 0, 330, [ui.sky, book.lowerNumber]),
+      500,
+      true,
+    )
     stamp(c, label.toUpperCase(), w / 2, 437, 86, book.title, w * 0.86, true)
     stamp(c, series, w / 2, 591, 28, book.foil, 400, true)
     grain(c)
@@ -178,49 +195,55 @@ export function tilePrint(t: Tile) {
   return paper(640, 600, (c, w, h) => paintTile(c, w, h, t))
 }
 export function paintTile(c: Ctx, w: number, h: number, t: Tile) {
-    c.clearRect(0, 0, w, h)
-    if (t.to === 'travel') {
-      c.fillStyle = fade(c, 0, 0, w, h, ['#123f53', '#09232c'])
-      c.fillRect(0, 0, w, h)
-      c.strokeStyle = 'rgba(218,182,118,.35)'
-      c.lineWidth = 2
-      for (let n = 0; n < 14; n++) {
-        c.beginPath()
-        c.ellipse(w * .52, h * .43, 95 + n * 17, 54 + n * 13, -.28, 0, Math.PI * 2)
-        c.stroke()
-      }
-      c.fillStyle = '#d0b27d'
-      c.beginPath(); c.arc(w * .52, h * .38, 85, 0, Math.PI * 2); c.fill()
-      c.strokeStyle = '#f7ddb1'; c.lineWidth = 8
-      c.beginPath(); c.arc(w * .52, h * .38, 85, 0, Math.PI * 2); c.stroke()
-      c.strokeStyle = '#247f87'; c.lineWidth = 13
-      c.beginPath(); c.moveTo(280, 220); c.lineTo(350, 280); c.lineTo(388, 206); c.stroke()
-    } else if (t.to === 'eats') {
-      c.fillStyle = fade(c, 0, 0, w, h, ['#403020', '#121b1c'])
-      c.fillRect(0, 0, w, h)
-      c.fillStyle = '#e2cfae'; c.beginPath(); c.ellipse(325, 235, 170, 130, 0, 0, Math.PI * 2); c.fill()
-      c.fillStyle = '#4b7063'; c.beginPath(); c.ellipse(325, 235, 123, 89, 0, 0, Math.PI * 2); c.fill()
-      c.strokeStyle = '#eab675'; c.lineWidth = 7
-      for (let i=0;i<6;i++) { c.beginPath(); c.arc(325,235,28+i*13,.3+i*.22,4.4+i*.12); c.stroke() }
-    } else printPhoto(c, t.image, 0, 0, w, h, 0.475)
-    fill(c, fade(c, 0, 0, 0, h, ['#0000', '#0000', '#0a0b0d05', '#05050797', '#06070af9', '#0a0909']))
-    // Counter-skew the lettering on each slanted photo mount.
+  c.clearRect(0, 0, w, h)
+  if (t.image.startsWith('travel/')) {
+    // Undo the slant of the mounting board so towers and horizons stay upright.
     c.save()
     c.transform(1, 0, 0.24, 1, -0.24 * h, 0)
-    c.save()
-    c.translate(70, 425)
-    c.scale(4.43, 4.43)
-    c.strokeStyle = 'white'
-    c.lineWidth = 1.8
-    c.lineJoin = c.lineCap = 'round'
-    for (const d of assets.icons[t.icon] || []) c.stroke(new Path2D(d))
+    printPhoto(c, t.image, 0, 0, w + 0.24 * h, h, 0)
     c.restore()
-    c.shadowBlur = 9
-    c.shadowColor = '#000'
-    const lines = t.label.split('\n')
-    lines.forEach((s, i) => stamp(c, s, 193, lines.length === 1 ? 499 : 460 + i * 70, 66, 'white', 388))
-    c.restore()
-    grain(c, 6)
+  } else if (t.to === 'eats') {
+    c.fillStyle = fade(c, 0, 0, w, h, ['#403020', '#121b1c'])
+    c.fillRect(0, 0, w, h)
+    c.fillStyle = '#e2cfae'
+    c.beginPath()
+    c.ellipse(325, 235, 170, 130, 0, 0, Math.PI * 2)
+    c.fill()
+    c.fillStyle = '#4b7063'
+    c.beginPath()
+    c.ellipse(325, 235, 123, 89, 0, 0, Math.PI * 2)
+    c.fill()
+    c.strokeStyle = '#eab675'
+    c.lineWidth = 7
+    for (let i = 0; i < 6; i++) {
+      c.beginPath()
+      c.arc(325, 235, 28 + i * 13, 0.3 + i * 0.22, 4.4 + i * 0.12)
+      c.stroke()
+    }
+  } else printPhoto(c, t.image, 0, 0, w, h, 0.475)
+  fill(c, fade(c, 0, 0, 0, h, ['#0000', '#0000', '#0a0b0d05', '#05050797', '#06070af9', '#0a0909']))
+  // Counter-skew the lettering on each slanted photo mount.
+  c.save()
+  c.transform(1, 0, 0.24, 1, -0.24 * h, 0)
+  c.save()
+  c.translate(70, 425)
+  c.scale(4.43, 4.43)
+  c.strokeStyle = 'white'
+  c.lineWidth = 1.8
+  c.lineJoin = c.lineCap = 'round'
+  for (const d of assets.icons[t.icon] || []) c.stroke(new Path2D(d))
+  c.restore()
+  c.shadowBlur = 9
+  c.shadowColor = '#000'
+  const lines =
+    t.image.startsWith('travel/') && t.label.length > 10
+      ? t.label.replace(' ', '\n').split('\n')
+      : t.label.split('\n')
+  lines.forEach((s, i) =>
+    stamp(c, s, 193, lines.length === 1 ? 499 : 460 + i * 70, 66, 'white', 388),
+  )
+  c.restore()
+  grain(c, 6)
 }
 export function actionPrint(palette: BookPalette, label: string, primary: boolean) {
   return themedPaper(palette, 720, 172, (c, w, h, { book, ui }) => {

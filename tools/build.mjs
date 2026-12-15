@@ -50,6 +50,12 @@ for (const f of fs.readdirSync('assets')) {
   if (f.endsWith('.svg') && f !== 'terrain.svg')
     icons[f.slice(0, -4)] = [...read('assets/' + f).matchAll(/<path d="([^"]+)"/g)].map((m) => m[1])
 }
+for (const { name, image } of travel.regions.flatMap(region => region.places)) {
+  if (!/^travel\/[a-z0-9-]+$/.test(image) || !fs.existsSync('assets/' + image + '.webp'))
+    throw Error('Missing destination image for ' + name + ' / ' + image)
+  images[image] = uri(image + '.webp', 'image/webp')
+}
+for (const key of ['earth-day', 'earth-detail', 'surf']) check(images[key], key)
 // Shape the display type before bundling. No font parser has to run on the device.
 const font = create(
   Buffer.from(await woff2.decompress(fs.readFileSync('assets/inter.woff2'))),
@@ -108,11 +114,17 @@ for (const id of book.order) {
   const lines = p.heading.split('\n')
   if (lines.length > 3) throw Error('At most 3 heading lines per spread')
   titles[id] = lines.map((s, i) => outline(s + (i === lines.length - 1 ? ' /' : '')))
+  if (!images[book.chapters[id]?.photo || p.photo]) throw Error('Unknown portrait in ' + id)
+  const rotation = book.chapters[id]?.rotation
+  if (rotation) {
+    check(['travel', 'eats'].includes(id) && icons[rotation.icon]?.length, id + ' / rotation')
+    check([1, 2, 3, 4].includes(rotation.visible) && Number.isFinite(rotation.intervalMs) && rotation.intervalMs > 0, id + ' / card settings')
+    continue
+  }
   const cards = book.chapters[id]?.cards || p.tiles.map((t) => [t.label, t.to, t.image, t.icon])
   if (cards.length < 1 || cards.length > 4) throw Error('Use 1–4 cards')
   for (const [, to, image, icon] of cards)
     if (!valid.has(to) || !images[image] || !icons[icon]) throw Error('Check card in ' + id + ' / ' + to)
-  if (!images[book.chapters[id]?.photo || p.photo]) throw Error('Unknown portrait in ' + id)
 }
 // Fail at build time if an editor has renamed a story, image or action.
 function check(condition, context) {
@@ -134,8 +146,8 @@ for (const id of book.order) {
     } else if (spec.kind === 'eats') {
       check(eats.groups?.length && eats.groups.every((group) => group.name && group.items?.length && group.items.every((item) => typeof item === 'string' && item.trim())), spec.title)
     } else if (spec.kind === 'travel') {
-      check(travel.regions?.length && travel.regions.every((region) => region.name && region.places?.length && region.places.every((place) => typeof place === 'string' && place.trim())), spec.title)
-      const places = travel.regions.flatMap((region) => region.places)
+      check(travel.regions?.length && travel.regions.every((region) => region.name && region.places?.length && region.places.every((place) => place.name?.trim())), spec.title)
+      const places = travel.regions.flatMap((region) => region.places.map(place => place.name))
       check(new Set(places).size === places.length, spec.title + ' / duplicate place')
     } else if (spec.kind === 'story' || spec.kind === 'notes') {
       const page = site.pages.find((p) => p.id === spec.source)
