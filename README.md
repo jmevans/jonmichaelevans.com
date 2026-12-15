@@ -7,19 +7,19 @@ This Three.js prototype opens flat. A river printed across both pages ties the s
 - Use the moon and sun switch at the far right of the header. On smaller screens the sun opens light mode and the moon opens dark mode. Use Tab and Space with a keyboard.
 - Let the cover open, then move the pointer across the book to see the layers at different depths.
 - Select **Orbit view**, then drag horizontally to see the space between layers and vertically to adjust the viewing height. The arrow keys also move the camera in this mode. Choose **Reset view** or press Escape to return to page turning.
-- Choose **Get to Know Me** to turn from Home to About. In About, **My journey** and **View résumé** open text articles. Select a photo card to read the corresponding story.
+- Choose **Get to Know Me** to read About, then open **My journey** or **View résumé**. About is also linked from the footer.
 - Drag left or right anywhere on the spread. Release early to cancel. The arrows, dots, navigation, browser history and left or right arrow keys also turn pages.
 - With the book in view, press Home or End to jump to the first or last chapter. Escape skips a transition or closes the reader. The circular arrow replays the opening on the current chapter. The book icon opens a text view.
 - Scroll down, use the down arrow by **Orbit view**, or press Tab and Enter on **Skip to chapter content**. **Selected work** opens individual project stories. **All work** switches to the Work chapter at reading height. The top and footer navigation return to the 3D book. **Back to top** keeps the active chapter.
 - The footer shows the current chapter and links to the résumé, the LinkedIn profile, privacy information and accessibility help. The year follows the device clock.
 - On portrait phones the book is paired with full-size controls and text. Reduced motion skips automatic movement and page turns. If WebGL 2 is unavailable the text view remains usable.
-- Use a chapter fragment such as `#about` for direct access. A plain URL opens the book from the cover.
+- Use a chapter fragment such as `#travel` or `#eats` for direct access. A plain URL opens the book from the cover.
 
 ## Scope
 
-Home and About have individual compositions. Each of the seven chapters has its own scrollable introduction and a shared footer. The seven spreads share the alpine scenery and illustrated pages. Work, Ideas, Travel, Life and Contact use a shared chapter layout. All chapters use the same reversible turn. Travel lists the 41 places Jon-Michael supplied; the photographs are concept images and do not document those trips. The globe, destination geography, personal trip stories and transition films are future work.
+The six book chapters are Home, Work, Ideas, Travel, Eats and Contact. Each has a scrollable introduction and a shared footer. The spreads share the alpine scenery and illustrated pages, and all use the same reversible turn. About opens in the text reader from Home and the footer. Health and performance remains reachable from Home. Travel lists the 41 places Jon-Michael supplied; the landscape photographs are concept images and do not document those trips. Eats displays cuisines and foods he identified as favorites, with an original illustration. The globe, destination geography, personal trip stories and transition films are future work.
 
-This is a **private design prototype** using a local copy of the portfolio content. It includes unlisted materials for review, including Ideas, Health and Travel. Any text in an offline HTML can be inspected. Review the content, asset rights and links before public use. No live website, Studio CMS, Firebase project or public routing was changed.
+This is a **private design prototype** using a local copy of the portfolio content. It includes unlisted materials for review, including Health and draft notes in Ideas. Any text in an offline HTML can be inspected. Review the content, asset rights and links before public use. No live website, Studio CMS, Firebase project or public routing was changed.
 
 ## Edit and rebuild
 
@@ -39,7 +39,9 @@ The output is a single file at `dist/index.html`. Reopen it after building. To c
 | Theme control, storage, first paint and book palette                         | `src/theme/`                                             |
 | Introduction text, photo, links, section order, project summaries and footer | `content/editorial.json`                                 |
 | Travel regions and places visited                                             | `content/travel.json`                                    |
+| Favorite cuisines and foods                                                   | `content/eats.json`                                      |
 | Reading components and scoped styles                                         | `src/chapters/Chapter.ts` and `src/chapters/Chapter.css` |
+| Eats index and scoped styles                                                  | `src/chapters/Eats.ts` and `src/chapters/Eats.css`       |
 | Footer component and scoped styles                                           | `src/footer/Footer.ts` and `src/footer/Footer.css`       |
 | Shared actions and icons                                                     | `src/controls.ts`                                        |
 | Chapter names, headings, action labels, article copy, LinkedIn URL           | `content/site.json`                                      |
@@ -90,6 +92,7 @@ Reorder the `sections` array to change the reading order. Reuse an item on multi
 | `story`    | A lead followed by sections of text    | `source` points to a page containing a lead and pairs of `h2` and `text` blocks.                        |
 | `notes`    | A list of draft notes and their status | `source` is `ideas`. Each note opens in the reader.                                                     |
 | `travel`   | Visited places grouped by region      | Region names and place names live in `content/travel.json`; the page computes its count.               |
+| `eats`     | Favorite cuisines and foods           | The two groups live in `content/eats.json`; add a food by editing an `items` array.                    |
 
 An optional `more` action on a section takes a text label and a destination. For example, the following section lists two projects in the chosen order and links to the full Work chapter.
 

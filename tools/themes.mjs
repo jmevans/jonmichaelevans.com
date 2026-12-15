@@ -89,7 +89,7 @@ try {
   assert.equal(await p.locator('#companion').getAttribute('data-chapter'), 'work')
   await p.close()
   p = await context.newPage()
-  await p.goto(url + '#about')
+  await p.goto(url + '#eats')
   await assertTheme(p, alternate)
   const chapters = await p
     .locator('#navigation a')

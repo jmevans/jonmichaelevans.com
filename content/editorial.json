@@ -12,7 +12,7 @@
       ],
       "sections": [
         { "kind": "projects", "title": "Selected work", "items": ["registry", "modulim", "alphanuity"], "more": { "text": "All work", "to": "work" } },
-        { "kind": "features", "title": "Beyond the work", "items": ["health", "travel"], "more": { "text": "Explore life", "to": "life" } }
+        { "kind": "features", "title": "Beyond the work", "items": ["health", "travel"], "more": { "text": "Explore travel", "to": "travel" } }
       ]
     },
     "about": {
@@ -61,6 +61,16 @@
       "photo": "coast",
       "sections": [
         { "kind": "travel", "title": "The places" }
+      ]
+    },
+    "eats": {
+      "title": "A seat at",
+      "accent": "the table.",
+      "lead": "From Italian and Vietnamese to tapas and BBQ, I love discovering what people make and share.",
+      "body": "This is my growing list of favorite cuisines and foods. The meals and places that stand out will have their own stories here.",
+      "photo": "eats",
+      "sections": [
+        { "kind": "eats", "title": "What I love" }
       ]
     },
     "contact": {

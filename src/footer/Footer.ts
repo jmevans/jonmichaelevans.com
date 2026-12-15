@@ -10,7 +10,7 @@ export function mountFooter() {
 
   const grid = el('div', '', 'foot-main measure')
   const intro = el('div', '', 'foot-intro')
-  intro.append(action('home', name, 'wordmark'), el('p', config.strapline))
+  intro.append(action('home', name, 'wordmark'), el('p', config.strapline), action('about', 'About Jon-Michael', 'foot-about'))
   const links = el('nav')
   links.setAttribute('aria-label', 'Footer chapters')
   const nav = el('div', '', 'foot-index')

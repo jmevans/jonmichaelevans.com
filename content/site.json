@@ -15,11 +15,10 @@
   },
   "navigation": [
     "home",
-    "about",
     "work",
     "ideas",
     "travel",
-    "life",
+    "eats",
     "contact"
   ],
   "pages": [
@@ -183,6 +182,23 @@
       "eyebrow": "Life / Out of office",
       "heading": "Beyond\nthe work.",
       "caption": "Concept photography",
+      "actions": []
+    },
+    {
+      "id": "eats",
+      "layout": "eats",
+      "label": "Eats",
+      "path": "/eats",
+      "title": "Eats",
+      "description": "Favorite cuisines and foods of Jon-Michael Evans, from Italian and Vietnamese to BBQ, burgers and steaks.",
+      "visibility": "public",
+      "aliases": [],
+      "motion": { "effect": "inherit", "duration": 0 },
+      "eyebrow": "Eats / Favorite flavors",
+      "heading": "Good food.\nGreat stories.",
+      "photo": "eats",
+      "alt": "Illustrated plate of pasta on a dark table.",
+      "lead": "A growing collection of the cuisines and foods I love.",
       "actions": []
     },
     {

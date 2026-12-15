@@ -1,14 +1,7 @@
 {
-  "order": ["home", "about", "work", "ideas", "travel", "life", "contact"],
+  "order": ["home", "work", "ideas", "travel", "eats", "contact"],
   "motion": { "openMs": 3870, "turnMs": 2280, "dragThreshold": 0.33, "parallax": 0.071 },
   "chapters": {
-    "about": {
-      "cards": [
-        ["Building\nTeams", "alphanuity", "coast", "building"],
-        ["Public\nHealth", "registry", "laptop", "medical-cross"],
-        ["Medical\nImaging", "modulim", "light", "cpu"]
-      ]
-    },
     "work": {
       "cards": [
         ["California\nRegistry", "registry", "laptop", "medical-cross"],
@@ -28,14 +21,14 @@
       "photo": "coast",
       "cards": [
         ["Places\nVisited", "travel", "coast", "plane-tilt"],
-        ["Beyond\nthe Work", "life", "ridgeline", "heart"]
+        ["At the\nTable", "eats", "eats", "heart"]
       ]
     },
-    "life": {
-      "photo": "coast",
+    "eats": {
+      "photo": "eats",
       "cards": [
-        ["Health &\nPerformance", "health", "run", "run"],
-        ["Travel &\nExploration", "travel", "coast", "plane-tilt"]
+        ["Cuisines &\nFavorites", "eats", "eats", "heart"],
+        ["Places\nVisited", "travel", "coast", "plane-tilt"]
       ]
     },
     "contact": {

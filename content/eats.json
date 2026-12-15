@@ -1,0 +1,13 @@
+{
+  "intro": "These are the cuisines and foods I love. I’ll add memorable meals and favorite places as I collect their stories.",
+  "groups": [
+    {
+      "name": "Cuisines",
+      "items": ["Italian", "Vietnamese", "Thai", "Japanese", "Greek", "Turkish", "Mexican", "Spanish tapas", "Peruvian", "Cambodian"]
+    },
+    {
+      "name": "Other favorites",
+      "items": ["BBQ", "Burgers", "Steaks"]
+    }
+  ]
+}

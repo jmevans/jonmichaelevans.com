@@ -156,3 +156,15 @@ dialog article ul {
 dialog article li::marker {
   color: var(--sky);
 }
+dialog .reader-index {
+  display: grid;
+  gap: 24px;
+  margin-block: 28px;
+}
+dialog .reader-index h2 { margin-bottom: 12px; }
+dialog .reader-index ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  padding-left: 20px;
+}

@@ -1,4 +1,4 @@
-import { assets, chapters, indexFor, name, pages, type Link, type Page, type Tile } from './content'
+import { assets, chapters, destinations, favorites, indexFor, name, pages, type Link, type Page, type Tile } from './content'
 import { byId, el, action as nextButton } from './controls'
 const dialog = document.querySelector('dialog')!
 const article = document.querySelector<HTMLElement>('dialog article')!
@@ -54,6 +54,21 @@ function populate(p: Page) {
       text(n, b.text)
       article.append(n)
     }
+  }
+  if (p.id === 'travel' || p.id === 'eats') {
+    const groups = p.id === 'travel'
+      ? destinations.regions.map((region) => ({ name: region.name, items: region.places }))
+      : favorites.groups
+    const index = el('div', '', 'reader-index')
+    for (const group of groups) {
+      const section = el('section')
+      section.append(el('h2', group.name))
+      const list = el('ul')
+      for (const item of group.items) list.append(el('li', item))
+      section.append(list)
+      index.append(section)
+    }
+    article.append(index)
   }
   options(article, p.actions, indexFor(p.id) >= 0 ? (p as (typeof chapters)[number]).tiles : undefined)
 }
