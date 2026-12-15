@@ -59,6 +59,8 @@ async function article(p, sel, expected) {
 try {
   const p = await setup()
   await at(p, 'home')
+  assert.ok(await p.evaluate(() => Math.abs(document.querySelector('#stage').getBoundingClientRect().bottom - innerHeight) < 2))
+  assert.ok(await p.locator('#to-chapter').isVisible())
   assert.equal(await p.locator('#targets button').count(), 6)
   await p.locator('#orbit').click()
   assert.equal(await p.locator('#orbit').getAttribute('aria-pressed'), 'true')

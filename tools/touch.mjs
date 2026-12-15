@@ -54,6 +54,8 @@ try {
   await page.locator('#companion .actions [data-to="about"]').tap()
   await page.waitForSelector('dialog[open]')
   await page.locator('#close').tap()
+  await page.locator('#back-top').click()
+  await page.waitForFunction(() => scrollY === 0)
   await stroke(334, 203, -222, 0)
   await wait('work')
   await stroke(52, 208, 219, 0)

@@ -11,6 +11,7 @@ This Three.js prototype opens flat. A river printed across both pages ties the s
 - Drag left or right anywhere on the spread. Release early to cancel. The arrows, dots, navigation, browser history and left or right arrow keys also turn pages.
 - With the book in view, press Home or End to jump to the first or last chapter. Escape skips a transition or closes the reader. The circular arrow replays the opening on the current chapter. The book icon opens a text view.
 - Scroll down, use the down arrow by **Orbit view**, or press Tab and Enter on **Skip to chapter content**. **Selected work** opens individual project stories. **All work** switches to the Work chapter at reading height. The top and footer navigation return to the 3D book. **Back to top** keeps the active chapter.
+- The open book fills the viewport beneath the header. **Scroll to explore** takes you to the chapter content below it.
 - The footer shows the current chapter and links to the résumé, the LinkedIn profile, privacy information and accessibility help. The year follows the device clock.
 - On portrait phones the book is paired with full-size controls and text. Reduced motion skips automatic movement and page turns. If WebGL 2 is unavailable the text view remains usable.
 - Use a chapter fragment such as `#travel` or `#eats` for direct access. A plain URL opens the book from the cover.

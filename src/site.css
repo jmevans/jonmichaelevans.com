@@ -151,9 +151,8 @@ a:hover {
   height: 2.45em;
 }
 #stage {
-  height: calc(100svh - var(--bar) - max(14svh, min(8.15vw, 118px)));
+  height: calc(100svh - var(--bar));
   min-height: 275px;
-  max-height: 75vw;
   margin: auto;
   position: relative;
   touch-action: pan-y;
@@ -297,7 +296,6 @@ canvas,
     display: none;
   }
   #stage {
-    height: 60vw;
     min-height: 0;
   }
   #deck {
@@ -400,9 +398,6 @@ canvas,
   visibility: hidden;
 }
 @media (max-width: 740px), (max-aspect-ratio: 11/10) {
-  #stage {
-    height: calc(58vw + 42px);
-  }
   #stage canvas {
     height: calc(100% - 42px);
   }
@@ -456,12 +451,15 @@ main :is(a, button),
   gap: clamp(13px, 1.6vw, 32px);
 }
 #to-chapter {
-  width: 44px;
+  min-width: 44px;
   height: 40px;
-  padding-left: 10px;
+  padding-left: 16px;
   position: relative;
   color: var(--sky);
-  font-size: 17px;
+  font-size: clamp(13px, 1.05vw, 17px);
+  font-weight: 750;
+  gap: 9px;
+  white-space: nowrap;
 }
 #to-chapter::before {
   content: '';
@@ -525,7 +523,9 @@ main :is(a, button),
     padding-inline: 0.9em;
   }
   #to-chapter {
-    width: 39px;
+    min-width: 39px;
+    padding-left: 10px;
+    gap: 5px;
   }
   #gesture,
   #orbit {
@@ -539,6 +539,9 @@ main :is(a, button),
   }
 }
 @media (max-width: 340px) {
+  #to-chapter span {
+    font-size: 0;
+  }
   .actions > * {
     width: 100%;
   }
