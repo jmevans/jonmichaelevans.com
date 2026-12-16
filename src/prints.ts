@@ -196,7 +196,7 @@ export function tilePrint(t: Tile) {
 }
 export function paintTile(c: Ctx, w: number, h: number, t: Tile) {
   c.clearRect(0, 0, w, h)
-  if (t.image.startsWith('travel/') || t.image.startsWith('food/')) {
+  if (t.image.startsWith('travel/') || t.image.startsWith('food/') || t.image.startsWith('activities/')) {
     // Undo the slant of the mounting board so towers and horizons stay upright.
     c.save()
     c.transform(1, 0, 0.24, 1, -0.24 * h, 0)

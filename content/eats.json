@@ -113,6 +113,68 @@
           "detail": "A browned crust and a few flakes of salt let you taste both cuts in the same steak."
         }
       ]
+    },
+    {
+      "name": "Dessert",
+      "section": "dessert",
+      "intro": "Ice cream is a personal obsession. My two Häagen‑Dazs favorites are Coffee Almond Toffee Crunch and Rum Raisin. Put me in an Italian gelateria and we’ll be here all afternoon.",
+      "items": [
+        {
+          "id": "ice-cream",
+          "name": "Ice cream",
+          "dish": "Häagen‑Dazs favorites",
+          "image": "food/ice-cream",
+          "icon": "ice-cream-2",
+          "note": "What do Fidel Castro and I have in common? An obsession with ice cream.",
+          "detail": "Give me a Häagen-Dazs Coffee Almond Toffee Crunch bar and I’m happy. I love the way the chocolate shell cracks and you get a little almond and toffee with the coffee ice cream. If you’re handing me a spoon, make it Rum Raisin."
+        },
+        {
+          "id": "durian-avocado",
+          "name": "Two scoops",
+          "dish": "Durian & avocado",
+          "image": "food/durian-avocado",
+          "icon": "ice-cream-2",
+          "note": "I know what durian smells like. I’d still order a scoop.",
+          "detail": "The part I love is how much the fruit already tastes like custard. Avocado is another favorite of mine. The flavor is much more delicate, and the ice cream has an almost buttery texture."
+        },
+        {
+          "id": "gelato",
+          "name": "Gelato",
+          "dish": "A summer walk in Italy",
+          "image": "food/gelato",
+          "icon": "ice-cream-2",
+          "note": "My favorite flavor of gelato? All of them.",
+          "detail": "What I picture is walking through Italy on a hot summer day, gelato in hand. You’re trying to take in the whole street and, at the same time, keep one eye on the drip making its way down the back of the cone.",
+          "action": { "text": "My Italy postcard", "to": "place-italy" }
+        },
+        {
+          "id": "affogato",
+          "name": "Coffee break",
+          "dish": "Affogato al caffè",
+          "image": "food/affogato",
+          "icon": "coffee",
+          "note": "When somebody asks if I want coffee or dessert, this is my answer.",
+          "detail": "Pour a shot of hot espresso over a scoop of gelato. You get a few spoonfuls while the middle is still cold and the edges are melting into the coffee. I love those first few bites almost as much as the last sip."
+        },
+        {
+          "id": "mille-crepes",
+          "name": "Crêpe cake",
+          "dish": "Durian mille crêpes",
+          "image": "food/mille-crepes",
+          "icon": "cake",
+          "note": "Yes, durian again. Every once in a while, I’ll have it in a slice of mille crêpes cake.",
+          "detail": "From the side you can see the thin line of durian cream between each pair of crêpes. The best part is taking the fork straight through the stack and getting every layer in one bite."
+        },
+        {
+          "id": "cheesecake",
+          "name": "Cheesecake",
+          "dish": "The Cheesecake Factory",
+          "image": "food/cheesecake",
+          "icon": "cake",
+          "note": "Every so often, what I really want is a slice of cheesecake from The Cheesecake Factory.",
+          "detail": "I like the bite at the wide end, where you get a little more of the crumbly crust with all that creamy filling. And if you’re wondering what happened to the ice cream, I never said I was limited to one dessert."
+        }
+      ]
     }
   ]
 }

@@ -1,0 +1,256 @@
+{
+  "headline": "Engineering across industries",
+  "location": "Irvine, California",
+  "summary": "I’m Jon-Michael, a software engineer and the founder of Alphanuity. In 25 years of building software, I’ve found that some of the best ideas come from sitting next to the person doing the work.",
+  "sections": [
+    {
+      "id": "services",
+      "title": "Fitness & public health",
+      "heading": "Why do we still need a printer?",
+      "intro": "In 2004, you could fill out your hiring paperwork online at LA Fitness. Then you had to print it to sign it. That last trip to the printer was the part I wanted to get rid of.",
+      "stories": [
+        {
+          "title": "One set of answers for state-specific forms",
+          "paragraphs": [
+            "I built an ASP.NET application that took a new hire’s answers, filled in the right Adobe PDF forms for their state and captured a biometric signature. We passed the data to Great Plains, the system HR already used. I trained the people who would run it and stayed with them through production support.",
+            "On the membership side, each bank and card processor had its own file format. I wrote the translations and reconciliation reports that let the billing team see which accounts needed attention, down to an expired card."
+          ]
+        },
+        {
+          "title": "A whole school roster in one pass",
+          "paragraphs": [
+            "Years later, I ran into another version of that problem at the California Department of Public Health. A school already has a list of students. Why ask someone to look them up one at a time? With School and Child Care Roster Lookup, staff upload the list and see whether each matched student meets the immunization requirements for their grade.",
+            "I led a team of 25 across five statewide applications for the California Immunization Registry. I paired with engineers on the .NET services behind the Angular screens and implemented sign-in with Azure AD B2C.",
+            "The medical exemption portal depended on an outside company to verify physicians’ identities. When that check failed, a physician couldn’t finish registering. We’d already established who to call, so we could work directly with the provider to get registration moving again."
+          ]
+        },
+        {
+          "title": "What happens after someone enrolls in Medicare Part D?",
+          "paragraphs": [
+            "At UnitedHealthcare, the enrollment, document intake and billing systems served hundreds of thousands of members. I built BizTalk interfaces and SQL reports so staff could follow a member’s enrollment through those systems. I also worked on the HIPAA HL7 Integrator and led the handoff to the team in Manila."
+          ]
+        }
+      ],
+      "links": [
+        {
+          "to": "fitness",
+          "text": "LA Fitness"
+        },
+        {
+          "to": "registry",
+          "text": "California’s registry"
+        },
+        {
+          "to": "medicare",
+          "text": "Medicare Part D"
+        }
+      ]
+    },
+    {
+      "id": "healthcare",
+      "title": "Medical devices & connected products",
+      "heading": "The image left the camera. Now what?",
+      "intro": "Modulim’s Clarifi system uses light to map tissue oxygenation. A clinician reviewing a study might be miles from the camera. How would they find that image in the system they already used?",
+      "stories": [
+        {
+          "title": "A camera that could work offline",
+          "paragraphs": [
+            "The imaging room might have no network connection. We reworked the .NET desktop application in stages so this Class II device could operate online or offline. I wrote the software that moved studies into Ambra Health, the clinical image archive. I also used FHIR, a standard for exchanging healthcare data, to support connections to electronic health records.",
+            "When someone called about a missing study, our support team needed a way to investigate a device miles away. I introduced Azure Application Insights so they could compare the caller’s account with a record of what the application had done."
+          ]
+        },
+        {
+          "title": "At the other end of a lab instrument",
+          "paragraphs": [
+            "At Aviir, I helped build a cardiovascular laboratory information system from scratch. I connected instruments through SQL Server Integration Services, moved existing data, built interfaces for outside clients and led development of the lab report. I got to see the same result twice, first as a reading from a machine and then as a document someone had to interpret."
+          ]
+        },
+        {
+          "title": "A screen you can try before the hardware is ready",
+          "paragraphs": [
+            "At Perceptive Medical, I led an Android tablet prototype for an infusion pump. People could walk through a task and point to the exact screen where they expected something else to happen. That feedback informed the device design. I also helped prototype portable patient monitoring at Edwards Lifesciences and consulted on Class III device software at Barohawk."
+          ]
+        },
+        {
+          "title": "Scheduling a diffuser over Bluetooth",
+          "paragraphs": [
+            "For Arome d’Art, I worked with hardware engineers in China to define the Bluetooth commands behind an iPhone and Android app. I wrote the Flutter controls for pairing a diffuser and scheduling it to run. If I scheduled it for eight, I could put the phone down and check the result in the room."
+          ]
+        },
+        {
+          "title": "A knee support on the test bench",
+          "paragraphs": [
+            "At GAPR, I’m a co-founder and co-inventor. We’re studying how a soft brace and a roller behind the knee move together as the joint bends. I’m coordinating the mechanical prototype. Before we add sensors, I want to see what we can measure on a test bench with the brace alone."
+          ]
+        }
+      ],
+      "links": [
+        {
+          "to": "modulim",
+          "text": "Modulim"
+        },
+        {
+          "to": "lab",
+          "text": "Aviir"
+        },
+        {
+          "to": "pump",
+          "text": "Perceptive Medical"
+        },
+        {
+          "to": "diffuser",
+          "text": "Arome d’Art"
+        },
+        {
+          "to": "gapr",
+          "text": "GAPR"
+        }
+      ]
+    },
+    {
+      "id": "finance",
+      "title": "Real estate, banking & insurance",
+      "heading": "What can you tell me about this house?",
+      "intro": "Picture an agent in a driveway. The buyer wants to know what similar homes sold for. A perfectly good answer back at the office is a little late.",
+      "stories": [
+        {
+          "title": "The part of the app we could keep",
+          "paragraphs": [
+            "I led the mobile rebuild for the National Association of REALTORS® (NAR) and Realtors Property Resource (RPR). The services that answered an agent’s questions about a property already worked. We kept them and moved the iOS and Android apps from Xamarin to a shared Flutter codebase.",
+            "The change cut code volume by about 40%. We could build a shared screen once and test its behavior on both phones. We automated tests and releases, folded new accessibility requests into the work and delivered ahead of schedule."
+          ]
+        },
+        {
+          "title": "Three projects behind a single address",
+          "paragraphs": [
+            "I came back to NAR and RPR for three engagements over more than a decade. Before I worked on the app, I built a site where a customer could order a property evaluation. I connected the customer and administration portals to invoicing. My reporting work included more than 50 reports in SQL Server Reporting Services and custom reports in ActiveReports.NET.",
+            "In between, I built .NET services for Upstream, a platform for distributing listings. We used Amazon S3 to store the data and SQS to queue the work. A partner could send a whole batch of listings without waiting for the receiving service to finish processing each one.",
+            "At Fidelity, I worked on a different part of real estate, designing a site that selected ads and reported how they ran."
+          ]
+        },
+        {
+          "title": "What happens when the next bank joins?",
+          "paragraphs": [
+            "At Wescom Credit Union, I worked on online banking and software other credit unions could use. I learned to ask which rules every institution shared and which ones belonged to just one customer.",
+            "That distinction mattered at RealEC. I moved loan processing from Visual Basic 6 to C# in stages, keeping existing customers’ connections intact. I built an interface for a bank using the MISMO mortgage data standard and used RabbitMQ to pass work to a calculation service. The team could add processing capacity and bring new lenders on faster."
+          ]
+        },
+        {
+          "title": "Making room for busy days",
+          "paragraphs": [
+            "At Assurant, I recruited and led a 12-person team building a lender-placed insurance platform. We connected it to existing mainframes and separated the work into services triggered by events. When one service got busy, we could run more copies of that service."
+          ]
+        }
+      ],
+      "links": [
+        {
+          "to": "rpr",
+          "text": "RPR Mobile"
+        },
+        {
+          "to": "listings",
+          "text": "Property data"
+        },
+        {
+          "to": "loans",
+          "text": "RealEC and Assurant"
+        },
+        {
+          "to": "reporting",
+          "text": "Reporting"
+        }
+      ]
+    },
+    {
+      "id": "industry",
+      "title": "Energy, entertainment & technology",
+      "heading": "Who can see where the message went?",
+      "intro": "One application says it sent the file. The next one has no record of it. At Shell, the gap between those two answers could span teams on opposite sides of the world.",
+      "stories": [
+        {
+          "title": "A live view into a global SAP rollout",
+          "paragraphs": [
+            "I led 18 developers on Shell’s global SAP integration, 12 on one team and six on the other. We used Microsoft BizTalk to move business documents between SAP and other applications. I designed the connections and wrote a desktop tool that let us watch messages pass through them in real time.",
+            "Seeing a message stop at a particular connection gave both teams a place to start. I also set up shared builds and deployment scripts so a developer on either team could get a change into the system the same way."
+          ]
+        },
+        {
+          "title": "At Disney, the delay was in the database",
+          "paragraphs": [
+            "Disney had built an internal service bus for applications to exchange messages. I helped finish it and roll it out across the company for a Microsoft Project integration. Some of the most useful work I did on that messaging system was tuning the SQL stored procedures underneath it.",
+            "At Triad, I built BizTalk interfaces and reports and taught the team to maintain the workflows. For a customer management company, I used virtual machines to test how a dealer contract would move between systems before release."
+          ]
+        },
+        {
+          "title": "Could an artist make both events?",
+          "paragraphs": [
+            "When Microsoft’s Atlas and Virtual Earth were still in beta, I built a prototype for Creative Artists Agency (CAA). Plotting events on a map was the easy part. Two venues could be close together and still make no sense for the same client. I wrote the matching logic to take location and existing plans into account."
+          ]
+        },
+        {
+          "title": "Building for the people who update the site",
+          "paragraphs": [
+            "At Microsoft, I helped modernize four developer communities, including ASP.NET, IIS.NET and Windows Forms. I built parts of the content management system, improved search and release processes, and ran one of the sites. I got to use my own publishing tools.",
+            "On the Kelley Blue Book redesign, I helped move pages from classic ASP to ASP.NET MVC and taught developers how to use HTML5 and CSS3. At Premera Blue Cross, I built a prototype so the team could try one mobile site on both an iPhone and an Android phone."
+          ]
+        }
+      ],
+      "links": [
+        {
+          "to": "integration",
+          "text": "Shell and Disney"
+        },
+        {
+          "to": "journey",
+          "text": "How I changed industries"
+        }
+      ]
+    },
+    {
+      "id": "credentials",
+      "title": "Education, AI & building teams",
+      "heading": "What’s worth building first?",
+      "intro": "I founded Alphanuity in 2011 because I wanted to be in the room when a client was still figuring out what to build. Sometimes the most useful thing I can bring to that conversation is a small piece of working software.",
+      "stories": [
+        {
+          "title": "When should a lesson change?",
+          "paragraphs": [
+            "At an education startup, I built a prototype that used patterns of engagement and a learner’s profile to suggest when to adjust an activity. We could inspect the suggestion and use feedback to refine the model.",
+            "Earlier, at South Orange County Community College District, I led development of a course management application in C# and WPF. I also set up automated builds and deployments in Team Foundation Server and trained the district’s developers to run them."
+          ]
+        },
+        {
+          "title": "How much of the AI prototype belongs in production?",
+          "paragraphs": [
+            "On California’s immunization registry, we had limits on what an AI coding tool could see. To try an idea for a screen, I could give Claude Code or GitHub Copilot a small, stand-alone example and keep the application code out of the conversation.",
+            "The developer still had to explain the change and adapt it to the way the system worked. Every change went through a pull request. Our build ran unit tests and checked code quality and security with SonarQube and Veracode. I mentored engineers, project managers, product owners, analysts and QA staff on those decisions and on how to judge when a release was ready."
+          ]
+        },
+        {
+          "title": "The decision that has to travel overnight",
+          "paragraphs": [
+            "At Alphanuity I lead discovery sessions, build demos and work with clients on scope and staffing. Setting up our operations in Vietnam meant hiring engineers and building local partnerships. It changed how I lead a project back in California. If a developer has a question while I’m asleep, a detailed explanation of what the client needs can be worth far more than a long list of tasks."
+          ]
+        }
+      ],
+      "links": [
+        {
+          "to": "alphanuity",
+          "text": "Building Alphanuity"
+        },
+        {
+          "to": "vietnam-team",
+          "text": "The Vietnam team"
+        },
+        {
+          "to": "note-review",
+          "text": "AI and code review"
+        }
+      ],
+      "path": [
+        "I was a senior programmer at Wescom Credit Union (2003–2004) and joined LA Fitness as a senior developer (2004–2005). Consulting took me to Avanade as a solution developer (2005–2007) and Neudesic as a principal consultant (2007–2011). I’ve led Alphanuity since 2011 as founder and principal solutions architect. In 2024 I co-founded GAPR, where I serve as CTO.",
+        "University of Southern California, B.S. in Electrical Engineering and Computer Science. Certified ScrumMaster and UiPath Certified Professional Automation Developer Associate."
+      ]
+    }
+  ]
+}

@@ -7,17 +7,61 @@
       "body": "At LA Fitness, it was printing a stack of forms for each new hire. In a California school office, it’s looking up immunization records one student at a time. More than twenty years into building software, I still like getting close enough to the work to see which step we can take out.",
       "photo": "portrait-room",
       "actions": [
-        { "text": "Get to know me", "to": "about" },
-        { "text": "Inside Alphanuity", "to": "alphanuity" }
+        {
+          "text": "Get to know me",
+          "to": "about"
+        },
+        {
+          "text": "Inside Alphanuity",
+          "to": "alphanuity"
+        },
+        {
+          "text": "Career portfolio",
+          "to": "resume"
+        }
       ],
       "sections": [
-        { "kind": "projects", "title": "Selected work", "items": ["registry", "rpr", "modulim"], "more": { "text": "All work", "to": "work" } },
-        { "kind": "insights", "title": "A few more places I’ve worked", "cards": [
-          { "title": "Looking up a car’s value", "text": "On the Kelley Blue Book redesign, I worked on landing pages and the paths through the site. HTML5 and CSS3 were new enough that part of my job was showing other developers what they could do with them." },
-          { "title": "Running a community site", "text": "I helped rebuild a group of four Microsoft community sites and ran one of them. Writing the tools to manage the content took on a different meaning when I was also the one using them." },
-          { "title": "Building for colleges", "text": "At a community college district in Southern California, I designed a course management application and helped automate software releases. I also taught the developers how to run the new process themselves." }
-        ] },
-        { "kind": "features", "title": "Beyond the work", "items": ["health", "travel"], "more": { "text": "Explore travel", "to": "travel" } }
+        {
+          "kind": "projects",
+          "title": "Selected work",
+          "items": [
+            "registry",
+            "rpr",
+            "modulim"
+          ],
+          "more": {
+            "text": "All work",
+            "to": "work"
+          }
+        },
+        {
+          "kind": "insights",
+          "title": "A few more places I’ve worked",
+          "cards": [
+            {
+              "title": "Looking up a car’s value",
+              "text": "On the Kelley Blue Book redesign, I worked on landing pages and the paths through the site. HTML5 and CSS3 were new enough that part of my job was showing other developers what they could do with them."
+            },
+            {
+              "title": "Running a community site",
+              "text": "I helped rebuild a group of four Microsoft community sites and ran one of them. Writing the tools to manage the content took on a different meaning when I was also the one using them."
+            },
+            {
+              "title": "Building for colleges",
+              "text": "At a community college district in Southern California, I designed a course management application and helped automate software releases. I also taught the developers how to run the new process themselves."
+            }
+          ]
+        },
+        {
+          "kind": "features",
+          "title": "Beyond the work",
+          "items": [
+            "travel",
+            "eats",
+            "activities",
+            "learnings"
+          ]
+        }
       ]
     },
     "about": {
@@ -25,7 +69,11 @@
       "accent": "to teams.",
       "photo": "portrait-street",
       "sections": [
-        { "kind": "story", "title": "How I got here", "source": "journey" }
+        {
+          "kind": "story",
+          "title": "How I got here",
+          "source": "journey"
+        }
       ]
     },
     "work": {
@@ -34,16 +82,73 @@
       "lead": "What does a medical imaging device have in common with a real estate app?",
       "body": "Both have to work where someone happens to be. For a clinician, that might be a room with no network connection. For an agent, it’s the front steps of a house with a buyer waiting for an answer. Those details have shaped some of my biggest engineering decisions.",
       "photo": "workshop",
-      "actions": [{ "text": "Building Alphanuity", "to": "alphanuity" }, { "text": "Get in touch", "to": "contact" }],
+      "actions": [
+        {
+          "text": "Career portfolio",
+          "to": "resume"
+        },
+        {
+          "text": "Building Alphanuity",
+          "to": "alphanuity"
+        },
+        {
+          "text": "Get in touch",
+          "to": "contact"
+        }
+      ],
       "sections": [
-        { "kind": "projects", "title": "Everyday tasks at scale", "items": ["registry", "rpr", "fitness", "medicare"] },
-        { "kind": "projects", "title": "Where software meets hardware", "items": ["modulim", "pump", "lab", "diffuser", "gapr"] },
-        { "kind": "projects", "title": "Behind the scenes", "items": ["integration", "loans", "listings"] },
-        { "kind": "insights", "title": "What a prototype can tell you", "cards": [
-          { "title": "Which events are close enough?", "text": "When Microsoft’s Virtual Earth and Atlas were still in beta, I built a map for a talent agency. An algorithm I wrote matched events to a client’s location and existing plans. Proximity was only half the answer." },
-          { "title": "Could one site serve both phones?", "text": "In 2010, I built a mobile web prototype for Premera Blue Cross. The team could try the same site on an iPhone and an Android phone, then use the working code as a starting point for its own mobile work." },
-          { "title": "Can AI help with the code off limits?", "text": "On a public health project, we gave coding assistants isolated examples and mockups. The interesting part came when engineers brought the results back for review. How much would fit the real application and pass its tests?" }
-        ], "more": { "text": "My notes", "to": "learnings" } }
+        {
+          "kind": "projects",
+          "title": "Everyday tasks at scale",
+          "items": [
+            "registry",
+            "rpr",
+            "fitness",
+            "medicare"
+          ]
+        },
+        {
+          "kind": "projects",
+          "title": "Where software meets hardware",
+          "items": [
+            "modulim",
+            "pump",
+            "lab",
+            "diffuser",
+            "gapr"
+          ]
+        },
+        {
+          "kind": "projects",
+          "title": "Behind the scenes",
+          "items": [
+            "integration",
+            "loans",
+            "listings"
+          ]
+        },
+        {
+          "kind": "insights",
+          "title": "What a prototype can tell you",
+          "cards": [
+            {
+              "title": "Which events are close enough?",
+              "text": "When Microsoft’s Virtual Earth and Atlas were still in beta, I built a map for a talent agency. An algorithm I wrote matched events to a client’s location and existing plans. Proximity was only half the answer."
+            },
+            {
+              "title": "Could one site serve both phones?",
+              "text": "In 2010, I built a mobile web prototype for Premera Blue Cross. The team could try the same site on an iPhone and an Android phone, then use the working code as a starting point for its own mobile work."
+            },
+            {
+              "title": "Can AI help with the code off limits?",
+              "text": "On a public health project, we gave coding assistants isolated examples and mockups. The interesting part came when engineers brought the results back for review. How much would fit the real application and pass its tests?"
+            }
+          ],
+          "more": {
+            "text": "My notes",
+            "to": "learnings"
+          }
+        }
       ]
     },
     "learnings": {
@@ -53,12 +158,41 @@
       "body": "A medical image made it to the archive. Can anyone find it? The AI prototype runs. How much of the code will we keep? These are a few of the questions I’m working through.",
       "photo": "library",
       "sections": [
-        { "kind": "insights", "title": "Explore the shelf", "cards": [
-          { "title": "Artificial intelligence", "text": "Experiments with AI tools, practical limits and what I learn from applying them to real software work." },
-          { "title": "Books", "text": "I’m interested in the ideas that stick around long after the last chapter, especially the ones that change how I approach a problem." },
-          { "title": "Videos", "text": "I like watching someone work through a difficult problem. The false starts often explain a decision better than a polished demo can." }
-        ] },
-        { "kind": "notes", "title": "From my notebook", "source": "learnings" }
+        {
+          "kind": "insights",
+          "title": "Explore the shelf",
+          "cards": [
+            {
+              "title": "Artificial intelligence",
+              "text": "Experiments with AI tools, practical limits and what I learn from applying them to real software work.",
+              "action": {
+                "text": "Try the experiment",
+                "to": "ai-lab"
+              }
+            },
+            {
+              "title": "Books",
+              "text": "I’m interested in the ideas that stick around long after the last chapter, especially the ones that change how I approach a problem.",
+              "action": {
+                "text": "Open the reading list",
+                "to": "bookshelf"
+              }
+            },
+            {
+              "title": "Videos",
+              "text": "I like watching someone work through a difficult problem. The false starts often explain a decision better than a polished demo can.",
+              "action": {
+                "text": "Explore the talks",
+                "to": "watchlist"
+              }
+            }
+          ]
+        },
+        {
+          "kind": "notes",
+          "title": "From my notebook",
+          "source": "learnings"
+        }
       ]
     },
     "life": {
@@ -68,53 +202,110 @@
       "body": "I’m figuring out how to balance the two and leave enough time for recovery. I’m also collecting ideas for where to go next.",
       "photo": "ridgeline",
       "sections": [
-        { "kind": "features", "title": "Interests", "items": ["health", "travel"] }
+        {
+          "kind": "features",
+          "title": "Interests",
+          "items": [
+            "health",
+            "travel"
+          ]
+        }
       ]
     },
     "travel": {
       "title": "Places I’ve",
       "accent": "been.",
-      "lead": "Forty-one places outside the United States, and many more stories to tell.",
-      "body": "The list spans Europe, Asia, the Americas, Africa, the Indian Ocean and Oceania. It is a starting point for the stories and photographs I want to add over time.",
-      "photo": "coast",
+      "lead": "If you ask which place on this map changed the way I work, I’d start with Vietnam.",
+      "body": "I helped build an engineering team there. The distance between California and Vietnam gave me a new appreciation for a well-written question, especially when the answer was a whole working day away.",
+      "photo": "travel/vietnam",
       "sections": [
-        { "kind": "travel", "title": "The places" }
+        {
+          "kind": "travel",
+          "title": "My postcard collection"
+        }
       ]
     },
     "eats": {
       "title": "A seat at",
       "accent": "the table.",
       "lead": "My ideal table has enough people to order one of everything.",
-      "body": "I’d start with Vietnamese summer rolls or a few plates of Spanish tapas. Ask me what comes next and it’s a toss-up between a bowl of pasta and a double cheeseburger.",
+      "body": "I’ve been on both sides of the order window, including a stint as part owner of a food truck. I’d start with Vietnamese summer rolls or Spanish garlic shrimp. The one thing I’d settle before we order dinner is where we’re getting ice cream.",
       "photo": "eats",
-      "actions": [{ "text": "Pick a dish for me", "to": "surprise" }],
+      "actions": [
+        {
+          "text": "Skip to dessert",
+          "to": "menu-dessert"
+        },
+        {
+          "text": "The food truck",
+          "to": "food-truck"
+        }
+      ],
       "sections": [
-        { "kind": "eats", "title": "On the menu" }
+        {
+          "kind": "eats",
+          "title": "On the menu",
+          "more": { "text": "Surprise me", "to": "surprise" }
+        },
+        {
+          "kind": "eats",
+          "source": "dessert",
+          "title": "The best part? Dessert."
+        }
       ]
     },
     "activities": {
-      "title": "Move.",
-      "accent": "Explore.",
-      "lead": "Strength training, running and time outdoors are regular parts of my week.",
-      "body": "I keep returning to activities that reward consistency and give me a reason to step away from a screen. The details change with the season, but movement stays in the picture.",
-      "photo": "run",
+      "title": "Taking on the",
+      "accent": "bucket list.",
+      "lead": "I grew up skating around Irvine, surfing at Lower Trestles and skiing at Big Bear and Mammoth.",
+      "body": "Somewhere along the way, I got scuba certified, went over a waterfall in a raft and jumped out of a plane at 18,000 feet in New Zealand. I still love a good hike close to home. Occasionally there’s a bridge to jump off at the end of it.",
+      "photo": "activities/freefall",
       "sections": [
-        { "kind": "activities", "title": "What keeps me moving" }
+        {
+          "kind": "adventures",
+          "title": "Adventure stories"
+        },
+        {
+          "kind": "activities",
+          "title": "Back home in SoCal"
+        }
       ]
     },
     "contact": {
       "title": "Let’s",
       "accent": "talk.",
       "photo": "portrait-room",
-      "lead": "I’m always interested in a thoughtful conversation about a problem worth solving.",
-      "body": "If you’re reaching out about a project, tell me who will use it and what is getting in their way. If we’ve worked together before, I’d be glad to reconnect.",
-      "actions": [{ "text": "Connect on LinkedIn", "to": "profile" }, { "text": "View résumé", "to": "resume" }],
+      "lead": "What are you working on? Where are you stuck?",
+      "body": "Send me a note on LinkedIn. A couple of sentences is plenty. If we’ve worked together before, I’d love to hear what happened to the thing we built.",
+      "actions": [
+        {
+          "text": "Connect on LinkedIn",
+          "to": "profile"
+        },
+        {
+          "text": "Career portfolio",
+          "to": "resume"
+        }
+      ],
       "sections": [
-        { "kind": "insights", "title": "Start a conversation", "cards": [
-          { "title": "A project to discuss", "text": "Share the goal, the people it serves and the constraints the team is facing. A clear problem is a useful place to begin." },
-          { "title": "A role or collaboration", "text": "I’m open to conversations about engineering leadership, solution architecture and work that connects technology with the people using it." },
-          { "title": "Just catching up", "text": "If our paths have crossed before, I’d enjoy hearing what you’re working on now. LinkedIn is the easiest way to reach me here." }
-        ] }
+        {
+          "kind": "insights",
+          "title": "Start a conversation",
+          "cards": [
+            {
+              "title": "A software project",
+              "text": "Tell me about one task that takes your team longer than it should. What workarounds have people already tried?"
+            },
+            {
+              "title": "A role or collaboration",
+              "text": "I’m interested in architecture and engineering leadership. What’s the first decision you’d want the person joining your team to help make?"
+            },
+            {
+              "title": "A good detour",
+              "text": "Give me a city, a place to eat and the one thing you’d order again. Or send me a trail worth getting up early for."
+            }
+          ]
+        }
       ]
     }
   },
@@ -122,6 +313,51 @@
     "registry": {
       "icon": "medical-cross",
       "summary": "A school can check a whole roster at once. I led a team of 25 across five statewide applications, including the one that makes that possible."
+    },
+    "modulim": {
+      "icon": "cpu",
+      "summary": "Modulim’s device uses light to map oxygen in tissue. I built the connection that puts those images in the clinical archive."
+    },
+    "mobile": {
+      "icon": "code",
+      "summary": "I led a project to move iOS and Android apps from Xamarin to Flutter."
+    },
+    "reporting": {
+      "icon": "file-text",
+      "summary": "Three years of real estate data, more than 50 reports and the queries behind them."
+    },
+    "alphanuity": {
+      "icon": "building",
+      "summary": "I founded Alphanuity in 2011 and helped set up our engineering team in Vietnam."
+    },
+    "gapr": {
+      "icon": "heart",
+      "summary": "As a co-inventor, I’m exploring a mechanical question. How does a soft brace with a roller behind the knee move as the joint bends?"
+    },
+    "health": {
+      "image": "run",
+      "icon": "run",
+      "caption": "Training journal"
+    },
+    "travel": {
+      "image": "coast",
+      "icon": "plane-tilt",
+      "caption": "Illustrated postcards"
+    },
+    "eats": {
+      "image": "food/italian",
+      "icon": "cutlery",
+      "caption": "Favorite dishes & an ice cream obsession"
+    },
+    "activities": {
+      "image": "activities/surf",
+      "icon": "compass",
+      "caption": "Taking on the bucket list"
+    },
+    "learnings": {
+      "image": "library",
+      "icon": "book",
+      "caption": "Notes, books & talks"
     },
     "rpr": {
       "icon": "building",
@@ -135,10 +371,6 @@
       "icon": "heart",
       "summary": "Hundreds of thousands of members depended on enrollment and billing systems exchanging the right information."
     },
-    "modulim": {
-      "icon": "cpu",
-      "summary": "Modulim’s device uses light to map oxygen in tissue. I built the connection that puts those images in the clinical archive."
-    },
     "pump": {
       "icon": "device-laptop",
       "summary": "A working software prototype gave a startup a way to try out a medical pump’s controls while the device was still taking shape."
@@ -151,10 +383,6 @@
       "icon": "cpu",
       "summary": "I worked with the hardware team to turn a schedule on a phone into commands a Bluetooth scent diffuser could understand."
     },
-    "gapr": {
-      "icon": "heart",
-      "summary": "As a co-inventor, I’m exploring a mechanical question. How does a soft brace with a roller behind the knee move as the joint bends?"
-    },
     "integration": {
       "icon": "code",
       "summary": "On a global SAP project, I led 18 developers and built a way to watch messages move between systems in real time."
@@ -166,25 +394,26 @@
     "listings": {
       "icon": "building",
       "summary": "An address goes in and a property evaluation comes back. My work in real estate also covered listing feeds, reports and invoicing."
-    },
-    "health": {
-      "image": "run",
-      "icon": "run",
-      "caption": "Training journal"
-    },
-    "travel": {
-      "image": "coast",
-      "icon": "plane-tilt",
-      "caption": "A visual study"
     }
   },
   "footer": {
-    "strapline": "Software, the people who use it and life beyond the screen.",
+    "strapline": "Software engineering, healthcare and life beyond the screen.",
     "landscape": "alpine",
     "links": [
-      { "text": "LinkedIn", "to": "profile", "icon": "brand-linkedin" },
-      { "text": "Résumé", "to": "resume", "icon": "file-text" }
+      {
+        "text": "LinkedIn",
+        "to": "profile",
+        "icon": "brand-linkedin"
+      },
+      {
+        "text": "Career portfolio",
+        "to": "resume",
+        "icon": "file-text"
+      }
     ],
-    "information": ["privacy", "accessibility"]
+    "information": [
+      "privacy",
+      "accessibility"
+    ]
   }
 }

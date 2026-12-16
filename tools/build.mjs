@@ -40,6 +40,7 @@ const editorial = JSON.parse(read('content/editorial.json'))
 const travel = JSON.parse(read('content/travel.json'))
 const eats = JSON.parse(read('content/eats.json'))
 const activities = JSON.parse(read('content/activities.json'))
+const resume = JSON.parse(read('content/resume.json'))
 const uri = (file, type) =>
   'data:' + type + ';base64,' + fs.readFileSync('assets/' + file).toString('base64')
 const images = {},
@@ -56,9 +57,21 @@ for (const { name, image } of travel.regions.flatMap(region => region.places)) {
   images[image] = uri(image + '.webp', 'image/webp')
 }
 const dishes = eats.groups.flatMap((group) => group.items)
+const courses = eats.groups.filter(group => group.section).map(group => group.section)
+const menuSections = editorial.chapters.eats.sections.filter(s => s.kind === 'eats').map(s => s.source)
+check(courses.every(id => /^[a-z0-9-]+$/.test(id)) && new Set(courses).size === courses.length, 'menu section ID')
+check(menuSections.length === new Set(menuSections).size &&
+  menuSections.every(source => eats.groups.some(group => group.section === source)) &&
+  eats.groups.every(group => menuSections.includes(group.section)), 'menu sections and groups')
+const adventures = activities.adventures
+for (const { id, image } of adventures) {
+  check(/^activities\/[a-z0-9-]+$/.test(image) && fs.existsSync('assets/' + image + '.webp'), 'adventure image ' + id)
+  images[image] = uri(image + '.webp', 'image/webp')
+}
 check(new Set(dishes.map((item) => item.id)).size === dishes.length, 'duplicate dish ID')
-for (const { id, name, image, dish, note, detail } of dishes) {
+for (const { id, name, image, dish, note, detail, icon } of dishes) {
   check(/^[a-z0-9-]+$/.test(id) && name?.trim() && dish?.trim() && note?.trim() && detail?.trim(), 'dish ' + name)
+  if (icon !== undefined) check(icons[icon]?.length, 'dish icon ' + name)
   check(/^food\/[a-z0-9-]+$/.test(image) && fs.existsSync('assets/' + image + '.webp'), 'dish image ' + name)
   images[image] = uri(image + '.webp', 'image/webp')
 }
@@ -105,14 +118,29 @@ function outline(text) {
   ])
   return { shapes, width: offset / font.capHeight }
 }
-const ids = new Set(site.pages.filter((p) => p.visibility !== 'draft').map((p) => p.id))
+const published = site.pages.filter((p) => p.visibility !== 'draft')
+const ids = new Set(published.map((p) => p.id))
+const notes = site.pages.find((p) => p.id === 'learnings').notes
+const places = travel.regions.flatMap((region) => region.places)
+for (const items of [published, notes, places, activities.items, adventures]) {
+  check(items.every((item) => /^[a-z0-9-]+$/.test(item.id ?? '')), 'missing or invalid ID')
+  check(items.length === new Set(items.map((item) => item.id)).size, 'duplicate ID')
+}
+const decks = {
+  travel: places.map(place => 'place-' + place.id),
+  eats: dishes.map(dish => 'dish-' + dish.id),
+  activities: [
+    ...adventures.map(story => 'adventure-' + story.id),
+    ...activities.items.map(item => 'activity-' + item.id),
+  ],
+}
 const valid = new Set([
   ...ids,
   'profile',
   'surprise',
-  ...site.pages.find((p) => p.id === 'learnings').notes.map((_, i) => 'note-' + i),
-  ...activities.items.map((item) => 'activity-' + item.id),
-  ...dishes.map((item) => 'dish-' + item.id),
+  ...courses.map(id => 'menu-' + id),
+  ...notes.map((n) => 'note-' + n.id),
+  ...Object.values(decks).flat(),
 ])
 if (new Set(book.order).size !== book.order.length || book.order[0] !== 'home')
   throw Error('Check book order')
@@ -126,7 +154,8 @@ for (const id of book.order) {
   if (!images[book.chapters[id]?.photo || p.photo]) throw Error('Unknown portrait in ' + id)
   const rotation = book.chapters[id]?.rotation
   if (rotation) {
-    check(['travel', 'eats'].includes(id) && icons[rotation.icon]?.length, id + ' / rotation')
+    check(Object.hasOwn(decks, id) && icons[rotation.icon]?.length, id + ' / rotation')
+    check(decks[id].length >= rotation.visible && (!rotation.start || decks[id].includes(rotation.start)), id + ' / card order')
     check([1, 2, 3, 4].includes(rotation.visible) && Number.isFinite(rotation.intervalMs) && rotation.intervalMs > 0, id + ' / card settings')
     continue
   }
@@ -139,19 +168,61 @@ for (const id of book.order) {
 function check(condition, context) {
   if (!condition) throw Error('Check editorial content for ' + context)
 }
+function checkAction(link, context) {
+  check(link.text?.trim() && valid.has(link.to), context + ' / ' + link.to)
+}
+function checkResource(link, context) {
+  check(link.text?.trim() && URL.canParse(link.href) && new URL(link.href).protocol === 'https:', context + ' / external link')
+}
+for (const story of adventures) {
+  const label = 'adventure / ' + story.id
+  check(story.activity?.trim() && story.title?.trim() && story.card?.trim() && story.short?.trim(), label)
+  check(story.paragraphs?.length && story.paragraphs.every(p => p.trim()), label + ' / text')
+  check(Array.isArray(story.places) && story.places.every(id => decks.travel.includes('place-' + id)), label + ' / postcard')
+  if (story.source) checkResource(story.source, label)
+}
+const sectionIds = new Set(['overview'])
+check(resume.headline?.trim() && resume.summary?.trim() && resume.location?.trim() && resume.sections?.length, 'résumé')
+for (const section of resume.sections) {
+  const label = 'résumé / ' + section.id
+  check(/^[a-z][a-z0-9-]*$/.test(section.id) && !sectionIds.has(section.id), label)
+  sectionIds.add(section.id)
+  check(section.title?.trim() && section.heading?.trim() && section.intro?.trim() && section.stories?.length && section.links?.length, label)
+  for (const story of section.stories)
+    check(story.title?.trim() && story.paragraphs?.length && story.paragraphs.every(x => x.trim()), label)
+  for (const link of section.links) checkAction(link, label)
+  if (section.path) check(section.path.length && section.path.every(x => x.trim()), label)
+}
+check(fs.readFileSync('assets/resume.pdf').subarray(0, 5).toString() === '%PDF-', 'résumé PDF')
+for (const entry of [...published, ...notes]) {
+  for (const link of entry.actions ?? []) checkAction(link, entry.id)
+  for (const block of entry.blocks ?? []) {
+    if (block.type === 'photo') check(images[block.image] && block.alt, entry.id + ' / photo')
+    if (block.type === 'resource') checkResource(block, entry.id)
+  }
+}
+for (const place of places) {
+  check(place.caption?.trim(), place.id + ' / postcard')
+  if (place.action) checkAction(place.action, place.id)
+}
+for (const dish of dishes) {
+  if (dish.action) checkAction(dish.action, 'dish / ' + dish.id)
+}
 for (const id of book.order) {
   const entry = editorial.chapters[id]
   check(entry?.title && entry.accent && images[entry.photo], id)
   const p = site.pages.find((p) => p.id === id)
   for (const link of entry.actions ?? p.actions) check(valid.has(link.to), id + ' / ' + link.to)
   for (const spec of entry.sections) {
-    check(spec.title && ['story', 'projects', 'features', 'notes', 'travel', 'eats', 'insights', 'activities'].includes(spec.kind), id)
+    check(spec.title && ['story', 'projects', 'features', 'notes', 'travel', 'eats', 'insights', 'activities', 'adventures'].includes(spec.kind), id)
     if (spec.more) check(valid.has(spec.more.to), spec.title)
-    if (spec.kind === 'activities') {
+    if (spec.kind === 'adventures') {
+      check(adventures.length, spec.title)
+    } else if (spec.kind === 'activities') {
       check(activities.items?.length && activities.items.every((item) => item.id && item.title && item.short && item.body && images[item.image] && icons[item.icon]?.length), spec.title)
-      check(new Set(activities.items.map((item) => item.id)).size === activities.items.length, spec.title)
     } else if (spec.kind === 'insights') {
       check(spec.cards?.length && spec.cards.every((card) => card.title?.trim() && card.text?.trim()), spec.title)
+      for (const card of spec.cards) if (card.action) checkAction(card.action, spec.title)
     } else if (spec.kind === 'eats') {
       check(eats.groups.length && eats.groups.every((group) => group.name && group.items?.length), spec.title)
       check(dishes.length >= (book.chapters.eats.rotation?.visible ?? 1), 'too few dishes for the rotation')
@@ -197,7 +268,8 @@ const { outputFiles } = await build({
 })
 const bundle = (name) =>
   outputFiles.find((file) => file.path.endsWith(name + '.js')).text.replace(/<\/script/gi, '<\\/script')
-const js = 'const BOOK_ASSETS=' + JSON.stringify({ images, icons, titles }) + ';\n' + bundle('main')
+const resumePdf = uri('resume.pdf', 'application/pdf')
+const js = 'const BOOK_ASSETS=' + JSON.stringify({ images, icons, titles, resumePdf }) + ';\n' + bundle('main')
 const notices = fs
   .readdirSync('licenses')
   .map((name) => read('licenses/' + name))
@@ -208,7 +280,7 @@ const html = read('src/index.html')
   .replace('/*BOOT*/', () => bundle('boot'))
   .replace('/*PALETTES*/', () => paletteCss)
   .replace('/*CSS*/', () =>
-    ['site', 'theme/ThemeSwitch', 'reader', 'chapters/Chapter', 'chapters/Eats', 'chapters/Activities', 'footer/Footer']
+    ['site', 'theme/ThemeSwitch', 'reader', 'chapters/Chapter', 'chapters/Travel', 'chapters/Eats', 'chapters/Activities', 'chapters/Resume', 'footer/Footer']
       .map((key) => read('src/' + key + '.css'))
       .join('\n'),
   )

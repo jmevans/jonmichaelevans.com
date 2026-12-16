@@ -12,9 +12,9 @@
     },
     "learnings": {
       "cards": [
-        ["Artificial\nIntelligence", "learnings", "ai", "cpu"],
-        ["Books", "learnings", "books", "book"],
-        ["Videos", "learnings", "projector", "video"]
+        ["Artificial\nIntelligence", "ai-lab", "ai", "cpu"],
+        ["Books", "bookshelf", "books", "book"],
+        ["Videos", "watchlist", "projector", "video"]
       ]
     },
     "travel": {
@@ -22,20 +22,15 @@
       "rotation": { "visible": 3, "intervalMs": 4800, "icon": "plane-tilt" }
     },
     "eats": {
-      "rotation": { "visible": 3, "intervalMs": 4800, "icon": "cutlery" }
+      "rotation": { "visible": 3, "intervalMs": 4800, "icon": "cutlery", "start": "dish-burgers" }
     },
     "activities": {
-      "photo": "run",
-      "cards": [
-        ["Strength\nTraining", "activity-strength", "weights", "heart"],
-        ["Running", "activity-running", "run", "run"],
-        ["Hiking &\nWalking", "activity-outdoors", "alpine", "heart"]
-      ]
+      "rotation": { "visible": 3, "intervalMs": 6500, "icon": "compass", "start": "adventure-dive" }
     },
     "contact": {
       "cards": [
         ["Connect on\nLinkedIn", "profile", "laptop", "arrow-up-right"],
-        ["View\nRésumé", "resume", "alpine", "briefcase"]
+        ["Career\nPortfolio", "resume", "alpine", "briefcase"]
       ]
     }
   }

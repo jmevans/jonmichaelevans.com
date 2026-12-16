@@ -49,3 +49,168 @@
   .activity-grid { grid-template-columns: 1fr; }
   .activity-card { min-height: 240px; }
 }
+
+/* The thumbnails and their names form one link apiece in the chapter. */
+.adventure-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(34px, 3.8vw, 58px) clamp(20px, 2.1vw, 34px);
+}
+.adventure-card {
+  width: 100%;
+  display: grid;
+  text-align: left;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+}
+.adventure-frame {
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 1.55;
+  background: var(--surface);
+  margin-bottom: 18px;
+}
+.adventure-frame img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+.adventure-topic,
+.activity-directory ol button span,
+.adventure-places span {
+  color: var(--sky);
+  font-size: clamp(11px, .84vw, 13px);
+  text-transform: uppercase;
+  font-weight: 800;
+  letter-spacing: .115em;
+  line-height: 1.45;
+}
+.adventure-card strong {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  line-height: 1.13;
+  text-wrap: balance;
+  font-size: clamp(22px, 1.96vw, 30px);
+  letter-spacing: -.045em;
+  margin: 7px 0 10px;
+}
+.adventure-card .symbol {
+  width: .95em;
+  height: .95em;
+  color: var(--sky);
+  align-self: flex-start;
+}
+.adventure-teaser {
+  color: var(--muted);
+  font-size: clamp(16px, 1.12vw, 18px);
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+.adventure-card:is(:focus-visible, :hover) strong { color: var(--sky); }
+.art-credit {
+  margin-top: 28px;
+  padding-top: 15px;
+  border-top: 1px solid var(--stroke);
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
+}
+dialog .activity-directory ol {
+  list-style: none;
+  margin: 14px 0;
+  padding: 0;
+}
+.activity-directory ol button {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 3px 12px;
+  width: 100%;
+  padding-block: 14px;
+  line-height: 1.35;
+}
+.activity-directory ol button .symbol {
+  grid-column: 2;
+  grid-row: 1 / 3;
+  color: var(--sky);
+}
+.activity-directory .week-story {
+  gap: 10px;
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--sky);
+  min-height: 44px;
+}
+dialog .adventure-topic { margin-bottom: 9px; }
+dialog article .adventure-art {
+  position: relative;
+  margin: 20px 0;
+}
+dialog .adventure-art img {
+  display: block;
+  max-height: none;
+  aspect-ratio: 1.94;
+  object-position: center 48%;
+  border-radius: 0;
+}
+.adventure-art figcaption {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  background: rgb(0 0 0 / 76%);
+  color: white;
+  padding: 4px 10px;
+  font-size: 12px;
+}
+.adventure-places {
+  display: flex;
+  gap: 0 18px;
+  flex-wrap: wrap;
+  margin-block: 10px 0;
+}
+.adventure-places span {
+  flex-basis: 100%;
+  color: var(--muted);
+}
+.adventure-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid var(--stroke);
+  margin-top: 22px;
+  padding-top: 12px;
+}
+.adventure-places button,
+.adventure-nav button {
+  min-height: 44px;
+  font-size: clamp(14px, 2vw, 16px);
+  font-weight: 800;
+  gap: .38em;
+  color: var(--sky);
+}
+.adventure-nav button:first-child svg { transform: rotate(180deg); }
+.adventure-nav button:nth-child(2) { color: var(--text); }
+.adventure-places button:hover,
+.adventure-nav button:hover,
+.activity-directory .week-story:hover { text-decoration: underline; text-underline-offset: .24em; }
+@media (max-width: 990px) {
+  .adventure-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .adventure-list { grid-template-columns: 1fr; }
+  .adventure-frame { margin-bottom: 14px; }
+  .adventure-card strong { font-size: 25px; }
+  dialog .adventure-art img { aspect-ratio: 1.52; }
+}
+@media (max-width: 370px) {
+  .adventure-nav button { font-size: 13px; gap: 3px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .adventure-frame img { transition: transform .42s ease; }
+  .adventure-card:is(:focus-visible, :hover) img { transform: scale(1.045); }
+}

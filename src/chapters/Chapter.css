@@ -150,10 +150,21 @@
   gap: clamp(13px, 1.4vw, 24px);
 }
 .insight-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
   background: var(--surface);
   border: 1px solid var(--stroke);
   padding: clamp(23px, 2.3vw, 36px);
   min-height: 240px;
+}
+.insight-card .section-more {
+  margin-top: auto;
+  padding-top: 16px;
+  text-align: left;
+}
+.insight-card .section-more .symbol {
+  flex: none;
 }
 .insight-card h3 {
   color: var(--text);
@@ -211,54 +222,6 @@
   padding: 0;
   margin: 0;
   list-style: none;
-}
-.travel-places {
-  display: grid;
-  gap: clamp(28px, 3vw, 48px);
-}
-.travel-places .travel-total {
-  margin: 0;
-  color: var(--sky);
-  font-size: clamp(22px, 2.6vw, 34px);
-  font-weight: 800;
-  letter-spacing: -0.04em;
-}
-.travel-places .travel-intro {
-  max-width: 62ch;
-  margin: -0.7em 0 0;
-  color: var(--muted);
-  line-height: 1.65;
-}
-.travel-region {
-  border-top: 1px solid var(--stroke);
-  padding-top: 21px;
-  display: grid;
-  grid-template-columns: minmax(160px, 0.31fr) 1fr;
-  gap: 20px;
-}
-.travel-region h3 {
-  margin: 0;
-  color: var(--text);
-  font-size: clamp(18px, 1.5vw, 23px);
-}
-.travel-region ul {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  list-style: none;
-  padding: 0;
-  margin: 0;
-}
-.travel-region li {
-  border: 1px solid var(--stroke);
-  border-radius: 999px;
-  padding: 9px 15px;
-  color: var(--text);
-  background: var(--surface);
-  line-height: 1.35;
-}
-@media (max-width: 650px) {
-  .travel-region { grid-template-columns: 1fr; gap: 15px; }
 }
 .chapter-list li {
   border-bottom: 1px solid var(--stroke);

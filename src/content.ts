@@ -7,7 +7,9 @@ import activityData from '../content/activities.json'
 
 export type Link = { to: string; text: string }
 export type Tile = { label: string; to: string; image: string; icon: string }
-export type Block = { type: string; text?: string; image?: string; alt?: string }
+export type Block = { type: string; text?: string; image?: string; alt?: string; href?: string }
+export type Insight = { title: string; text: string; action?: Link }
+type Note = { id: string; title: string; text: string; badge: string; blocks?: Block[]; actions?: Link[] }
 export type Page = {
   id: string
   title: string
@@ -25,18 +27,40 @@ export type Page = {
   alt?: string
   tiles?: Tile[]
   blocks?: Block[]
-  notes?: { title: string; text: string; badge: string }[]
+  notes?: Note[]
 }
 export const pages = Object.fromEntries(
   site.pages.filter((p) => p.visibility !== 'draft').map((p) => [p.id, p]),
 ) as Record<string, Page>
-type Rotation = { visible: number; intervalMs: number; icon: string }
+type Rotation = { visible: number; intervalMs: number; icon: string; start?: string }
 const overrides: Record<string, { photo?: string; cards?: string[][]; rotation?: Rotation }> =
   book.chapters
-export const dishes = eats.groups.flatMap(group => group.items)
-const galleries: Record<string, { name: string; image: string; to?: string }[]> = {
-  travel: travel.regions.flatMap((region) => region.places),
-  eats: dishes.map(({ name, image, id }) => ({ name, image, to: 'dish-' + id })),
+type Dish = {
+  id: string
+  name: string
+  dish: string
+  image: string
+  note: string
+  detail: string
+  icon?: string
+  action?: Link
+}
+type MenuGroup = { name: string; section?: string; intro?: string; items: Dish[] }
+export const favorites: { groups: MenuGroup[] } = eats
+export const dishes = favorites.groups.flatMap(group => group.items)
+export const destinations = travel
+export const postcards = travel.regions.flatMap((region) =>
+  region.places.map((place) => ({ ...place, region: region.name, to: 'place-' + place.id })),
+)
+export const activities = activityData
+export const adventures = activities.adventures.map(story => ({ ...story, to: 'adventure-' + story.id }))
+const galleries: Record<string, { name: string; image: string; to: string; icon?: string }[]> = {
+  travel: postcards,
+  eats: dishes.map(({ name, image, id, icon }) => ({ name, image, icon, to: 'dish-' + id })),
+  activities: [
+    ...adventures.map(({ card, image, to }) => ({ name: card, image, to })),
+    ...activities.items.map(({ title, image, icon, id }) => ({ name: title, image, icon, to: 'activity-' + id })),
+  ],
 }
 export const chapters = book.order.map((id) => {
   const p = pages[id],
@@ -44,12 +68,16 @@ export const chapters = book.order.map((id) => {
   const rotation = custom?.rotation
   const deck =
     rotation &&
-    galleries[id].map(({ name, image, to }) => ({
+    galleries[id].map(({ name, image, to, icon }) => ({
       label: name,
       image,
-      icon: rotation.icon,
-      to: to ?? id,
+      icon: icon ?? rotation.icon,
+      to,
     }))
+  if (deck && rotation?.start) {
+    const offset = deck.findIndex(tile => tile.to === rotation.start)
+    if (offset > 0) deck.push(...deck.splice(0, offset))
+  }
   return {
     ...p,
     photo: custom?.photo || p.photo || 'alpine',
@@ -63,10 +91,10 @@ export const chapters = book.order.map((id) => {
 })
 export type Chapter = (typeof chapters)[number]
 type Section = {
-  kind: 'projects' | 'notes' | 'story' | 'features' | 'travel' | 'eats' | 'insights' | 'activities'
+  kind: 'projects' | 'notes' | 'story' | 'features' | 'travel' | 'eats' | 'insights' | 'activities' | 'adventures'
   title: string
   items?: string[]
-  cards?: { title: string; text: string }[]
+  cards?: Insight[]
   source?: string
   more?: Link
 }
@@ -85,15 +113,6 @@ export const editorial = {
   entries: copy.entries as Record<string, Entry>,
   footer: copy.footer,
 }
-export const destinations = {
-  intro: travel.intro,
-  regions: travel.regions.map(({ name, places }) => ({
-    name,
-    places: places.map((place) => place.name),
-  })),
-}
-export const favorites = eats
-export const activities = activityData
 export const { profile, name, series } = site
 export const { motion } = book
 export const indexFor = (id: string) =>
@@ -101,6 +120,7 @@ export const indexFor = (id: string) =>
 export const two = (n: number) => String(n).padStart(2, '0')
 export type Lettering = { width: number; shapes: [number, number][][][] }
 declare const BOOK_ASSETS: {
+  resumePdf: string
   images: Record<string, string>
   icons: Record<string, string[]>
   titles: Record<string, Lettering[]>

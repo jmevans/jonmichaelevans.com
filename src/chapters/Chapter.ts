@@ -1,7 +1,8 @@
-import { assets, chapters, destinations, editorial, pages, two, type Chapter, type Link } from '../content'
+import { assets, chapters, editorial, pages, two, type Chapter, type Insight, type Link } from '../content'
 import { action, byId, el, icon } from '../controls'
 import { eatsIndex } from './Eats'
-import { activityCards } from './Activities'
+import { activityCards, adventureCards } from './Activities'
+import { travelPlaces } from './Travel'
 
 function intro(p: Chapter) {
   const copy = editorial.chapters[p.id]
@@ -91,7 +92,7 @@ function notes(id: string) {
   const list = el('ol', '', 'chapter-list')
   for (const [n, note] of pages[id].notes!.entries()) {
     const item = el('li')
-    const button = action('note-' + n, '', 'note-row')
+    const button = action('note-' + note.id, '', 'note-row')
     const title = el('span', '', 'entry-name')
     title.append(
       el('span', note.badge + '  /  ' + two(n + 1), 'entry-category'),
@@ -119,27 +120,16 @@ function story(id: string) {
   return strip
 }
 
-function travelPlaces() {
-  const wrap = el('div', '', 'travel-places')
-  const count = destinations.regions.reduce((total, region) => total + region.places.length, 0)
-  wrap.append(el('p', `${count} places visited outside the United States`, 'travel-total'))
-  wrap.append(el('p', destinations.intro, 'travel-intro'))
-  for (const region of destinations.regions) {
-    const group = el('section', '', 'travel-region')
-    group.append(el('h3', region.name))
-    const list = el('ul')
-    for (const place of region.places) list.append(el('li', place))
-    group.append(list)
-    wrap.append(group)
-  }
-  return wrap
-}
-
-function insights(cards: { title: string; text: string }[]) {
+function insights(cards: Insight[]) {
   const list = el('div', '', 'chapter-insights')
   for (const [index, card] of cards.entries()) {
     const item = el('article', '', 'insight-card')
     item.append(el('span', two(index + 1), 'entry-category'), el('h3', card.title), el('p', card.text))
+    if (card.action) {
+      const link = action(card.action.to, card.action.text, 'section-more')
+      link.append(icon('arrow-right'))
+      item.append(link)
+    }
     list.append(item)
   }
   return list
@@ -171,13 +161,17 @@ export function updateCompanion(index: number) {
         section.append(travelPlaces())
         break
       case 'eats':
-        section.append(eatsIndex())
+        if (spec.source) section.dataset.menu = spec.source
+        section.append(eatsIndex(spec.source))
         break
       case 'insights':
         section.append(insights(spec.cards!))
         break
       case 'activities':
         section.append(activityCards())
+        break
+      case 'adventures':
+        section.append(adventureCards())
         break
     }
     body.append(section)

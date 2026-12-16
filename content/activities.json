@@ -1,29 +1,188 @@
 {
-  "intro": "Training and time outdoors are part of my life away from the screen. These are the activities I return to most often.",
+  "intro": "Most weeks I’m closer to home. I lift four or five days, run three times and try to get out on a trail whenever I can.",
   "items": [
     {
       "id": "strength",
       "title": "Strength training",
-      "short": "A regular part of my week and a practice built on consistency.",
-      "body": "I lift several times a week. Progress is rarely a straight line, so I pay attention to the work I can repeat: showing up, making a sensible adjustment and allowing time to recover.",
+      "short": "I lift four or five days most weeks. The tricky part is fitting in the runs.",
+      "body": "Put four or five lifting sessions next to three runs on a calendar and you run out of days pretty quickly. I have to think about how one session will feel the next time I head out the door.",
       "image": "weights",
-      "icon": "heart"
+      "icon": "heart",
+      "detail": "The question I keep coming back to is how much of this week I’d be happy to do again next week. That’s a more interesting number to me than the most I could squeeze into a single day."
     },
     {
       "id": "running",
       "title": "Running",
-      "short": "Three-mile runs keep me moving and give me a reason to get outside.",
-      "body": "I typically run three miles a few times a week. I like having a simple route and a pace I can return to, while remembering that recovery belongs in the routine too.",
+      "short": "Three miles, three times a week. Just about half an hour at my usual pace.",
+      "body": "At around ten minutes a mile, I can fit three miles into a half hour. I like the simplicity of that. I generally know how much time to set aside before I even lace up.",
       "image": "run",
-      "icon": "run"
+      "icon": "run",
+      "detail": "Nine miles spread over a week gives me three chances to compare how a run feels. Put one after a lifting day and another after a lighter day. The watch might show nearly the same pace while my legs tell a completely different story."
     },
     {
       "id": "outdoors",
       "title": "Hiking & walking",
-      "short": "A way to keep exploring between runs and beyond the gym.",
-      "body": "On days I do not run, I often walk. I enjoy hiking too. Time outside gives me a different rhythm from the desk and another way to keep moving.",
+      "short": "I hike the local trails in Southern California and look for a trail just about everywhere we travel.",
+      "body": "On days I don’t run, I aim for about 10,000 steps. If I’m hiking, I’m much more interested in what’s around the next bend.",
       "image": "alpine",
-      "icon": "heart"
+      "icon": "heart",
+      "detail": "I’m lucky to have so many trails close to home in Southern California. Hiking is also one of the easiest habits to take on a trip. We can put on a pair of shoes, pick a trail and see a whole different side of the place we’re visiting."
+    }
+  ],
+  "adventures": [
+    {
+      "id": "skate",
+      "card": "Skateboarding",
+      "activity": "Skateboarding",
+      "title": "Gleaming the Cube",
+      "short": "Give me a skateboard and the streets of Irvine and you’ve pretty much got my childhood.",
+      "image": "activities/skate",
+      "places": [],
+      "paragraphs": [
+        "Some kids see a curb. A kid on a skateboard sees a whole afternoon.",
+        "I grew up skating around Irvine, California. If you’ve seen Gleaming the Cube, you’ll understand why that movie comes to mind when I think about those days. My version had a lot less plot and a lot more time on a board.",
+        "Funny how far I’ve traveled since then. I can still get right back to Irvine just thinking about the sound of skateboard wheels hitting the seams in a sidewalk."
+      ]
+    },
+    {
+      "id": "surf",
+      "card": "Surfing",
+      "activity": "Surfing & boogie boarding",
+      "title": "From HB to Fiji",
+      "short": "I grew up surfing and boogie boarding in Southern California. I got lucky enough to ride waves in Fiji, too.",
+      "image": "activities/surf",
+      "places": [
+        "fiji"
+      ],
+      "paragraphs": [
+        "Huntington Beach is Surf City USA. When you grow up in Southern California, it’s also just HB.",
+        "HB and Lower Trestles are the two spots I think of first. Sometimes I was on a surfboard, sometimes on a boogie board. Either way, the hardest part of calling it a day was deciding which wave would be the last one.",
+        "Years later I got to surf in Fiji. That’s still a fun sentence for a kid from Irvine to say."
+      ]
+    },
+    {
+      "id": "snow",
+      "card": "Snowboarding",
+      "activity": "Skiing & snowboarding",
+      "title": "Soft as butter",
+      "short": "I grew up skiing Big Bear and Mammoth. As an adult I traded my skis for a snowboard.",
+      "image": "activities/snow",
+      "places": [
+        "canada"
+      ],
+      "paragraphs": [
+        "I learned to ski growing up in Southern California. For me, a trip to the snow meant Big Bear or Mammoth. By the time I was an adult I’d switched to a snowboard.",
+        "Then I got to ride in Utah. The best way I can describe that soft snow is butter.",
+        "I’ve taken a snowboard to Whistler, the mountains around Banff and Jackson Hole, too. If you ask me about Banff, I’ll probably start talking about the view before I get to the snow."
+      ]
+    },
+    {
+      "id": "dive",
+      "card": "Scuba\ndiving",
+      "activity": "Scuba diving",
+      "title": "The other side of the surface",
+      "short": "I got scuba certified so I could dive the Great Barrier Reef, Fiji and Bali. I’ve been underwater in all three.",
+      "image": "activities/dive",
+      "places": [
+        "australia",
+        "fiji",
+        "indonesia"
+      ],
+      "paragraphs": [
+        "Growing up at the beach, I spent a lot of time looking out at the water, trying to see what was coming in. Scuba diving gave me a reason to look down.",
+        "I wanted to get certified so I could travel and dive. Australia’s Great Barrier Reef was on that list, along with Fiji and Bali. Getting to dive all three was exactly what I had in mind.",
+        "Fiji belongs on this list twice. How often do you get to ride the waves somewhere and see what’s going on underneath them?"
+      ]
+    },
+    {
+      "id": "freefall",
+      "card": "Skydiving",
+      "activity": "Skydiving",
+      "title": "18,000 feet over New Zealand",
+      "short": "My first jump was through Accelerated Freefall. In New Zealand I went high enough to need oxygen on the way up.",
+      "image": "activities/freefall",
+      "places": [
+        "new-zealand"
+      ],
+      "paragraphs": [
+        "My very first time jumping out of an airplane, I had my own parachute. I’d gone straight into an Accelerated Freefall program, or AFF.",
+        "People hear “solo” and picture me stepping out into empty sky by myself. I had instructors alongside me in freefall. The parachute on my back was mine to fly.",
+        "Then there was New Zealand. We used supplemental oxygen on the climb to 18,000 feet. I’d flown all that way and here I was getting on another plane just to jump out of it."
+      ]
+    },
+    {
+      "id": "rapids",
+      "card": "Whitewater\nrafting",
+      "activity": "Whitewater rafting",
+      "title": "Over Tutea Falls",
+      "short": "On the Kaituna River near Rotorua, New Zealand, I went over a 23-foot waterfall in a raft.",
+      "image": "activities/rapids",
+      "places": [
+        "new-zealand"
+      ],
+      "paragraphs": [
+        "Seven meters sounds manageable. Twenty-three feet sounds a little taller. Either way, it’s a long way to look down from a raft.",
+        "I went over Tutea Falls on the Class V stretch of the Kaituna River near Rotorua, New Zealand. It’s the highest commercially rafted waterfall in the world.",
+        "I jumped out of a plane at 18,000 feet in New Zealand, too. The funny thing about those 23 feet on the river is that you can see every one of them."
+      ],
+      "source": {
+        "text": "Tutea Falls on the Kaituna River",
+        "href": "https://www.rotoruanz.com/visit/things-to-do/river-rats-raft-kayak"
+      }
+    },
+    {
+      "id": "jump",
+      "card": "Bungee\n& swings",
+      "activity": "Bungee jumping & swings",
+      "title": "The hike was only half the fun",
+      "short": "I hiked to the Bridge to Nowhere in the San Gabriel Mountains outside Los Angeles. Then I jumped off it.",
+      "image": "activities/jump",
+      "places": [
+        "mexico",
+        "zimbabwe",
+        "new-zealand"
+      ],
+      "paragraphs": [
+        "Usually the reward at the end of a good hike is a view. At the Bridge to Nowhere in Angeles National Forest, I got the view and a bungee jump. Then I still had to hike back out.",
+        "I’ve also done bungee swings in Mexico, Zimbabwe and New Zealand. There’s a big difference between looking straight down off a bridge and finding yourself swinging out across the gap.",
+        "One spot I especially wanted to get to was Kawarau Bridge near Queenstown. The world’s first commercial bungy operation opened there in 1988. I got to swing at the place where it all started."
+      ],
+      "source": {
+        "text": "The story of Kawarau Bridge",
+        "href": "https://www.bungy.co.nz/queenstown/kawarau-bungy-centre/"
+      }
+    },
+    {
+      "id": "canyon",
+      "card": "Canyoning",
+      "activity": "Canyoning",
+      "title": "Bali, inland",
+      "short": "I went to Bali with a dive certification. I also ended up in a canyon with water coming down on top of me.",
+      "image": "activities/canyon",
+      "places": [
+        "indonesia"
+      ],
+      "paragraphs": [
+        "Bali gave me two completely different ways to spend a day in the water. One was scuba diving off the coast. The other was canyoning inland.",
+        "On a hike, I’m usually looking for a way to get across a stream. When I went canyoning in Bali, the stream was the route. You follow the water down through the rock, right into places you’d normally stop to look at from above."
+      ]
+    },
+    {
+      "id": "quad",
+      "card": "ATV rides",
+      "activity": "ATV rides",
+      "title": "Four wheels, no roof",
+      "short": "I rode an ATV around town in Mykonos, Greece, and through the jungle in Tulum, Mexico.",
+      "image": "activities/quad",
+      "places": [
+        "greece",
+        "mexico"
+      ],
+      "paragraphs": [
+        "In Mykonos, the ATV was how I got around town. A ride that might have been a few minutes in a car became part of what I remember about the island.",
+        "In Tulum, I took an ATV through the jungle. Same four wheels, completely different surroundings.",
+        "I guess I haven’t changed much since I was a kid on a skateboard in Irvine. I still like getting around on four wheels with no roof."
+      ]
     }
   ]
 }

@@ -1,26 +1,32 @@
 # Beyond the Work · The pop-up atlas
 
-This Three.js prototype opens flat. A river printed across both pages ties the spread together. Hinged mountains, folded trees, a portrait, raised lettering and photo cards rise in sequence. Open [dist/index.html](dist/index.html) in a desktop browser. The images, fonts, JavaScript, type outlines and style sheets are embedded. No server or account is needed. The LinkedIn link opens an external site.
+This Three.js prototype opens flat. A river printed across both pages ties the spread together. Hinged mountains, folded trees, a portrait, raised lettering and photo cards rise in sequence. Open [dist/index.html](dist/index.html) in a desktop browser. The images, fonts, JavaScript, type outlines and style sheets are embedded. No server or account is needed. LinkedIn and the reading and video links open external sites in a new tab. The book makes no requests to those sites while you browse.
 
 ## Try it
 
 - Use the moon and sun switch at the far right of the header. On smaller screens the sun opens light mode and the moon opens dark mode. Use Tab and Space with a keyboard.
 - Let the cover open, then move the pointer across the book to see the layers at different depths.
 - Select **Orbit view**, then drag horizontally to see the space between layers and vertically to adjust the viewing height. The arrow keys also move the camera in this mode. Choose **Reset view** or press Escape to return to page turning.
-- Choose **Get to Know Me** to read About, then open **My journey** or **View résumé**. About is also linked from the footer.
+- Choose **Get to Know Me** to read About, then open **My journey** or **Career portfolio**. About is also linked from the footer.
 - Drag left or right anywhere on the spread. Release early to cancel. The arrows, dots, navigation, browser history and left or right arrow keys also turn pages.
 - With the book in view, press Home or End to jump to the first or last chapter. Escape skips a transition or closes the reader. The circular arrow replays the opening on the current chapter. The book icon opens a text view.
 - Scroll down, use the down arrow by **Orbit view**, or press Tab and Enter on **Skip to chapter content**. **Selected work** opens individual project stories. **All work** switches to the Work chapter at reading height. The top and footer navigation return to the 3D book. **Back to top** keeps the active chapter.
 - The open book fills the viewport beneath the header. **Scroll to explore** takes you to the chapter content below it.
-- The footer shows the current chapter and links to the résumé, the LinkedIn profile, privacy information and accessibility help. The year follows the device clock.
+- The footer shows the current chapter and links to the career portfolio, the LinkedIn profile, privacy information and accessibility help. The year follows the device clock.
 - On portrait phones the book is paired with full-size controls and text. Reduced motion skips automatic movement and page turns. If WebGL 2 is unavailable the text view remains usable.
 - Use a chapter fragment such as `#travel`, `#activities` or `#learnings` for direct access. Older `#ideas` and `#reads` links still open Learnings. A plain URL opens the book from the cover.
 
 ## Scope
 
-The seven book chapters are Home, Work, Travel, Eats, Activities, Learnings and Contact. Each has a scrollable introduction and a shared footer. The spreads share the alpine scenery and illustrated pages, and all use the same reversible turn. About opens in the text reader from Home and the footer. Travel features a rotating Earth with clouds, terrain and a brass meridian. Its three photo cards cycle through the 41 places in the travel index. Select a card to open the full chapter. Work features a suspension bridge on a processor. Eats pairs a bowl of phở with rotating cards for 13 favorite cuisines and foods. Select a card to read about the dish, choose **View menu** for all the pictures or use **Surprise me** for a random pick. The same dishes are available through the chapter reader. Activities features a die-cut surfing scene above the strength, running and outdoors cards. Learnings has a glass brain rising from an open book and cards for Artificial Intelligence, Books and Videos. The specific book and video selections, trip stories and transition films are future content.
+The seven chapters are Home, Work, Travel, Eats, Activities, Learnings and Contact. Each has a full-screen spread, a reading section and a shared footer. About opens from Home and the footer.
 
-This is a **private design prototype** using a local copy of the portfolio content. It includes unlisted materials for review, including Health and draft notes in Learnings. Any text in an offline HTML can be inspected. Review the content, asset rights and links before public use. No live website, Studio CMS, Firebase project or public routing was changed.
+- **Work** has 12 project stories. Choose **All Projects** for the full list, or **Career portfolio** for a first-person account of the work across five sections. Use **Related stories** to open an article and **Back to portfolio** to return to the same point.
+- **Travel** pairs a rotating Earth with 41 illustrated postcards. Select a card or place name. Use the Previous and Next buttons or the left and right arrow keys in the reader. The Vietnam postcard also links to the story of building a team across the Pacific.
+- **Eats** has a food truck story, 13 savory dishes and six dessert stories. Select **View menu** to browse or **Surprise me** for a random dish. **Skip to dessert** jumps to the sweets in both the chapter and text reader.
+- **Activities** opens with the bucket list. Choose **Start in Irvine** to read the nine adventures in order, or **All stories** inside any story to choose another. **My training week** covers lifting, running and hiking.
+- **Learnings** contains an AI exercise, two suggested book chapters, two talks and ten linked engineering notes. The text reader and the pop-up cards use the same material.
+
+This is an editorial prototype. Review the first-person copy, project details, training figures, imagery and suggested resources before a public release. An unlisted item is accessible in the offline file and anyone with source access can read it. Building the file does not deploy it to a web host.
 
 ## Edit and rebuild
 
@@ -39,9 +45,10 @@ The output is a single file at `dist/index.html`. Reopen it after building. To c
 | Default theme for visitors without a saved preference                        | `theme` in `content/site.json`                           |
 | Theme control, storage, first paint and book palette                         | `src/theme/`                                             |
 | Introduction text, photo, links, section order, project summaries and footer | `content/editorial.json`                                 |
-| Travel regions, places and image keys                                        | `content/travel.json` and `assets/travel/`                                    |
+| Places, captions, story links and artwork                                    | `content/travel.json` and `assets/travel/`                 |
+| Postcard views and scoped styles                                             | `src/chapters/Travel.ts` and `src/chapters/Travel.css`     |
 | Favorite cuisines and foods                                                   | `content/eats.json`                                      |
-| Activities and their detail stories                                           | `content/activities.json`                                |
+| Adventure stories, related Travel postcards and training                      | `content/activities.json`                                |
 | Reading components and scoped styles                                         | `src/chapters/Chapter.ts` and `src/chapters/Chapter.css` |
 | Eats index and scoped styles                                                  | `src/chapters/Eats.ts` and `src/chapters/Eats.css`       |
 | Activities cards and scoped styles                                            | `src/chapters/Activities.ts` and `src/chapters/Activities.css` |
@@ -82,6 +89,16 @@ Edit `content/themes.json` and rebuild to change either palette. Each palette ha
 
 The build writes the `ui` values as CSS custom properties on the root and bundles the same palettes with the renderer. The components keep their layout rules in their own style sheets. `src/theme/BookPalette.ts` lets each visible layer recolor its existing material, printed texture or vertex buffer. Inactive spreads update the next time they are shown. The paper map, photography and landscapes keep their natural colors. Labels over photographs stay white on a shaded background in both modes.
 
+### Edit the career portfolio
+
+Home, Work, Contact, About and the footer open the same reader. The page title and LinkedIn link come from `content/site.json`. The introduction and sections live in `content/resume.json`. The menu follows their order in the file.
+
+- Give each section a unique lowercase `id`, a `title` for the menu, a `heading` and an `intro`.
+- For each item in `stories`, add a `title` and an array of `paragraphs`. An optional `path` array adds background paragraphs after the last story in a section.
+- Add `links` with `text` and a `to` value such as `registry` or `note-review`. The build checks the destinations. The reader and its styles live together in `src/chapters/Resume.ts` and `Resume.css`.
+
+The public PDF has a separate print layout. Update the public Word copy from the source archive, export it to `assets/resume.pdf` and rebuild. Check the PDF text, contact links and file properties before sharing. The offline HTML embeds the full reader and PDF. Keep private contact details and the master Word file outside the website project.
+
 ### Edit the reading sections
 
 Each entry under `chapters` in `content/editorial.json` uses the matching book ID. The first part of each heading is `title`. The highlighted part is `accent`. Change `photo` to any WebP key in `assets`. The image should be decorative since the introduction is fully readable without it. When omitted, `lead`, `body` and `actions` use the chapter’s lead, text and actions.
@@ -93,11 +110,12 @@ Reorder the `sections` array to change the reading order. Reuse an item on multi
 | `projects` | Rows linking to project articles       | `items` holds page IDs. Set `icon` and `summary` in `entries`. The page supplies its name and category. |
 | `features` | Photo links to stories                 | `items` holds page IDs. Set `icon`, `image` and `caption` in `entries`.                                 |
 | `story`    | A lead followed by sections of text    | `source` points to a page containing a lead and pairs of `h2` and `text` blocks.                        |
-| `notes`    | A list of draft notes and their status | `source` is `learnings`. Each note opens in the reader.                                                 |
-| `travel`   | Visited places grouped by region      | Region names and place names live in `content/travel.json`; the page computes its count.               |
+| `notes`    | Notebook entries by subject            | `source` is `learnings`. Each note opens in the reader.                                                 |
+| `travel`   | Visited places grouped by region      | Regions and postcards live in `content/travel.json`. The page computes its count.               |
 | `eats`     | Favorite cuisines and foods           | Edit an `items` array in `content/eats.json` and add the photo in `assets/food`.                    |
-| `insights` | Short editorial cards                 | Each `cards` entry has a `title` and `text` in `content/editorial.json`.                               |
-| `activities` | Activity cards linking to details  | Each entry in `content/activities.json` has an ID, title, summary, body, image and icon.              |
+| `insights` | Short editorial cards                 | Each card has a `title`, `text` and optional `action` with a label (`text`) and destination (`to`).                               |
+| `adventures` | Illustrated bucket list stories   | Edit `adventures` in `content/activities.json` and the images in `assets/activities`. |
+| `activities` | Training cards linking to details | Edit `items` in `content/activities.json`. Each entry has an ID, title, short summary, body, detail, image and icon. |
 
 An optional `more` action on a section takes a text label and a destination. For example, the following section lists two projects in the chosen order and links to the full Work chapter.
 
@@ -112,17 +130,45 @@ An optional `more` action on a section takes a text label and a destination. For
 
 Run `npm run build` after editing. The build checks chapter references, image keys, icons and destinations. Shared layout widths, colors, typography and the contour pattern live in `src/site.css`. The reader, chapter and footer styles are combined at build time for the single offline HTML.
 
-### Replace the destination artwork
+### Edit the stories and notebook
 
-Each place in `content/travel.json` pairs a display name with an image key. For example, `{ "name": "Japan", "image": "travel/japan" }` uses `assets/travel/japan.webp`. To replace a picture, overwrite the matching WebP and rebuild. For a new destination, add a matching entry to a region and a WebP file in the same folder. Use lower-case letters, digits and hyphens in the filename. Square crops around 400 pixels wide work well. Keep the landmark in the upper two thirds, above the caption.
+The page IDs in `content/site.json` stay the same when headlines or order change. Each article has a heading and a sequence of blocks. Use `lead` for the opening paragraph, `h2` for a section heading, and `text` for each paragraph. A pair of double asterisks marks emphasis. Optional actions below the article link to another entry.
 
-The order of the regions and places controls the card sequence. Set `rotation.visible` and `rotation.intervalMs` for Travel or Eats in `content/book.json` to change the group size and timing. Hovering or focusing a card holds the current set. Reduced motion stops automatic rotation. The Home travel link uses the independent coast image in `content/site.json`.
+The Learnings page contains the `notes` array. Give each note a unique ID, subject in `badge`, title, opening paragraph in `text` and optional blocks and actions. Refer to the entry with `note-` plus its ID, such as `note-handoff`. You can rearrange the notes without changing the links. The AI, Books and Videos cards open the `ai-lab`, `bookshelf` and `watchlist` articles. Add an external resource as a block with type `resource`, a readable link label in `text` and a complete HTTPS address in `href`. Opening a resource requires a network connection.
+
+### Edit the bucket list
+
+In `content/activities.json`, copy a story in `adventures` and give it a unique, stable `id`. The order of this array sets the order in the gallery and reader. Readers can use the previous and next buttons or the left and right arrow keys.
+
+- Set `activity` to the sport, `title` to the headline, `short` to the gallery teaser and `paragraphs` to the full story. Keep `card` brief for the pop-up book. Use `\n` to split it across two lines.
+- For an image saved as `assets/activities/dive.webp`, use `"image": "activities/dive"`. The current images are labeled AI illustrations. Update the gallery credit and reader caption in `src/chapters/Activities.ts` if switching to personal photos.
+- In `places`, list matching IDs from `content/travel.json`, such as `["australia", "fiji", "indonesia"]`. This creates links in both directions automatically. Use `[]` for a story without a matching postcard. An optional `source` takes a link label in `text` and an HTTPS address in `href`.
+
+Link to stories with `adventure-` plus the ID, such as `adventure-dive`. Training uses `activity-` plus the ID, such as `activity-running`. The Activities deck in `content/book.json` starts at `adventure-dive` and rotates three cards every 6.5 seconds. Change `rotation.start` to feature another story first without reordering the reader. Edit the introduction and section order in `content/editorial.json` and the book headline and actions in `content/site.json`.
+
+### Edit a postcard
+
+Each entry in `content/travel.json` needs a short stable ID, a display name, an image and a caption describing the illustration. A place can link to a personal story with an optional action. For example, the following entry uses `assets/travel/vietnam.webp`.
+
+```json
+{
+  "id": "vietnam",
+  "name": "Vietnam",
+  "image": "travel/vietnam",
+  "caption": "Two red sails pass between limestone islands.",
+  "action": { "text": "My Vietnam story", "to": "vietnam-team" }
+}
+```
+
+Use `place-vietnam` to open the postcard from another story. For a new destination, add an entry and its square WebP file, keeping the subject in the upper two thirds above the card label. A width of about 400 pixels works for the card. Use a larger source for an introduction image. After changing the number of places, check any explicit counts in chapter copy.
+
+The order of the regions and places controls the card sequence. Set `rotation.visible` and `rotation.intervalMs` for Travel, Eats or Activities in `content/book.json` to change the group size and timing. Hovering or focusing a card holds the current set. Reduced motion stops automatic rotation. The Home travel link uses the independent coast image in `content/site.json`.
 
 The surfer's contour and opening under the arm live in `src/surf.ts`. Its points use the original square artwork scaled to 1254 units. The globe and stand are built in `src/globe.ts`. The globe uses geographic imagery and rotates independently of the destination cards. It does not mark the travel history on the surface.
 
 ### Edit the menu
 
-Each entry in `content/eats.json` supplies a rotating card, a menu tile, a reader entry and the detail view. The first item gets the larger photo on the menu. Change the order within each group to rearrange the menu. Use a short unique ID and keep it stable when changing a dish.
+Each entry in `content/eats.json` supplies a rotating card, a menu tile, a reader entry and the detail view. The first item gets the larger photo on the main menu. Change the order within each group to rearrange the menu. Use a short unique ID and keep it stable when changing a dish. Readers can use the previous and next buttons or the left and right arrows to move between dishes.
 
 ```json
 {
@@ -136,6 +182,16 @@ Each entry in `content/eats.json` supplies a rotating card, a menu tile, a reade
 ```
 
 Use a square WebP such as `assets/food/italian.webp`. For personal stories, replace the example dish and its two paragraphs with your own order and memories. The build checks image paths, missing text, duplicate IDs and minimum gallery size. Keep the layout, dish reader and styles together in `src/chapters/Eats.ts` and `src/chapters/Eats.css`.
+
+### Edit dessert
+
+In `content/eats.json`, find the group with `"section": "dessert"`. Edit its `intro` and the `items` underneath it. The `name` appears on the book card and `dish` is the story headline. Each item can override the default cutlery icon with an `icon` from `assets`, such as `coffee`. The six original dessert images are AI illustrations.
+
+The section heading is in `content/editorial.json` under `chapters.eats.sections`. A section with `"kind": "eats"` and `"source": "dessert"` shows the group of that name. Use `menu-dessert` for the shortcut in the Eats introduction. Groups without a `section` appear together on the main menu. Set `chapters.eats.rotation.start` in `content/book.json` to the first book card you want, such as `dish-ice-cream`. This leaves the order of the full menu intact.
+
+An optional `action` links a dish to a related story. The gelato entry links to `place-italy`. The Italy postcard in `content/travel.json` links back to `dish-gelato`.
+
+The original ice cream note draws on [the Los Angeles Times account of Fidel Castro’s fondness for ice cream](https://www.latimes.com/archives/la-xpm-1991-11-05-wr-1156-story.html). Häagen-Dazs lists [Coffee Almond Toffee Crunch](https://www.icecream.com/us/en/brands/haagen-dazs/products/coffee-almond-crunch-ice-cream-bar) and [Rum Raisin](https://www.icecream.com/us/en/brands/haagen-dazs/products/rum-raisin-ice-cream) on its US menu.
 
 ### Edit the layered illustrations
 
@@ -165,7 +221,7 @@ The portrait and rider outlines depend on the original crops. Replacing these ph
 
 ### Architecture and future integration
 
-The chapter data is separate from the view. `content.ts` adapts the site snapshot and book settings into chapter objects. The pure function `sample(frame)` in `motion.ts` calculates folds, camera distance and leaf progress independently of the DOM or Three.js. The renderer consumes that state. Native buttons are positioned from projected 3D locations, and the reader uses the same chapter records. The renderer stops drawing when motion settles, except while the animated Travel or Eats spread is in view.
+The chapter data is separate from the view. `content.ts` adapts the site snapshot and book settings into chapter objects. The pure function `sample(frame)` in `motion.ts` calculates folds, camera distance and leaf progress independently of the DOM or Three.js. The renderer consumes that state. Native buttons are positioned from projected 3D locations, and the reader uses the same chapter records. The renderer stops drawing when motion settles, except while a rotating deck or the Travel globe is moving.
 
 The camera fits the projected page corners and high points of the scenery in the viewport. Orbit mode temporarily disables the clickable 3D labels to prevent accidental navigation while looking around. Chapter selection resets the camera.
 
@@ -178,10 +234,10 @@ npx playwright install chromium
 npm test
 ```
 
-Set `CHROMIUM` to use an existing Chromium executable. The theme tests check both palettes on every chapter at five widths, saved preferences after reloading and reopening, blocked storage, keyboard switching, touch input and scroll position. The offline tests also cover orbit drag and reset, emulated touch gestures, the opening, Home and About actions, reading and closing articles, keyboard and drag turns, cancelled gestures, direct entry, browser history, all chapter links, a phone viewport, reduced motion, the WebGL fallback, scrolling to the reading section, project and feature links, the footer, and returning to the top.
+Set `CHROMIUM` to use an existing Chromium executable. The theme tests check both palettes on every chapter at five widths, saved preferences after reloading and reopening, blocked storage, keyboard switching, touch input and scroll position. The offline tests also cover orbit drag and reset, emulated touch gestures, the opening, Home and About actions, reading and closing articles, keyboard and drag turns, cancelled gestures, direct entry, browser history, all chapter links, postcard captions and navigation, menu navigation, notebook articles, resource link targets, a phone viewport, reduced motion, the WebGL fallback, scrolling to the reading section, project and feature links, the footer, and returning to the top.
 
 To export a 1280 × 720 demonstration from the current build, put FFmpeg on the path and run `npm run capture`. The output is `dist/demo.mp4`. It uses deterministic frame sampling through the local `?capture` URL. Playback speed is independent of the speed of the capture machine. Use `npm run tour` to record both themes in `dist/tour.mp4`. The recording toggles the header switch as it scrolls from the open book through the introduction, projects, personal stories and footer.
 
 ## Credits
 
-Portfolio copy, original references and concept images are drawn from the existing Beyond the Work project. The surfer uses Jon-Michael’s supplied likeness. The surfer, destination artwork, weights, and new Work, Learnings and Eats illustrations use AI-generated imagery. Dish examples and tasting notes are editorial drafts. The project illustrations do not depict actual client sites, products or patient information. The Earth textures were adapted from [Solar System Scope](https://www.solarsystemscope.com/textures/) via Three.js under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See `licenses/earth.txt` for details. The book’s topographic patterns, materials and paper geometry are generated in the renderer. The background in the reading section uses the topography pattern by Steve Schoger from [Hero Patterns](https://heropatterns.com/) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Three.js and the Tabler icons use the MIT license. Manrope and Inter use the SIL Open Font License. See `licenses`. These notices are also embedded in the downloadable HTML.
+Portfolio copy, original references and concept images are drawn from the existing Beyond the Work project. The surfer uses Jon-Michael’s supplied likeness. The surfer, adventure scenes, destination artwork, weights and the Work, Learnings and Eats illustrations use AI-generated imagery. Dish examples and tasting notes are editorial drafts. The project illustrations do not depict actual client sites, products or patient information. The Earth textures were adapted from [Solar System Scope](https://www.solarsystemscope.com/textures/) via Three.js under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See `licenses/earth.txt` for details. The book’s topographic patterns, materials and paper geometry are generated in the renderer. The background in the reading section uses the topography pattern by Steve Schoger from [Hero Patterns](https://heropatterns.com/) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Three.js and the Tabler icons use the MIT license. Manrope and Inter use the SIL Open Font License. See `licenses`. These notices are also embedded in the downloadable HTML.

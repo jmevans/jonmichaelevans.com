@@ -14,7 +14,7 @@
   aspect-ratio: 1.12;
   min-width: 0;
 }
-.eats-group li:first-child {
+:where(:not([data-menu])) > .eats-group li:first-child {
   grid-column: span 2;
   grid-row: span 2;
   aspect-ratio: auto;
@@ -69,10 +69,10 @@
   flex-shrink: 0;
   margin-left: 5px;
 }
-.eats-group li:first-child .menu-item {
+:where(:not([data-menu])) > .eats-group li:first-child .menu-item {
   padding: clamp(22px, 2.4vw, 38px);
 }
-.eats-group li:first-child strong {
+:where(:not([data-menu])) > .eats-group li:first-child strong {
   font-size: clamp(28px, 3vw, 49px);
 }
 .menu-item:is(:hover, :focus-visible) {
@@ -130,7 +130,7 @@ dialog article .dish-photo {
   .eats-group {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
-  .eats-group li:first-child {
+  :where(:not([data-menu])) > .eats-group li:first-child {
     grid-column: 1 / -1;
     grid-row: auto;
     aspect-ratio: 2.6;
@@ -143,7 +143,7 @@ dialog article .dish-photo {
   .eats-group {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .eats-group li:first-child {
+  :where(:not([data-menu])) > .eats-group li:first-child {
     aspect-ratio: 1.68;
   }
   .menu-item { padding: 14px; }
@@ -160,4 +160,38 @@ dialog article .dish-photo {
 @media (prefers-reduced-motion: no-preference) {
   .menu-item img { transition: transform .5s ease; }
   .menu-item:is(:hover, :focus-visible) img { transform: scale(1.05); }
+}
+
+/* Named courses get a separate heading and a grid of equally sized dishes. */
+.menu-intro {
+  max-width: 63ch;
+  color: var(--muted);
+  font-size: clamp(17px, 1.48vw, 21px);
+  line-height: 1.56;
+  letter-spacing: -.015em;
+  margin: 0 0 clamp(22px, 2.4vw, 36px);
+  text-wrap: pretty;
+}
+[data-menu] > .eats-group {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+[data-menu] > .eats-group li { aspect-ratio: 1.22; }
+[data-menu] .menu-caption strong { font-size: clamp(22px, 2vw, 33px); }
+.menu-list [data-menu] { scroll-margin-top: 75px; }
+.menu-list strong { flex-shrink: 0; }
+.menu-list [data-menu] p { margin: .5em 0; }
+dialog .section-more + .dish-nav { margin-top: 18px; }
+.dish-nav button:hover { text-decoration: underline; text-underline-offset: .22em; }
+@media (max-width: 900px) {
+  [data-menu] > .eats-group { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 620px) {
+  [data-menu] > .eats-group li { aspect-ratio: .87; }
+  [data-menu] .menu-caption strong { font-size: clamp(17px, 4.4vw, 21px); }
+}
+@media (max-width: 399px) {
+  [data-menu] > .eats-group { grid-template-columns: minmax(0, 1fr); }
+  [data-menu] > .eats-group li { aspect-ratio: 1.48; }
+  [data-menu] .menu-item { padding: 18px; }
+  [data-menu] .menu-caption strong { font-size: 23px; }
 }

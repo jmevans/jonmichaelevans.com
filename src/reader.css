@@ -156,15 +156,24 @@ dialog article ul {
 dialog article li::marker {
   color: var(--sky);
 }
-dialog .reader-index {
-  display: grid;
-  gap: 24px;
-  margin-block: 28px;
+dialog article .resource-link {
+  display: inline-block;
+  color: var(--sky);
+  font-weight: 800;
+  min-height: 44px;
+  text-decoration: underline;
+  text-underline-offset: .22em;
 }
-dialog .reader-index h2 { margin-bottom: 12px; }
-dialog .reader-index ul {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 18px;
-  padding-left: 20px;
+dialog article .resource-link .symbol { margin-left: 5px; vertical-align: -.24em; }
+dialog article .resource-link:hover { color: var(--text); }
+dialog article h1 { overflow-wrap: anywhere; }
+dialog article .reader-notes { list-style: none; padding: 0; }
+dialog article .reader-notes li { margin: 0; border-bottom: 1px solid var(--stroke); }
+.reader-notes button {
+  min-height: 48px;
+  padding: 9px 0;
+  text-align: left;
+  color: var(--text);
+  font-weight: 700;
 }
+.reader-notes button:hover { color: var(--sky); }

@@ -1,6 +1,9 @@
-import { activities, assets, chapters, destinations, indexFor, name, pages, type Link, type Page, type Tile } from './content'
+import { activities, assets, chapters, editorial, indexFor, name, pages, type Link, type Page, type Tile } from './content'
 import { dishDetail, menuList } from './chapters/Eats'
-import { byId, el, action as nextButton } from './controls'
+import { adventureDetail, activityDirectory } from './chapters/Activities'
+import { resumeContent } from './chapters/Resume'
+import { postcardDetail, travelPlaces } from './chapters/Travel'
+import { byId, el, icon, action as nextButton } from './controls'
 const dialog = document.querySelector('dialog')!
 const article = document.querySelector<HTMLElement>('dialog article')!
 function text(node: HTMLElement, s: string) {
@@ -31,6 +34,10 @@ function populate(p: Page) {
   const heading = el('h1', p.heading.replaceAll('\n', ' '))
   heading.id = 'article-title'
   article.replaceChildren(heading)
+  if (p.id === 'resume') {
+    article.append(resumeContent(heading))
+    return
+  }
   if (p.lead) article.append(el('p', p.lead, 'lead'))
   if (p.text) article.append(el('p', p.text))
   for (const b of p.blocks || []) {
@@ -49,6 +56,13 @@ function populate(p: Page) {
         ul.append(li)
       }
       article.append(ul)
+    } else if (b.type === 'resource' && b.href) {
+      const a = el('a', b.text, 'resource-link')
+      a.href = b.href
+      a.target = '_blank'
+      a.rel = 'noopener noreferrer'
+      a.append(icon('arrow-up-right'), el('span', ' (opens in a new tab)', 'sr'))
+      article.append(a)
     } else if (b.type === 'profile') article.append(nextButton('profile', 'LinkedIn ↗'))
     else if (b.type !== 'print' && b.text) {
       const n = el(b.type === 'h2' || b.type === 'h3' ? b.type : 'p', '', b.type)
@@ -57,30 +71,44 @@ function populate(p: Page) {
     }
   }
   if (p.id === 'eats') {
+    const { actions = [], sections } = editorial.chapters.eats
+    options(article, [...actions, ...sections.flatMap(s => s.more ? [s.more] : [])])
     article.append(menuList())
     return
   }
   if (p.id === 'travel') {
-    const index = el('div', '', 'reader-index')
-    for (const group of destinations.regions) {
-      const section = el('section')
-      section.append(el('h2', group.name))
-      const list = el('ul')
-      for (const item of group.places) list.append(el('li', item))
-      section.append(list)
-      index.append(section)
-    }
-    article.append(index)
+    options(article, p.actions)
+    article.append(travelPlaces(true))
+    return
+  }
+  if (p.id === 'activities') {
+    article.append(activityDirectory())
+    return
   }
   options(article, p.actions, indexFor(p.id) >= 0 ? (p as (typeof chapters)[number]).tiles : undefined)
+  if (p.id === 'learnings' && p.notes) {
+    article.append(el('h2', 'From my notebook'))
+    const list = el('ul', '', 'reader-notes')
+    for (const note of p.notes) {
+      const item = el('li')
+      item.append(nextButton('note-' + note.id, note.title))
+      list.append(item)
+    }
+    article.append(list)
+  }
 }
+let portfolioOrigin: { offset: number; item: string } | undefined
 export function read(id: string) {
   const i = indexFor(id)
-  if (id.startsWith('dish-') || id === 'surprise') {
-    const entry = dishDetail(id)
-    if (!entry) return
-    byId('section').textContent = entry.title
-    article.replaceChildren(...entry.nodes)
+  if (!dialog.open || id === 'resume') portfolioOrigin = undefined
+  else if (article.querySelector('.resume-content')) portfolioOrigin = { offset: dialog.scrollTop, item: id }
+  const detail = id.startsWith('place-') ? postcardDetail(id)
+    : id.startsWith('adventure-') ? adventureDetail(id, () => read('activities'))
+    : id.startsWith('dish-') || id === 'surprise' ? dishDetail(id)
+    : undefined
+  if (detail) {
+    byId('section').textContent = detail.title
+    article.replaceChildren(...detail.nodes)
   } else if (id.startsWith('activity-')) {
     const entry = activities.items.find((item) => `activity-${item.id}` === id)
     if (!entry) return
@@ -91,11 +119,11 @@ export function read(id: string) {
       heading: entry.title,
       lead: entry.short,
       text: entry.body,
-      blocks: [],
+      blocks: entry.detail ? [{ type: 'text', text: entry.detail }] : [],
       actions: [],
     })
   } else if (id.startsWith('note-')) {
-    const note = pages.learnings.notes![Number(id.slice(5))]
+    const note = pages.learnings.notes?.find((item) => 'note-' + item.id === id)
     if (!note) return
     populate({
       ...pages.learnings,
@@ -103,9 +131,23 @@ export function read(id: string) {
       eyebrow: note.badge + ' / Learnings',
       heading: note.title,
       lead: note.text,
+      blocks: note.blocks,
+      actions: note.actions ?? [],
     })
   } else if (i >= 0 || Object.hasOwn(pages, id)) populate(i >= 0 ? chapters[i] : pages[id])
   else return
+  if (portfolioOrigin) {
+    const { offset, item } = portfolioOrigin
+    const back = el('button', '← Back to portfolio', 'portfolio-back')
+    back.type = 'button'
+    back.onclick = () => {
+      read('resume')
+      dialog.scrollTop = offset
+      const origin = article.querySelector<HTMLElement>(`.portfolio-links [data-to="${CSS.escape(item)}"]`)
+      origin?.focus({ preventScroll: true })
+    }
+    article.prepend(back)
+  }
   if (!dialog.open) dialog.showModal()
   dialog.scrollTop = 0
   byId('close').focus({ preventScroll: true })
@@ -115,6 +157,16 @@ export function dismiss() {
   dialog.close()
 }
 byId('close').onclick = dismiss
+dialog.addEventListener('keydown', (e) => {
+  if (e.altKey || e.metaKey || e.ctrlKey || e.shiftKey) return
+  const side = e.key === 'ArrowLeft' ? 'first' : e.key === 'ArrowRight' ? 'last' : null
+  if (!side) return
+  const button = article.querySelector<HTMLButtonElement>(`:is(.postcard-nav, .adventure-nav, .dish-nav) button:${side}-child`)
+  if (button) {
+    e.preventDefault()
+    button.click()
+  }
+})
 dialog.addEventListener('click', (e) => {
   if (
     e.target === dialog &&

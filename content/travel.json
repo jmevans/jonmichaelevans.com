@@ -1,70 +1,280 @@
 {
-  "intro": "A record of places I’ve visited outside the United States. Some are countries; others are territories or regions. Stories, photographs and favorite meals can be added as I revisit each trip.",
+  "intro": "Choose a place to read its postcard. I’ve grouped countries, territories and regions together. The pictures are illustrations created for this book.",
   "regions": [
     {
       "name": "Europe & Mediterranean",
       "places": [
-        { "name": "Portugal", "image": "travel/portugal" },
-        { "name": "Spain", "image": "travel/spain" },
-        { "name": "France", "image": "travel/france" },
-        { "name": "Monaco", "image": "travel/monaco" },
-        { "name": "England", "image": "travel/england" },
-        { "name": "Belgium", "image": "travel/belgium" },
-        { "name": "Netherlands", "image": "travel/netherlands" },
-        { "name": "Germany", "image": "travel/germany" },
-        { "name": "Italy", "image": "travel/italy" },
-        { "name": "Vatican City", "image": "travel/vatican-city" },
-        { "name": "Czech Republic", "image": "travel/czech-republic" },
-        { "name": "Austria", "image": "travel/austria" },
-        { "name": "Hungary", "image": "travel/hungary" },
-        { "name": "Croatia", "image": "travel/croatia" },
-        { "name": "Greece", "image": "travel/greece" },
-        { "name": "Turkey", "image": "travel/turkey" }
+        {
+          "name": "Portugal",
+          "image": "travel/portugal",
+          "id": "portugal",
+          "caption": "Start with the curve of the iron bridge and follow it down to the river. There’s a smaller version of that curve in the bow of each wooden boat."
+        },
+        {
+          "name": "Spain",
+          "image": "travel/spain",
+          "id": "spain",
+          "caption": "The towers of the Sagrada Família catch the last light in Barcelona. Look closely at the shapes between them, where the sky peeks through the stone."
+        },
+        {
+          "name": "France",
+          "image": "travel/france",
+          "id": "france",
+          "caption": "A boat slips under the Eiffel Tower’s reflection. For a second the whole tower comes apart in its wake."
+        },
+        {
+          "name": "Monaco",
+          "image": "travel/monaco",
+          "id": "monaco",
+          "caption": "The harbor looks like a parking lot for boats until you notice the climb home. The apartment buildings go straight up the hill."
+        },
+        {
+          "name": "England",
+          "image": "travel/england",
+          "id": "england",
+          "caption": "A blue hour on the Thames. The light in the windows of Tower Bridge stretches almost all the way across the water."
+        },
+        {
+          "name": "Belgium",
+          "image": "travel/belgium",
+          "id": "belgium",
+          "caption": "The stepped rooftops make a little staircase along the canal. The willow at the end has dipped its branches right into the picture."
+        },
+        {
+          "name": "Netherlands",
+          "image": "travel/netherlands",
+          "id": "netherlands",
+          "caption": "Four windmill sails, a strip of sunset and all those red tulips. Try picking out the one bloom nearest the lens."
+        },
+        {
+          "name": "Germany",
+          "image": "travel/germany",
+          "id": "germany",
+          "caption": "From this angle the castle seems to grow straight out of the forest. Behind it, the snowline picks up where the turrets leave off."
+        },
+        {
+          "name": "Italy",
+          "image": "travel/italy",
+          "id": "italy",
+          "caption": "A striped shirt, one long oar and a sliver of open water between the buildings. Venice gives the boat the best seat in the house.",
+          "action": { "text": "A summer walk with gelato", "to": "dish-gelato" }
+        },
+        {
+          "name": "Vatican City",
+          "image": "travel/vatican-city",
+          "id": "vatican-city",
+          "caption": "Start at the edges of the square. The two sweeping lines of columns guide your eye right up to the dome of St. Peter’s."
+        },
+        {
+          "name": "Czech Republic",
+          "image": "travel/czech-republic",
+          "id": "czech-republic",
+          "caption": "The arches of Charles Bridge get smaller as they cross the river. Their reflections complete the shapes just before the current breaks them up."
+        },
+        {
+          "name": "Austria",
+          "image": "travel/austria",
+          "id": "austria",
+          "caption": "The church spire is the easiest thing to find in this lakeside village. Next, look for its upside-down twin in the water."
+        },
+        {
+          "name": "Hungary",
+          "image": "travel/hungary",
+          "id": "hungary",
+          "caption": "In Budapest the lights come on along the Danube while the sky is still pink. The long façade of Parliament gets a second story in the river."
+        },
+        {
+          "name": "Croatia",
+          "image": "travel/croatia",
+          "id": "croatia",
+          "caption": "A rim of pale stone separates a whole hillside of terracotta roofs from the Adriatic. There’s just enough room at the edge for a harbor."
+        },
+        {
+          "name": "Greece",
+          "image": "travel/greece",
+          "id": "greece",
+          "caption": "A path threads between white walls and blue domes. The sea is visible from almost every turn, even where the steps disappear."
+        },
+        {
+          "name": "Turkey",
+          "image": "travel/turkey",
+          "id": "turkey",
+          "caption": "Count the balloons drifting over Cappadocia. The smallest one gives away just how far the valley stretches beyond the first row of rocks."
+        }
       ]
     },
     {
       "name": "Asia",
       "places": [
-        { "name": "Thailand", "image": "travel/thailand" },
-        { "name": "Cambodia", "image": "travel/cambodia" },
-        { "name": "Vietnam", "image": "travel/vietnam" },
-        { "name": "Malaysia", "image": "travel/malaysia" },
-        { "name": "Singapore", "image": "travel/singapore" },
-        { "name": "Hong Kong", "image": "travel/hong-kong" },
-        { "name": "Taiwan", "image": "travel/taiwan" },
-        { "name": "China", "image": "travel/china" },
-        { "name": "Indonesia", "image": "travel/indonesia" },
-        { "name": "Japan", "image": "travel/japan" },
-        { "name": "Korea", "image": "travel/korea" },
-        { "name": "Philippines", "image": "travel/philippines" }
+        {
+          "name": "Thailand",
+          "image": "travel/thailand",
+          "id": "thailand",
+          "caption": "The ribbons on the prow are the brightest little spot of red in a bay full of greens. Beyond them, the cliffs come straight out of the water."
+        },
+        {
+          "name": "Cambodia",
+          "image": "travel/cambodia",
+          "id": "cambodia",
+          "caption": "At Angkor Wat the tips of the towers meet the first light. In the pool below, the same skyline rests on a few ripples."
+        },
+        {
+          "name": "Vietnam",
+          "image": "travel/vietnam",
+          "id": "vietnam",
+          "caption": "Two red sails pass between limestone islands. A second ridge and then a third fade into the haze until you can barely see where the bay goes.",
+          "action": {
+            "text": "My Vietnam story",
+            "to": "vietnam-team"
+          }
+        },
+        {
+          "name": "Malaysia",
+          "image": "travel/malaysia",
+          "id": "malaysia",
+          "caption": "The bridge high between the Petronas Towers is easy to miss at first. Once you spot it, the scale of the buildings starts to sink in."
+        },
+        {
+          "name": "Singapore",
+          "image": "travel/singapore",
+          "id": "singapore",
+          "caption": "Look for the branching purple crowns among the trees. In the distance an entire rooftop seems to float across the skyline."
+        },
+        {
+          "name": "Hong Kong",
+          "image": "travel/hong-kong",
+          "id": "hong-kong",
+          "caption": "A thin ribbon of harbor divides the lights into two cities of color. The hills in the distance are already dark."
+        },
+        {
+          "name": "Taiwan",
+          "image": "travel/taiwan",
+          "id": "taiwan",
+          "caption": "The last strip of orange sky sits low behind Taipei. Above it, the stacked sections of Taipei 101 get smaller and smaller as they climb."
+        },
+        {
+          "name": "China",
+          "image": "travel/china",
+          "id": "china",
+          "caption": "Follow the Great Wall to the first watchtower, then see how many more bends you can find on the next ridge."
+        },
+        {
+          "name": "Indonesia",
+          "image": "travel/indonesia",
+          "id": "indonesia",
+          "caption": "The roofs of a lakeside temple get a little smaller with each tier. At water level a row of flowers marks the edge of the island."
+        },
+        {
+          "name": "Japan",
+          "image": "travel/japan",
+          "id": "japan",
+          "caption": "Cherry branches frame the snow on Mount Fuji. Across the valley the peak looks almost close enough to touch the edge of the pagoda."
+        },
+        {
+          "name": "Korea",
+          "image": "travel/korea",
+          "id": "korea",
+          "caption": "A canopy of autumn leaves hangs over a tiled roof. The real burst of color is tucked into the painted wood under the eaves."
+        },
+        {
+          "name": "Philippines",
+          "image": "travel/philippines",
+          "id": "philippines",
+          "caption": "A small white boat leaves a fine line behind it in the lagoon. The water changes from turquoise to deep blue in the space of a few boat lengths."
+        }
       ]
     },
     {
       "name": "Americas & Caribbean",
       "places": [
-        { "name": "Canada", "image": "travel/canada" },
-        { "name": "Mexico", "image": "travel/mexico" },
-        { "name": "Costa Rica", "image": "travel/costa-rica" },
-        { "name": "Cuba", "image": "travel/cuba" },
-        { "name": "Bahamas", "image": "travel/bahamas" },
-        { "name": "Cayman Islands", "image": "travel/cayman-islands" }
+        {
+          "name": "Canada",
+          "image": "travel/canada",
+          "id": "canada",
+          "caption": "Bright red canoes wait at the water’s edge. Across the lake the mountains make a second, much quieter row of peaks in the reflection."
+        },
+        {
+          "name": "Mexico",
+          "image": "travel/mexico",
+          "id": "mexico",
+          "caption": "A stairway divides the pyramid at Chichén Itzá down the middle. The side in shadow makes every terrace stand out."
+        },
+        {
+          "name": "Costa Rica",
+          "image": "travel/costa-rica",
+          "id": "costa-rica",
+          "caption": "White water disappears into a green pool. The only hint of its force at the far edge is a low circle of ripples."
+        },
+        {
+          "name": "Cuba",
+          "image": "travel/cuba",
+          "id": "cuba",
+          "caption": "A pink car rounds out a whole block of pastels. Farther down the street the line of balconies leads to a dome."
+        },
+        {
+          "name": "Bahamas",
+          "image": "travel/bahamas",
+          "id": "bahamas",
+          "caption": "A white triangle of sail passes a row of houses in ice-cream colors. A few palms reach higher than the rooftops."
+        },
+        {
+          "name": "Cayman Islands",
+          "image": "travel/cayman-islands",
+          "id": "cayman-islands",
+          "caption": "The curve of the beach leads all the way to a sailboat at anchor. The palm fronds at the edge make a good place to stop."
+        }
       ]
     },
     {
       "name": "Africa & Indian Ocean",
       "places": [
-        { "name": "South Africa", "image": "travel/south-africa" },
-        { "name": "Seychelles", "image": "travel/seychelles" },
-        { "name": "Maldives", "image": "travel/maldives" },
-        { "name": "Zimbabwe", "image": "travel/zimbabwe" }
+        {
+          "name": "South Africa",
+          "image": "travel/south-africa",
+          "id": "south-africa",
+          "caption": "A nearly level line of rock hangs above Cape Town. At sunset the windows along the waterfront catch the same copper light as Table Mountain."
+        },
+        {
+          "name": "Seychelles",
+          "image": "travel/seychelles",
+          "id": "seychelles",
+          "caption": "Sun and shade pick out the folds in the granite. A palm leans over the rocks, almost parallel to the water."
+        },
+        {
+          "name": "Maldives",
+          "image": "travel/maldives",
+          "id": "maldives",
+          "caption": "The narrow boardwalk winds between the roofs over the lagoon. Look beyond the last bend for the line where pale turquoise turns to navy."
+        },
+        {
+          "name": "Zimbabwe",
+          "image": "travel/zimbabwe",
+          "id": "zimbabwe",
+          "caption": "Mist hides the bottom of Victoria Falls. A rainbow gives the eye a way across the gap."
+        }
       ]
     },
     {
       "name": "Oceania",
       "places": [
-        { "name": "Australia", "image": "travel/australia" },
-        { "name": "Fiji", "image": "travel/fiji" },
-        { "name": "New Zealand", "image": "travel/new-zealand" }
+        {
+          "name": "Australia",
+          "image": "travel/australia",
+          "id": "australia",
+          "caption": "The white shells of the Sydney Opera House overlap like sails. The dark arch of the Harbour Bridge makes a second frame for the sunset."
+        },
+        {
+          "name": "Fiji",
+          "image": "travel/fiji",
+          "id": "fiji",
+          "caption": "Look past the red hibiscus and the shade of the thatched roof. Across the bay the mountain ridge has a fringe of cloud."
+        },
+        {
+          "name": "New Zealand",
+          "image": "travel/new-zealand",
+          "id": "new-zealand",
+          "caption": "A shaft of light catches one face of the mountain and leaves the other in shadow. At the foot of the peak the water is almost still."
+        }
       ]
     }
   ]

@@ -222,16 +222,25 @@ function changeInPlace(i: number) {
   frame = idle(i)
   finish()
 }
+function focusSection(section: HTMLElement) {
+  section.tabIndex = -1
+  section.focus({ preventScroll: true })
+  section.scrollIntoView({ block: 'start', behavior: reduced.matches ? 'instant' : 'smooth' })
+}
 function go(to: string, origin: HTMLElement) {
+  if (to.startsWith('menu-')) {
+    const container = origin.closest('dialog') ?? companion
+    const target = container.querySelector<HTMLElement>(`[data-menu="${CSS.escape(to.slice(5))}"]`)
+    if (target) focusSection(target)
+    return
+  }
   const i = indexFor(to)
   if (i !== -1) {
     if ((to === 'eats' || to === 'work') && i === active && (targets.contains(origin) || reading())) {
       const section = companion.querySelector<HTMLElement>('.chapter-section')
       if (section) {
         if (reading()) dismiss()
-        section.tabIndex = -1
-        section.focus({ preventScroll: true })
-        section.scrollIntoView({ block: 'start', behavior: reduced.matches ? 'instant' : 'smooth' })
+        focusSection(section)
         return
       }
     }

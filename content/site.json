@@ -49,10 +49,10 @@
           "icon": "device-laptop"
         },
         {
-          "label": "Activities &\nPerformance",
+          "label": "Activities &\nAdventures",
           "to": "activities",
-          "image": "run",
-          "icon": "run"
+          "image": "activities/snow",
+          "icon": "compass"
         },
         {
           "label": "Travel &\nExploration",
@@ -105,8 +105,12 @@
           "to": "journey"
         },
         {
-          "text": "View résumé",
+          "text": "Career portfolio",
           "to": "resume"
+        },
+        {
+          "text": "The food truck",
+          "to": "food-truck"
         }
       ]
     },
@@ -128,7 +132,12 @@
       "photo": "bridge",
       "alt": "A miniature Golden Gate Bridge spans a circuit board.",
       "lead": "I’ve written Bluetooth controls for a diffuser and led 25 people building software for California’s public health system.",
-      "actions": []
+      "actions": [
+        {
+          "text": "Career portfolio",
+          "to": "resume"
+        }
+      ]
     },
     {
       "id": "learnings",
@@ -138,7 +147,10 @@
       "title": "Learnings",
       "description": "Notes on testing AI-generated code, automating everyday tasks and learning from the way other people build products.",
       "visibility": "unlisted",
-      "aliases": ["ideas", "reads"],
+      "aliases": [
+        "ideas",
+        "reads"
+      ],
       "motion": {
         "effect": "inherit",
         "duration": 0
@@ -152,47 +164,306 @@
         {
           "title": "How much AI-generated code survives review?",
           "text": "On a public health project we could experiment with coding assistants, with limits on access to production code. An isolated mockup gave us a place to start. It also took away a lot of context. A tool could produce a convincing screen without knowing how our application handled sign-in, reported errors or tested a change. I’m interested in the distance between that first demo and the pull request an engineer is willing to approve. Which pieces survived? How much time did we spend putting the missing context back?",
-          "badge": "Draft"
+          "badge": "AI",
+          "id": "review",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "On a public health project I helped evaluate coding tools within limits on what we could share. Sometimes I worked with an isolated prototype. I could try an idea there, then decide which parts belonged in our application."
+            },
+            {
+              "type": "h2",
+              "text": "The second pass"
+            },
+            {
+              "type": "text",
+              "text": "I still had to make the code fit our architecture and conventions. Changes went through pull requests, automated tests, code quality checks and security scans. A nice-looking first pass could leave plenty for the next developer to untangle."
+            },
+            {
+              "type": "text",
+              "text": "If I were comparing two tools, I’d give them the same small task and take both changes through review. I’d count the time spent explaining the result to a teammate. That’s often where I find out whether I understand the code myself."
+            }
+          ],
+          "actions": [
+            {
+              "text": "Try a small experiment",
+              "to": "ai-lab"
+            },
+            {
+              "text": "The registry project",
+              "to": "registry"
+            }
+          ]
         },
         {
           "title": "Modernizing an app people still use",
           "text": "When we moved a real estate app from Xamarin to Flutter, the requests for improvements kept coming. I like to pick one task, such as looking up a property, and try it on both phones. What does an agent expect to see? Where do the two versions behave differently? Those answers give us tests for the replacement. They also open up a useful conversation with the product team. Which differences do we want to keep, and which did we inherit by accident?",
-          "badge": "Draft"
+          "badge": "Architecture",
+          "id": "modernizing",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Imagine replacing a screen used to look up a record. Someone enters a name, gets three matches and opens the second one. It’s the wrong person. They go back."
+            },
+            {
+              "type": "h2",
+              "text": "What should still be there?"
+            },
+            {
+              "type": "text",
+              "text": "The search term is an obvious answer. What about the sort order, the page of results and the row they just looked at? Clearing those fields is a small inconvenience on a demo. Try doing it fifty times before lunch."
+            },
+            {
+              "type": "text",
+              "text": "I’d put that little detour into a test both versions can run. Now the team has a way to tell whether the new screen preserved a useful behavior. It can also make a conscious decision to improve it, perhaps by showing enough information to choose the right record on the first try."
+            }
+          ],
+          "actions": [
+            {
+              "text": "Moving two apps to Flutter",
+              "to": "mobile"
+            }
+          ]
         },
         {
           "title": "An image can arrive and still be missing",
           "text": "A successful transfer tells me the archive accepted an image. I still want to sit at the other end and try to find it. Does it show up under the expected study? Can the person reviewing it tell which image is which? Working on medical imaging has made me more particular about where I end an integration test. Sometimes the most revealing step happens in a piece of software my team didn’t write.",
-          "badge": "Draft"
+          "badge": "Healthcare",
+          "id": "image",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Imagine standing at the other end of that arrow. Someone opens the archive, looks for a study and finds nothing. A message saying the transfer succeeded won’t tell them where to look."
+            },
+            {
+              "type": "h2",
+              "text": "Work backward from the search"
+            },
+            {
+              "type": "text",
+              "text": "With a test study, I want to see how someone searches, which identifiers arrive at the archive and what the device sent. If I can follow one image all the way through, I can start asking where the trail could go cold."
+            },
+            {
+              "type": "text",
+              "text": "That question changes the diagram I’d draw. I’d add the person searching for the image, the person supporting the application and the evidence each has when something goes wrong."
+            }
+          ],
+          "actions": [
+            {
+              "text": "Inside the Modulim project",
+              "to": "modulim"
+            }
+          ]
         },
         {
           "title": "Where should the automation stop?",
           "text": "I worked on automated membership billing at LA Fitness years before I earned my UiPath automation developer certification. One detail from that project still shapes how I think about automation. The software could flag an expired card. Someone still needed to decide how to follow up with the member. When I look at a process now, I want to see the exception report early. It tells me who’s going to inherit the work the automation leaves behind.",
-          "badge": "Draft"
+          "badge": "Automation",
+          "id": "automation",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "Take a membership payment with an expired card. The software can find it, match it to the account and put it on a report. A person can decide how to follow up."
+            },
+            {
+              "type": "h2",
+              "text": "Who handles the exceptions?"
+            },
+            {
+              "type": "text",
+              "text": "Before I automate a task, I want to see the ones the team had to set aside yesterday. Those are the cases that tell me what information needs to reach a person."
+            }
+          ],
+          "actions": [
+            {
+              "to": "fitness",
+              "text": "Hiring without a printer"
+            }
+          ]
         },
         {
           "title": "What caught my eye about Rent Offers",
           "text": "When Steven Boyd launched Rent Offers on iOS and Android, I shared his work on LinkedIn. I liked the way he turned a listed rent into the start of a conversation. Renters could make an offer and owners could see what people were willing to pay. One detail I especially like is that you can make an offer on the place you already live in before the lease comes up for renewal. A rental search usually starts with where to move. Steven made room for another question. What would it take to stay?",
-          "badge": "Draft"
+          "badge": "Products",
+          "id": "rent",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "My favorite design question here is what happens to someone who wants to renew. That person already knows the property and the neighborhood."
+            },
+            {
+              "type": "h2",
+              "text": "What can the customer skip?"
+            },
+            {
+              "type": "text",
+              "text": "I’d try the renewal flow with the address already filled in. How quickly can a renter go from a new rent figure to making a counteroffer?"
+            }
+          ],
+          "actions": [
+            {
+              "to": "rpr",
+              "text": "Property data at a showing"
+            }
+          ]
         },
         {
           "title": "Which systems would this change affect?",
           "text": "Here’s a problem I’d like to put to an AI assistant. A bank is changing the format of a loan file. Which applications need testing, and who should be in the room? A search might turn up the file specification. I’d also give the assistant a knowledge graph that connects the file to the services that read it, the reports they produce and the teams responsible for each one. Then I’d ask it to show the evidence for every connection. I’d test it against a change we’ve already made and see which dependencies it missed.",
-          "badge": "Draft"
+          "badge": "AI",
+          "id": "dependencies",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "The answer needs to go past the program that first reads the file. I’d expect to see a translation step, any downstream calculations and the report someone checks the next morning."
+            },
+            {
+              "type": "h2",
+              "text": "How would I check it?"
+            },
+            {
+              "type": "text",
+              "text": "I’d ask for the evidence behind each connection. Then I’d run a sample file I’d made up and compare the places it actually reached with the list the assistant gave me."
+            }
+          ],
+          "actions": [
+            {
+              "to": "loans",
+              "text": "Room for the next lender"
+            }
+          ]
         },
         {
           "title": "AI governance in a real delivery team",
           "text": "A policy that simply says yes or no to AI tools misses the daily decisions engineers face. Which data may enter a tool? Can it inspect the repository? How should generated code be reviewed, tested and attributed? On a restricted project, a team may start with mockups or isolated examples before integrating anything into a production codebase. I would make the allowed paths explicit, keep pull requests and automated checks in place, and record what the team learns. The goal is a process that people can follow under delivery pressure.",
-          "badge": "Draft"
+          "badge": "Engineering",
+          "id": "governance",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "One way to make the boundary concrete is to take a single form and decide which parts an engineer may show the assistant. Invented field names and example records may be enough to try out an idea."
+            },
+            {
+              "type": "h2",
+              "text": "What reaches the repository?"
+            },
+            {
+              "type": "text",
+              "text": "I want the person opening the pull request to explain the code and its tests. If we had to change the design to fit the application, that explanation belongs in the review as well."
+            }
+          ],
+          "actions": [
+            {
+              "to": "registry",
+              "text": "California Immunization Registry"
+            }
+          ]
         },
         {
           "title": "Designing for a production incident",
           "text": "The most useful architecture conversation may begin with a service that is unavailable. How would the team know? What would the user experience? Who can make the first decision, and how would they contact an outside provider? A dependency diagram is useful, but I also want a practical path for diagnosis and recovery. That means meaningful logs, a clear escalation channel and a shared understanding of what can be retried or worked around safely.",
-          "badge": "Draft"
+          "badge": "Operations",
+          "id": "incident",
+          "blocks": [
+            {
+              "type": "text",
+              "text": "On the California registry project I worked with the provider on planned changes and contacts for interruptions. When we had a production issue, we had someone to work with on the other end."
+            },
+            {
+              "type": "h2",
+              "text": "Three lines worth writing down"
+            },
+            {
+              "type": "text",
+              "text": "For a dependency like that, I’d like the person responding to the first call to be able to finish these sentences."
+            },
+            {
+              "type": "list",
+              "text": "The person using the application can still …\nThe first step they can’t complete is …\nThe person who can check the other side is …"
+            },
+            {
+              "type": "text",
+              "text": "Try it with one of the arrows on your system diagram. If the last answer is a company name, keep going. Find out how to reach a person who can help."
+            }
+          ],
+          "actions": [
+            {
+              "text": "Read about incident roles",
+              "to": "bookshelf"
+            },
+            {
+              "text": "The registry project",
+              "to": "registry"
+            }
+          ]
         },
         {
           "title": "What makes a good handoff",
           "text": "Teams often treat handoff as a final document. I think it begins much earlier. Can another engineer explain why a decision was made? Can the support team reproduce a problem? Can the next person release a change without asking the original author to stand beside them? Small habits during the work—clear names, reviewed changes, useful tests and a record of tradeoffs—make that possible. Documentation matters most when it helps someone take the next action.",
-          "badge": "Draft"
+          "badge": "Teams",
+          "id": "handoff",
+          "blocks": [
+            {
+              "type": "h2",
+              "text": "Here’s the message I’d rather send"
+            },
+            {
+              "type": "text",
+              "text": "“The June report has one more listing in the new version. I’ve narrowed it down to a record updated at midnight. Can you check which date the import assigns it? If the import is correct, please leave it alone. I’ll look at the report filter when I’m back.”"
+            },
+            {
+              "type": "text",
+              "text": "It’s a made-up example, but it gives my teammate a place to start, a decision they can make and a stopping point. It also tells them what I’ll take care of."
+            },
+            {
+              "type": "text",
+              "text": "That last sentence is easy to skip. I’d miss it most if I were the one opening the message at the start of my day."
+            }
+          ],
+          "actions": [
+            {
+              "text": "The people behind a pin",
+              "to": "vietnam-team"
+            },
+            {
+              "text": "Data & reporting",
+              "to": "reporting"
+            }
+          ]
+        },
+        {
+          "id": "guardrails",
+          "badge": "AI",
+          "title": "A useful prototype with invented data",
+          "text": "How much can a team learn from a coding assistant when the tool can’t see the codebase? I’d start with a question small enough to fit on a blank page.",
+          "blocks": [
+            {
+              "type": "h2",
+              "text": "Try a file import"
+            },
+            {
+              "type": "text",
+              "text": "Make up a few rows for a book catalog. Leave one title blank. Give two editions of the same book different identifiers. Ask the tool to preview what it would accept, what it would reject and why."
+            },
+            {
+              "type": "text",
+              "text": "The interesting part is the duplicate check. If the assistant throws away a second edition because the title matches, it has just made a product decision. A passing test that repeats the same assumption won’t help."
+            },
+            {
+              "type": "h2",
+              "text": "What I’d bring back"
+            },
+            {
+              "type": "text",
+              "text": "I’d take the example to the person responsible for the catalog. Which fields make two entries the same book? Their answer is worth keeping even if every line of the prototype gets thrown away."
+            }
+          ],
+          "actions": [
+            {
+              "text": "What survives code review?",
+              "to": "note-review"
+            }
+          ]
         }
       ],
       "actions": []
@@ -221,18 +492,27 @@
       "label": "Eats",
       "path": "/eats",
       "title": "Eats",
-      "description": "Favorite cuisines and foods of Jon-Michael Evans, from Italian and Vietnamese to BBQ, burgers and steaks.",
+      "description": "Favorite dishes, a food truck I co-owned and my ice cream obsession, from Häagen-Dazs Rum Raisin to gelato on a summer walk in Italy.",
       "visibility": "public",
       "aliases": [],
-      "motion": { "effect": "inherit", "duration": 0 },
+      "motion": {
+        "effect": "inherit",
+        "duration": 0
+      },
       "eyebrow": "Eats / Favorite flavors",
       "heading": "Good food.\nGreat company.",
       "photo": "pho",
       "alt": "Chopsticks lift a tangle of rice noodles from a bowl of beef phở.",
-      "lead": "From a bowl of phở to slow-smoked brisket, here’s what I’d put on the table.",
+      "lead": "I’ll share just about anything on the table. You might want to order your own ice cream.",
       "actions": [
-        { "text": "View menu", "to": "eats" },
-        { "text": "Surprise me", "to": "surprise" }
+        {
+          "text": "View menu",
+          "to": "eats"
+        },
+        {
+          "text": "Surprise me",
+          "to": "surprise"
+        }
       ]
     },
     {
@@ -241,16 +521,28 @@
       "label": "Activities",
       "path": "/activities",
       "title": "Activities",
-      "description": "Strength training, running, hiking and walking beyond the work.",
+      "description": "Skating in Irvine, diving the Great Barrier Reef, skydiving over New Zealand and the trails I keep coming back to in Southern California.",
       "visibility": "public",
       "aliases": [],
-      "motion": { "effect": "inherit", "duration": 0 },
-      "eyebrow": "Activities / Away from the screen",
+      "motion": {
+        "effect": "inherit",
+        "duration": 0
+      },
+      "eyebrow": "Activities / The bucket list",
       "heading": "Keep moving.\nKeep exploring.",
-      "photo": "run",
-      "alt": "Concept image of a runner on a sunlit trail.",
-      "lead": "Strength training, running and time outdoors are regular parts of my week.",
-      "actions": []
+      "photo": "activities/freefall",
+      "alt": "Illustration of a skydiver above blue lakes and mountain peaks.",
+      "lead": "I grew up on a skateboard in Irvine. Since then I’ve surfed in Fiji, gone canyoning in Bali and jumped from 18,000 feet over New Zealand.",
+      "actions": [
+        {
+          "text": "Start in Irvine",
+          "to": "adventure-skate"
+        },
+        {
+          "text": "My training week",
+          "to": "health"
+        }
+      ]
     },
     {
       "id": "contact",
@@ -269,7 +561,7 @@
       "heading": "Good things\nbegin with\na conversation.",
       "photo": "portrait-street",
       "alt": "Jon walking outdoors in an olive jacket and sunglasses.",
-      "lead": "Have a project in mind, an opportunity to share, or just want to catch up? You can reach me on LinkedIn.",
+      "lead": "Tell me about the project you’re building, a place you’d revisit or a dish I should try.",
       "actions": [
         {
           "text": "Connect on LinkedIn",
@@ -356,16 +648,20 @@
         {
           "text": "Explore my work",
           "to": "work"
+        },
+        {
+          "text": "Career portfolio",
+          "to": "resume"
         }
       ]
     },
     {
       "id": "resume",
       "layout": "article",
-      "label": "Résumé",
+      "label": "Career portfolio",
       "path": "/about/resume",
-      "title": "Résumé",
-      "description": "Selected engineering, leadership and solution architecture experience.",
+      "title": "Career portfolio",
+      "description": "Jon-Michael Evans on building software for schools, clinics, banks, energy companies and the people who use it.",
       "visibility": "public",
       "aliases": [],
       "motion": {
@@ -373,67 +669,9 @@
         "duration": 0
       },
       "parent": "about",
-      "heading": "Jon Michael Evans",
-      "eyebrow": "Résumé / Selected experience",
+      "heading": "Jon-Michael Evans",
+      "eyebrow": "Career portfolio",
       "wide": false,
-      "blocks": [
-        {
-          "type": "lead",
-          "text": "Software engineering, solution architecture and technical leadership"
-        },
-        {
-          "type": "print",
-          "text": "Print or save as PDF"
-        },
-        {
-          "type": "h2",
-          "text": "Alphanuity Corp"
-        },
-        {
-          "type": "text",
-          "text": "**Owner and solution architect · Since 2011**"
-        },
-        {
-          "type": "text",
-          "text": "Lead technical discovery, scope projects, assemble and manage engineering teams, design systems and contribute to implementation. Established operations in Vietnam."
-        },
-        {
-          "type": "h3",
-          "text": "Selected client engagements"
-        },
-        {
-          "type": "list",
-          "text": "**California Department of Public Health, 2024–2026.** Led technical strategy and delivery across five California Immunization Registry applications. Worked on cloud architecture, identity, observability and AI-assisted development practices.\n**National Association of Realtors, 2023–2024.** Led a mobile modernization engagement to move iOS and Android applications from Xamarin to Flutter.\n**Modulim, 2019–2023.** Designed medical device software architecture and built middleware connecting imaging software to the Ambra Health archive."
-        },
-        {
-          "type": "h2",
-          "text": "GAPR, Inc."
-        },
-        {
-          "type": "text",
-          "text": "Co-inventor and lead technologist on an early-stage knee brace research project."
-        },
-        {
-          "type": "h2",
-          "text": "Earlier roles"
-        },
-        {
-          "type": "text",
-          "text": "Principal Consultant, Neudesic\nSolution Developer, Avanade"
-        },
-        {
-          "type": "h2",
-          "text": "Technical background"
-        },
-        {
-          "type": "text",
-          "text": "C#, .NET, Angular, SQL Server, Azure, API design, application modernization and medical imaging integration."
-        },
-        {
-          "type": "profile",
-          "text": "LinkedIn"
-        }
-      ],
       "actions": []
     },
     {
@@ -500,6 +738,10 @@
         {
           "text": "Medicare enrollment",
           "to": "medicare"
+        },
+        {
+          "text": "Working with AI",
+          "to": "note-review"
         }
       ]
     },
@@ -544,7 +786,7 @@
         },
         {
           "type": "text",
-          "text": "I led the move from Xamarin to Flutter. We kept the services behind the app and brought the iOS and Android code together. A change to a shared screen could now reach both phones without the team maintaining two versions of the same feature."
+          "text": "I led the move from Xamarin to Flutter. We kept the services behind the app and brought the iOS and Android code together. A change to a shared screen could now reach both phones without the team maintaining two versions of the same feature. The new codebase was about 40% smaller."
         },
         {
           "type": "h2",
@@ -559,6 +801,10 @@
         {
           "text": "Behind the property data",
           "to": "listings"
+        },
+        {
+          "text": "Testing the new app",
+          "to": "mobile"
         }
       ]
     },
@@ -728,6 +974,10 @@
         {
           "text": "Inside the lab",
           "to": "lab"
+        },
+        {
+          "text": "Finding an image",
+          "to": "note-image"
         }
       ]
     },
@@ -823,7 +1073,7 @@
         },
         {
           "type": "text",
-          "text": "Different clients needed information in different formats. We used a common model in STARLIMS so each connection could translate to and from the same set of terms. I also led development of the lab report, the part of the system the recipient actually saw."
+          "text": "Our clients needed the same laboratory result in different formats. I built interfaces to exchange that data and led development of the report the recipient would actually see."
         }
       ],
       "actions": [
@@ -1109,6 +1359,10 @@
         {
           "text": "Out at a showing",
           "to": "rpr"
+        },
+        {
+          "text": "Behind the reports",
+          "to": "reporting"
         }
       ]
     },
@@ -1168,50 +1422,64 @@
         {
           "text": "How I got here",
           "to": "journey"
+        },
+        {
+          "text": "Building in Vietnam",
+          "to": "vietnam-team"
         }
       ]
     },
     {
       "id": "health",
       "layout": "article",
-      "label": "Health & performance",
-      "path": "/life/health",
+      "label": "My training week",
+      "path": "/activities/my-week",
       "title": "Health & performance",
-      "description": "Draft personal note about running and strength training.",
+      "description": "How I fit lifting, running and walking into a week.",
       "visibility": "unlisted",
       "aliases": [],
       "motion": {
         "effect": "inherit",
         "duration": 0
       },
-      "parent": "life",
-      "heading": "Health & performance",
-      "eyebrow": "Life / Personal draft",
+      "parent": "activities",
+      "heading": "Seven days, eight workouts?",
+      "eyebrow": "Activities / My week",
       "wide": true,
       "blocks": [
         {
-          "type": "photo",
-          "image": "run",
-          "alt": "Concept image of a runner on a sunlit trail.",
-          "text": "Concept photography"
+          "type": "lead",
+          "text": "Four or five days of lifting. Three runs. Somewhere in there, I’d also like a day to take it easy."
         },
         {
           "type": "h2",
-          "text": "Running and strength training"
-        },
-        {
-          "type": "lead",
-          "text": "I split my training between lifting weights and running. On days I don’t run, I walk."
+          "text": "What the numbers leave out"
         },
         {
           "type": "text",
-          "text": "One question I keep coming back to is how to fit all three into a week and still leave room for recovery."
+          "text": "My usual run is three miles, about half an hour at my pace. On paper that leaves plenty of room for lifting. What the calendar can’t tell me is how my legs will feel on the first mile."
+        },
+        {
+          "type": "text",
+          "text": "I think about a week as a whole. If I want a free day, some of those sessions have to share a date. If the week gets away from me, I can go for a walk. On days without a run I usually aim for about 10,000 steps."
+        },
+        {
+          "type": "h2",
+          "text": "A question I’m still working on"
+        },
+        {
+          "type": "text",
+          "text": "How do I make room for all the things I enjoy doing and still leave enough time to recover? I’m more interested in finding a week I can repeat than filling every square on the calendar."
         }
       ],
       "actions": [
         {
-          "text": "Travel & exploration",
-          "to": "travel"
+          "text": "Three miles",
+          "to": "activity-running"
+        },
+        {
+          "text": "Hiking & walking",
+          "to": "activity-outdoors"
         }
       ]
     },
@@ -1233,32 +1501,17 @@
       "wide": true,
       "blocks": [
         {
-          "type": "lead",
-          "text": "A study in changing terrain, from the edge of the Pacific to a high alpine ridge."
-        },
-        {
-          "type": "meta",
-          "text": "These are generated concept images. They do not document a personal trip."
-        },
-        {
-          "type": "photo",
-          "image": "coast",
-          "alt": "Evening light on a rocky headland beside blue Pacific water.",
-          "text": "Coast · Evening light"
-        },
-        {
-          "type": "photo",
-          "image": "alpine",
-          "alt": "A snow-covered mountain rising from low clouds.",
-          "text": "Alpine ridge · Low cloud"
+          "type": "text",
+          "text": "Choose a place to open its illustrated postcard. The artwork is inspired by the destinations and was generated for this book."
         }
       ],
       "actions": [
         {
-          "text": "Health & performance",
-          "to": "health"
+          "text": "My Vietnam story",
+          "to": "vietnam-team"
         }
-      ]
+      ],
+      "lead": "I’ve visited 41 places outside the U.S. Pick a postcard to take a closer look."
     },
     {
       "id": "privacy",
@@ -1304,7 +1557,7 @@
         },
         {
           "type": "text",
-          "text": "Choosing LinkedIn opens my profile in a new tab. LinkedIn’s privacy practices apply when you visit its site."
+          "text": "LinkedIn, book chapters and talks open on other sites in a new tab. Their privacy practices apply when you visit. The book does not load those sites while you browse here."
         }
       ],
       "actions": [
@@ -1350,7 +1603,7 @@
         },
         {
           "type": "text",
-          "text": "Use the left and right arrow keys to change chapters while the book is in view. In Orbit view, the arrow keys move the camera. Press Escape to reset it. The book icon in the header opens a text version of the chapter."
+          "text": "Use the left and right arrow keys to change chapters while the book is in view. In Orbit view, the arrow keys move the camera. Press Escape to reset it. The book icon in the header opens a text version of the chapter. While a postcard is open, the same left and right arrows move between postcards."
         },
         {
           "type": "h2",
@@ -1411,6 +1664,405 @@
         {
           "text": "Back to Home",
           "to": "home"
+        }
+      ]
+    },
+    {
+      "id": "mobile",
+      "layout": "project",
+      "label": "National Association of Realtors",
+      "path": "/work/mobile",
+      "title": "Moving two apps to Flutter",
+      "description": "I led a mobile modernization project for the National Association of Realtors. We were moving the iOS and Android apps from Xamarin to Flutter.",
+      "visibility": "unlisted",
+      "aliases": [],
+      "motion": {
+        "effect": "inherit",
+        "duration": 0
+      },
+      "parent": "work",
+      "heading": "Moving two apps to Flutter",
+      "eyebrow": "Work / Mobile engineering",
+      "blocks": [
+        {
+          "type": "lead",
+          "text": "I led a mobile modernization project for the National Association of Realtors. We were moving the iOS and Android apps from Xamarin to Flutter."
+        },
+        {
+          "type": "h2",
+          "text": "What does “the same” mean?"
+        },
+        {
+          "type": "text",
+          "text": "Put an old app next to a new one. The screens can look identical and still behave differently. Try leaving halfway through a task, switching to another app and coming back. Where does the cursor land? Is the work you just entered still there?"
+        },
+        {
+          "type": "text",
+          "text": "Those are the kinds of questions I want on the table when I’m planning a migration. A screenshot tells the team what to draw. A short walk through a task tells them what someone expects the app to remember."
+        },
+        {
+          "type": "h2",
+          "text": "One decision, two platforms"
+        },
+        {
+          "type": "text",
+          "text": "A shared codebase gives the team a place to make a change once. I still want someone to try the change on both phones. Even a routine action like going back can mean a different gesture, button or expectation on each device."
+        }
+      ],
+      "actions": [
+        {
+          "text": "Modernizing one task at a time",
+          "to": "note-modernizing"
+        }
+      ]
+    },
+    {
+      "id": "reporting",
+      "layout": "project",
+      "label": "Realtors Property Resource",
+      "path": "/work/reporting",
+      "title": "Where a number comes from",
+      "description": "I spent three years working on reporting for Realtors Property Resource. My work included more than 50 reports in SQL Server Reporting Services, data imports and the queries behind the reports.",
+      "visibility": "unlisted",
+      "aliases": [],
+      "motion": {
+        "effect": "inherit",
+        "duration": 0
+      },
+      "parent": "work",
+      "heading": "Where a number comes from",
+      "eyebrow": "Work / Data & reporting",
+      "blocks": [
+        {
+          "type": "lead",
+          "text": "I spent three years working on reporting for Realtors Property Resource. My work included more than 50 reports in SQL Server Reporting Services, data imports and the queries behind the reports."
+        },
+        {
+          "type": "h2",
+          "text": "A question about a total"
+        },
+        {
+          "type": "text",
+          "text": "Suppose two reports disagree by one listing. I’d start with the listing that appears in just one report. Was it updated between imports? Did one query include the end date and the other stop at midnight? Were the reports even answering the same question?"
+        },
+        {
+          "type": "text",
+          "text": "That single record gives a developer and an analyst something concrete to look at together. It’s much easier to agree on whether it belongs in the report than to debate which total looks right."
+        },
+        {
+          "type": "h2",
+          "text": "Under the report"
+        },
+        {
+          "type": "text",
+          "text": "I worked with SQL Server stored procedures, SQL Server Integration Services and ActiveReports.NET. Seeing the data move from import to query to the final page is what made that work interesting to me. A report is often the first place someone notices an issue several steps upstream."
+        }
+      ],
+      "actions": [
+        {
+          "text": "The mobile project",
+          "to": "mobile"
+        }
+      ]
+    },
+    {
+      "id": "vietnam-team",
+      "layout": "article",
+      "label": "Vietnam",
+      "path": "/travel/vietnam-team",
+      "title": "The people behind a pin",
+      "description": "I can put a pin on Vietnam just as easily as I can put one on Portugal or New Zealand. What I can’t fit on the map is an engineering team.",
+      "visibility": "unlisted",
+      "aliases": [],
+      "motion": {
+        "effect": "inherit",
+        "duration": 0
+      },
+      "parent": "travel",
+      "heading": "The people behind a pin",
+      "eyebrow": "Travel / Across the Pacific",
+      "blocks": [
+        {
+          "type": "lead",
+          "text": "I can put a pin on Vietnam just as easily as I can put one on Portugal or New Zealand. What I can’t fit on the map is an engineering team."
+        },
+        {
+          "type": "text",
+          "text": "I helped set up Alphanuity’s operation in Vietnam. I worked with local partners, hired engineers and led people on both sides of the Pacific. When I see Vietnam on a map, I think about who’s just getting to work."
+        },
+        {
+          "type": "h2",
+          "text": "The distance in a small question"
+        },
+        {
+          "type": "text",
+          "text": "Consider a message as short as “Should we change this?” If the two people sit next to each other, the answer might take thirty seconds. Send it just after someone on the other side of the Pacific has gone home and the same question can cost you a day."
+        },
+        {
+          "type": "text",
+          "text": "That distance has shaped how I think about leaving work for someone else. I want to explain what I tried, what I think we should do and which decision is theirs to make. Then the person reading it can disagree with me and still get on with the work."
+        },
+        {
+          "type": "text",
+          "text": "There are plenty of ways to measure the distance from California to Vietnam. The one that stuck with me is the time between asking a question and getting an answer."
+        }
+      ],
+      "actions": [
+        {
+          "text": "How I write a handoff",
+          "to": "note-handoff"
+        },
+        {
+          "text": "About Alphanuity",
+          "to": "alphanuity"
+        }
+      ]
+    },
+    {
+      "id": "food-truck",
+      "layout": "article",
+      "label": "Great Balls on Tires",
+      "path": "/eats/food-truck",
+      "title": "Great Balls on Tires",
+      "description": "A food truck I co-owned and the difference between writing a menu and cooking from it.",
+      "visibility": "unlisted",
+      "aliases": [],
+      "motion": {
+        "effect": "inherit",
+        "duration": 0
+      },
+      "parent": "eats",
+      "heading": "Great Balls on Tires",
+      "eyebrow": "Eats / Behind the window",
+      "blocks": [
+        {
+          "type": "lead",
+          "text": "Yes, that was the name of the food truck I co-owned. It’s the one business on my list where you could drive the entire kitchen home."
+        },
+        {
+          "type": "h2",
+          "text": "Two very different menus"
+        },
+        {
+          "type": "text",
+          "text": "As a customer, I’m the guy who talks the table into ordering one more dish. When I think about the other side of the window, I have a lot of respect for a short menu."
+        },
+        {
+          "type": "text",
+          "text": "Imagine putting a burger on a menu. Give everyone in line a choice of five toppings, two sauces and three ways to have it cooked. That’s an easy menu to write. Now picture the next five orders lined up on little slips of paper in a space barely wide enough for two people to pass."
+        },
+        {
+          "type": "h2",
+          "text": "What earns a spot?"
+        },
+        {
+          "type": "text",
+          "text": "If I had room for just three dishes on a menu today, which ones would I want to make over and over?"
+        },
+        {
+          "type": "text",
+          "text": "For the table I’d start with Vietnamese summer rolls, tacos al pastor and a plate of Spanish garlic shrimp. Three picks, three cuisines. I’m already out of room and I haven’t even gotten to the pasta."
+        }
+      ],
+      "actions": [
+        {
+          "text": "Start with summer rolls",
+          "to": "dish-vietnamese"
+        },
+        {
+          "text": "Surprise me",
+          "to": "surprise"
+        }
+      ]
+    },
+    {
+      "id": "ai-lab",
+      "layout": "article",
+      "label": "Artificial intelligence",
+      "path": "/learnings/ai-lab",
+      "title": "Give an AI the menu",
+      "description": "Here’s a small experiment you can run with the menu in the Eats chapter. You only need three dishes, a blank chat and a few minutes.",
+      "visibility": "unlisted",
+      "aliases": [],
+      "motion": {
+        "effect": "inherit",
+        "duration": 0
+      },
+      "parent": "learnings",
+      "heading": "Give an AI the menu",
+      "eyebrow": "Learnings / AI experiment",
+      "blocks": [
+        {
+          "type": "lead",
+          "text": "Here’s a small experiment you can run with the menu in the Eats chapter. You only need three dishes, a blank chat and a few minutes."
+        },
+        {
+          "type": "h2",
+          "text": "Start with a deliberately vague request"
+        },
+        {
+          "type": "text",
+          "text": "“Write a function that picks two different dishes for dinner. Use tagliatelle al ragù, green curry and nigiri. Include a few tests.”"
+        },
+        {
+          "type": "h2",
+          "text": "Change one word"
+        },
+        {
+          "type": "text",
+          "text": "Ask for two different **cuisines**. Then add a second Italian dish. Can the function now tell whether a dinner meets the request? Does the test check the actual rule, or just compare two names?"
+        },
+        {
+          "type": "h2",
+          "text": "Try to break it"
+        },
+        {
+          "type": "text",
+          "text": "Give it a menu with only Italian dishes. Decide what should happen before you look at its answer. If you and the assistant disagree, that’s a useful place to start writing the next test."
+        }
+      ],
+      "actions": [
+        {
+          "text": "A second experiment",
+          "to": "note-guardrails"
+        },
+        {
+          "text": "Code review",
+          "to": "note-review"
+        }
+      ]
+    },
+    {
+      "id": "bookshelf",
+      "layout": "article",
+      "label": "Books",
+      "path": "/learnings/bookshelf",
+      "title": "Two chapters to start with",
+      "description": "One chapter for a quiet afternoon reviewing a change. One for the afternoon when the phones won’t stop ringing.",
+      "visibility": "unlisted",
+      "aliases": [],
+      "motion": {
+        "effect": "inherit",
+        "duration": 0
+      },
+      "parent": "learnings",
+      "heading": "Two chapters to start with",
+      "eyebrow": "Learnings / Suggested reading",
+      "blocks": [
+        {
+          "type": "lead",
+          "text": "One chapter for a quiet afternoon reviewing a change. One for the afternoon when the phones won’t stop ringing."
+        },
+        {
+          "type": "h2",
+          "text": "Software Engineering at Google"
+        },
+        {
+          "type": "meta",
+          "text": "Chapter 9 · Code Review"
+        },
+        {
+          "type": "text",
+          "text": "Take the last change you reviewed. Which comment would still be useful to the next person who touches that code? Would it do more good in a test, a naming convention or a short note beside the code?"
+        },
+        {
+          "type": "resource",
+          "text": "Read Code Review",
+          "href": "https://abseil.io/resources/swe-book/html/ch09.html"
+        },
+        {
+          "type": "h2",
+          "text": "Site Reliability Engineering"
+        },
+        {
+          "type": "meta",
+          "text": "Chapter 14 · Managing Incidents"
+        },
+        {
+          "type": "text",
+          "text": "Imagine an outage with only three people available. Who’s coordinating, who’s investigating and who’s telling the people affected when they’ll hear more? Compare that split with the roles in the chapter."
+        },
+        {
+          "type": "resource",
+          "text": "Read Managing Incidents",
+          "href": "https://sre.google/sre-book/managing-incidents/"
+        }
+      ],
+      "actions": [
+        {
+          "text": "Who calls the provider?",
+          "to": "note-incident"
+        },
+        {
+          "text": "Two talks",
+          "to": "watchlist"
+        }
+      ]
+    },
+    {
+      "id": "watchlist",
+      "layout": "article",
+      "label": "Videos",
+      "path": "/learnings/watchlist",
+      "title": "Two talks for the next design review",
+      "description": "Pick a system you know well. Try drawing it before and after one of these talks and see which parts of the picture change.",
+      "visibility": "unlisted",
+      "aliases": [],
+      "motion": {
+        "effect": "inherit",
+        "duration": 0
+      },
+      "parent": "learnings",
+      "heading": "Two talks for the next design review",
+      "eyebrow": "Learnings / Suggested viewing",
+      "blocks": [
+        {
+          "type": "lead",
+          "text": "Pick a system you know well. Try drawing it before and after one of these talks and see which parts of the picture change."
+        },
+        {
+          "type": "h2",
+          "text": "Simple Made Easy"
+        },
+        {
+          "type": "meta",
+          "text": "Rich Hickey · InfoQ"
+        },
+        {
+          "type": "text",
+          "text": "Think of a library you reach for because you know it well. Which parts of your application now have to change together because you picked it? Hickey’s distinction between simplicity and familiarity gives that question some teeth."
+        },
+        {
+          "type": "resource",
+          "text": "Watch Simple Made Easy",
+          "href": "https://www.infoq.com/presentations/Simple-Made-Easy/"
+        },
+        {
+          "type": "h2",
+          "text": "The Many Meanings of Event-Driven Architecture"
+        },
+        {
+          "type": "meta",
+          "text": "Martin Fowler · GOTO Chicago"
+        },
+        {
+          "type": "text",
+          "text": "Draw an arrow labeled “address changed.” Is the receiving system supposed to look up the new address, or did the message already carry it? Fowler’s talk gives a team a vocabulary for sorting out what an arrow like that means."
+        },
+        {
+          "type": "resource",
+          "text": "Watch the GOTO talk",
+          "href": "https://www.youtube.com/watch?v=STKCRSUsyP0"
+        }
+      ],
+      "actions": [
+        {
+          "text": "Modernizing one task",
+          "to": "note-modernizing"
+        },
+        {
+          "text": "Two book chapters",
+          "to": "bookshelf"
         }
       ]
     }

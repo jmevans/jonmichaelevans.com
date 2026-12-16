@@ -39,6 +39,6 @@ export function action(to: string, label: string, css = '') {
   const b = el('button', label, css)
   b.type = 'button'
   b.dataset.to = to
-  b.setAttribute('aria-haspopup', 'dialog')
+  if (!to.startsWith('menu-')) b.setAttribute('aria-haspopup', 'dialog')
   return b
 }

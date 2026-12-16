@@ -4,6 +4,7 @@ import { launch, url } from './browser.mjs'
 const browser = await launch(),
   errors = []
 const site = JSON.parse(readFileSync('content/site.json'))
+const activities = JSON.parse(readFileSync('content/activities.json'))
 const work = JSON.parse(readFileSync('content/editorial.json')).chapters.work
 const projects = work.sections
   .filter((section) => section.kind === 'projects')
@@ -62,6 +63,16 @@ async function article(p, sel, expected) {
   await p.keyboard.press('Escape')
   await p.waitForSelector('dialog', { state: 'hidden' })
 }
+// Focus pauses rotation. Claim the card in the frame it changes, before
+// Playwright waits for pointer stability on a slow software renderer.
+async function waitForRotation(p, initial) {
+  await p.waitForFunction((name) => {
+    const card = document.querySelector('#targets .tile')
+    if (!card || card.ariaLabel === name) return false
+    card.focus({ preventScroll: true })
+    return true
+  }, initial)
+}
 try {
   const p = await setup()
   await at(p, 'home')
@@ -106,6 +117,8 @@ try {
   await at(p, 'work')
   await p.locator('#prev').click()
   await at(p, 'home')
+  // Hold the first set still while checking the initial labels, as with Eats.
+  await p.emulateMedia({ reducedMotion: 'reduce' })
   await p.locator('#targets [data-to="travel"]').click()
   await at(p, 'travel')
   const gallery = p.locator('#targets button')
@@ -114,13 +127,12 @@ try {
   const first = await labels()
   assert.deepEqual(first, places.slice(0, first.length))
   await p.mouse.move(0, 0)
-  await p.waitForFunction(
-    (label) => document.querySelector('#targets button')?.ariaLabel !== label,
-    first[0],
-  )
+  await p.emulateMedia({ reducedMotion: 'no-preference' })
+  await waitForRotation(p, first[0])
   assert.deepEqual(await labels(), places.slice(first.length, first.length * 2))
   await gallery.first().click()
-  assert.equal(await p.evaluate(() => document.activeElement.id), 'companion')
+  assert.equal(await p.locator('#article-title').textContent(), places[first.length])
+  await p.keyboard.press('Escape')
   await p.locator('#back-top').click()
   await p.waitForFunction(() => scrollY === 0)
   await p.locator('#navigation [data-to="home"]').click()
@@ -132,7 +144,7 @@ try {
   await p.emulateMedia({ reducedMotion: 'reduce' })
   for (const [id, detail, title] of [
     ['work', 'modulim', /Modulim/i],
-    ['contact', 'resume', /Jon Michael Evans/i],
+    ['contact', 'resume', /Jon-Michael Evans/i],
   ]) {
     await p.locator('#dots [data-to="' + id + '"]').click()
     await at(p, id)
@@ -148,21 +160,25 @@ try {
     await p.keyboard.press('Escape')
   }
   const menu = JSON.parse(readFileSync('content/eats.json')).groups.flatMap((g) => g.items)
+  const rotation = JSON.parse(readFileSync('content/book.json')).chapters.eats.rotation
+  const start = rotation.start ? menu.findIndex(d => 'dish-' + d.id === rotation.start) : 0
+  assert.ok(start >= 0)
+  const cardAt = i => menu[(start + i) % menu.length]
   const dishes = p.locator('#targets .tile')
   const visible = await dishes.count()
   const targets = () => dishes.evaluateAll((items) => items.map((el) => [el.ariaLabel, el.dataset.to]))
-  const subset = (offset) => menu.slice(offset, offset + visible).map((d) => [d.name, 'dish-' + d.id])
+  const subset = offset => Array.from({ length: visible }, (_, i) => {
+    const d = cardAt(offset + i)
+    return [d.name, 'dish-' + d.id]
+  })
   assert.deepEqual(await targets(), subset(0))
   await p.mouse.move(0, 0)
   await p.emulateMedia({ reducedMotion: 'no-preference' })
-  await p.waitForFunction(
-    (name) => document.querySelector('#targets .tile').ariaLabel !== name,
-    menu[0].name,
-  )
+  await waitForRotation(p, cardAt(0).name)
   await p.emulateMedia({ reducedMotion: 'reduce' })
   assert.deepEqual(await targets(), subset(visible))
   await dishes.first().click()
-  assert.equal(await p.locator('#article-title').textContent(), menu[visible].dish)
+  assert.equal(await p.locator('#article-title').textContent(), cardAt(visible).dish)
   await p.keyboard.press('Escape')
   await p.locator('#targets [data-to="surprise"]').click()
   const surprise = await p.locator('#article-title').textContent()
@@ -177,6 +193,7 @@ try {
   await entries.first().click()
   for (const [i, dish] of menu.entries()) {
     assert.equal(await p.locator('#article-title').textContent(), dish.dish)
+    assert.deepEqual(await p.locator('dialog article p').allTextContents(), [dish.note, dish.detail])
     assert.equal(await p.locator('.dish-photo').evaluate((img) => img.src.slice(0, 150)), images[i])
     await p.locator('.dish-nav button').last().click()
   }
@@ -184,18 +201,46 @@ try {
   await p.locator('.dish-nav button').first().click()
   assert.equal(await p.locator('#article-title').textContent(), menu.at(-1).dish)
   await p.keyboard.press('Escape')
+  await article(p, '#companion [data-to="food-truck"]', /Great Balls on Tires/i)
   await p.locator('#back-top').click()
   console.log('Eats rotation, menu, random pick and dish navigation passed')
   await p.locator('#dots [data-to="learnings"]').click()
   await at(p, 'learnings')
   assert.deepEqual(await p.locator('#targets button').evaluateAll((buttons) => buttons.map((button) => button.ariaLabel)), ['Artificial Intelligence', 'Books', 'Videos'])
-  await p.locator('#targets button').first().click()
-  assert.equal(await p.evaluate(() => document.activeElement.id), 'companion')
+  for (const [id, title, hosts] of [
+    ['ai-lab', /give an AI the menu/i, []],
+    ['bookshelf', /two chapters/i, ['abseil.io', 'sre.google']],
+    ['watchlist', /two talks/i, ['www.infoq.com', 'www.youtube.com']],
+  ]) {
+    await p.locator('#targets [data-to="' + id + '"]').click()
+    assert.match(await p.locator('#article-title').textContent(), title)
+    const links = p.locator('dialog .resource-link[target="_blank"][rel="noopener noreferrer"]')
+    assert.deepEqual(await links.evaluateAll((items) => items.map((a) => a.hostname)), hosts)
+    await p.keyboard.press('Escape')
+    await article(p, '.insight-card [data-to="' + id + '"]', title)
+  }
   assert.equal(await p.locator('.insight-card').count(), 3)
-  await article(p, '.note-row[data-to="note-1"]', /Modernizing/i)
+  await p.locator('#read').click()
+  assert.equal(await p.locator('.reader-notes button').count(), site.pages.find(p => p.id === 'learnings').notes.length)
+  await p.locator('.reader-notes [data-to="note-modernizing"]').click()
+  assert.match(await p.locator('#article-title').textContent(), /Modernizing/i)
+  await p.locator('dialog [data-to="mobile"]').click()
+  assert.match(await p.locator('#article-title').textContent(), /Flutter/)
+  await p.keyboard.press('Escape')
+  for (const note of await p.locator('.note-row').all()) {
+    const title = await note.locator('strong').textContent()
+    await note.click()
+    assert.equal(await p.locator('#article-title').textContent(), title)
+    const entry = site.pages.find(page => page.id === 'learnings').notes.find(x => x.title === title)
+    const paragraphs = entry.blocks.filter(block => block.type === 'text').map(block => block.text.replaceAll('**', ''))
+    assert.deepEqual(await p.locator('dialog article p').allTextContents(), [entry.text, ...paragraphs])
+    await p.keyboard.press('Escape')
+  }
   await p.locator('#dots [data-to="activities"]').click()
   await at(p, 'activities')
-  await article(p, '#targets [data-to="activity-running"]', /Running/i)
+  await article(p, '#targets [data-to="adventure-freefall"]', /18,000 feet/i)
+  await article(p, '.activity-card[data-to="activity-running"]', /Running/i)
+  await article(p, '#companion [data-to="health"]', /seven days/i)
   console.log('History, skip control, all chapters, modal articles and reduced motion passed')
   await p.locator('#footer-chapters [data-to="home"]').click()
   await at(p, 'home')
@@ -215,6 +260,27 @@ try {
   await p.locator('.feature-link[data-to="travel"]').click()
   await at(p, 'travel')
   assert.equal(await p.locator('.travel-region li').count(), 41)
+  await p.locator('#companion .travel-region button').first().click()
+  const cards = JSON.parse(readFileSync('content/travel.json')).regions.flatMap((r) => r.places)
+  for (const place of cards) {
+    assert.equal(await p.locator('#article-title').textContent(), place.name)
+    assert.equal(await p.locator('.postcard p').textContent(), place.caption)
+    assert.ok(await p.locator('.postcard img').evaluate(async (img) => {
+      await img.decode()
+      return img.naturalWidth > 0
+    }))
+    await p.locator('.postcard-nav button').last().click()
+  }
+  assert.equal(await p.locator('#article-title').textContent(), cards[0].name)
+  await p.locator('.postcard-nav button').first().click()
+  assert.equal(await p.locator('#article-title').textContent(), cards.at(-1).name)
+  await p.keyboard.press('ArrowRight')
+  assert.equal(await p.locator('#article-title').textContent(), cards[0].name)
+  await p.keyboard.press('ArrowLeft')
+  assert.equal(await p.locator('#article-title').textContent(), cards.at(-1).name)
+  await p.keyboard.press('Escape')
+  await p.locator('#companion [data-to="place-vietnam"]').click()
+  await article(p, '.postcard [data-to="vietnam-team"]', /people behind a pin/i)
   await p.locator('#navigation [data-to="home"]').click()
   await at(p, 'home')
   await p.locator('.section-more[data-to="work"]').click()
@@ -236,7 +302,31 @@ try {
   await at(p, 'home')
   await article(p, '#site-footer [data-to="privacy"]', /Privacy/i)
   await article(p, '#site-footer [data-to="accessibility"]', /Accessibility/i)
-  await article(p, '#site-footer [data-to="resume"]', /Jon Michael Evans/i)
+  await p.locator('#site-footer [data-to="resume"]').click()
+  assert.match(await p.locator('#article-title').textContent(), /Jon-Michael Evans/i)
+  const resume = JSON.parse(readFileSync('content/resume.json'))
+  assert.deepEqual(await p.locator('.resume-content h2').allTextContents(), resume.sections.map(s => s.title))
+  await p.locator('.resume-tools select').selectOption('credentials')
+  assert.equal(await p.evaluate(() => document.activeElement.id), 'resume-credentials')
+  assert.match(await p.locator('dialog article').innerText(), /Certified ScrumMaster/)
+  const [pdf] = await Promise.all([
+    p.waitForEvent('download'),
+    p.locator('.resume-download').click(),
+  ])
+  assert.equal(pdf.suggestedFilename(), 'Jon-Michael-Evans-Portfolio.pdf')
+  assert.ok(readFileSync(await pdf.path()).equals(readFileSync('assets/resume.pdf')))
+  assert.deepEqual(await p.locator('.portfolio-links [data-to]').evaluateAll(nodes => nodes.map(n => n.dataset.to)),
+    resume.sections.flatMap(s => s.links.map(link => link.to)))
+  const related = p.locator('.portfolio-links [data-to="registry"]')
+  await related.evaluate(el => el.scrollIntoView({ block: 'center' }))
+  const offset = await p.locator('dialog').evaluate(el => el.scrollTop)
+  await related.click()
+  assert.match(await p.locator('#article-title').textContent(), /California Immunization Registry/)
+  await p.locator('.portfolio-back').click()
+  assert.equal(await p.locator('dialog').evaluate(el => el.scrollTop), offset)
+  assert.ok(await related.evaluate(el => document.activeElement === el))
+  await p.keyboard.press('Escape')
+  console.log('Career portfolio navigation, story return and offline PDF download passed')
   assert.match(
     await p.locator('#site-footer a[target="_blank"]').getAttribute('href'),
     /^https:\/\/www\.linkedin\.com\/in\//,
@@ -268,19 +358,76 @@ try {
     assert.ok(await fallback.locator('dialog').evaluate((el) => el.scrollWidth <= el.clientWidth + 1), id)
     await fallback.keyboard.press('Escape')
   }
+  await fallback.locator('#companion [data-to="resume"]').click()
+  await fallback.locator('.resume-tools select').selectOption('healthcare')
+  assert.ok(await fallback.locator('dialog').evaluate(el => el.scrollWidth <= el.clientWidth))
+  assert.ok(await fallback.evaluate(() =>
+    document.querySelector('#resume-healthcare').getBoundingClientRect().top >=
+    document.querySelector('.resume-tools').getBoundingClientRect().bottom))
+  await fallback.locator('.resume-tools select').selectOption('overview')
+  assert.equal(await fallback.locator('dialog').evaluate(el => el.scrollTop), 0)
+  await fallback.keyboard.press('Escape')
   await fallback.locator('#footer-chapters [data-to="learnings"]').click()
   await at(fallback, 'learnings')
-  const notes = site.pages.find((p) => p.id === 'learnings').notes
-  assert.equal(await fallback.locator('.note-row').count(), notes.length)
-  await article(fallback, '.note-row[data-to="note-1"]', /Modernizing/i)
+  assert.equal(await fallback.locator('.note-row').count(), site.pages.find(p => p.id === 'learnings').notes.length)
+  await article(fallback, '.note-row[data-to="note-modernizing"]', /Modernizing/i)
+  await fallback.locator('#navigation [data-to="travel"]').click()
+  await at(fallback, 'travel')
+  await fallback.locator('#read').click()
+  await fallback.locator('dialog [data-to="place-czech-republic"]').click()
+  assert.equal(await fallback.locator('#article-title').textContent(), 'Czech Republic')
+  assert.ok(await fallback.locator('dialog').evaluate((d) => d.scrollWidth <= d.clientWidth + 1))
+  await fallback.keyboard.press('Escape')
   await fallback.locator('#navigation [data-to="activities"]').click()
   await at(fallback, 'activities')
+  const stories = activities.adventures
+  assert.deepEqual(await fallback.locator('.adventure-card strong').allTextContents(), stories.map(s => s.title))
+  await fallback.locator('#read').click()
+  assert.equal(await fallback.locator('.activity-directory ol button').count(), stories.length)
+  await fallback.locator('.activity-directory ol button').first().click()
+  for (const story of stories) {
+    assert.equal(await fallback.locator('#article-title').textContent(), story.title)
+    assert.deepEqual(await fallback.locator('.adventure-body p').allTextContents(), story.paragraphs)
+    assert.ok(await fallback.locator('.adventure-art img').evaluate(async img => {
+      await img.decode()
+      return img.naturalWidth > 0
+    }))
+    assert.ok(await fallback.locator('dialog').evaluate(el => el.scrollWidth <= el.clientWidth + 1))
+    await fallback.keyboard.press('ArrowRight')
+  }
+  assert.equal(await fallback.locator('#article-title').textContent(), stories[0].title)
+  await fallback.keyboard.press('ArrowLeft')
+  assert.equal(await fallback.locator('#article-title').textContent(), stories.at(-1).title)
+  await fallback.getByRole('button', { name: 'All stories' }).click()
+  await fallback.locator('.activity-directory [data-to="adventure-dive"]').click()
+  await fallback.locator('.adventure-places [data-to="place-fiji"]').click()
+  assert.equal(await fallback.locator('#article-title').textContent(), 'Fiji')
+  await article(fallback, '.postcard [data-to="adventure-surf"]', /From HB to Fiji/i)
+  await article(fallback, '.adventure-card[data-to="adventure-rapids"]', /Tutea Falls/i)
+  console.log('Adventure stories, keyboard navigation, illustrations and postcard links passed')
   assert.equal(await fallback.locator('.activity-card').count(), 3)
   await article(fallback, '.activity-card[data-to="activity-strength"]', /Strength training/i)
   await fallback.locator('#navigation [data-to="eats"]').click()
   await at(fallback, 'eats')
-  assert.equal(await fallback.locator('.eats-group li').count(), 13)
+  assert.equal(await fallback.locator('.eats-group li').count(), menu.length)
   await article(fallback, '.menu-item[data-to="dish-cambodian"]', /fish amok/i)
+  await fallback.locator('#companion [data-to="menu-dessert"]').click()
+  const desserts = fallback.locator('#companion [data-menu="dessert"]')
+  assert.ok(await desserts.evaluate(el => document.activeElement === el))
+  await desserts.locator('[data-to="dish-ice-cream"]').click()
+  assert.match(await fallback.locator('dialog article').textContent(), /Coffee Almond Toffee Crunch.*Rum Raisin/)
+  await fallback.keyboard.press('ArrowRight')
+  assert.equal(await fallback.locator('#article-title').textContent(), 'Durian & avocado')
+  await fallback.keyboard.press('ArrowRight')
+  await fallback.locator('dialog [data-to="place-italy"]').click()
+  assert.equal(await fallback.locator('#article-title').textContent(), 'Italy')
+  await article(fallback, '.postcard [data-to="dish-gelato"]', /summer walk in Italy/i)
+  await fallback.locator('#read').click()
+  await fallback.locator('dialog [data-to="menu-dessert"]').click()
+  assert.ok(await fallback.locator('.menu-list [data-menu="dessert"]:focus').isVisible())
+  assert.ok(await fallback.locator('dialog').evaluate(el => el.scrollWidth <= el.clientWidth + 1))
+  await article(fallback, '.menu-list [data-to="dish-affogato"]', /Affogato al caffè/i)
+  console.log('Dessert shortcuts, keyboard navigation and Italy postcard links passed')
   await fallback.goto(url + '#ideas')
   await at(fallback, 'learnings')
   assert.deepEqual(errors, [])
