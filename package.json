@@ -5,7 +5,7 @@
   "version": "0.1.0",
   "scripts": {
     "build": "tsc --noEmit && node tools/build.mjs",
-    "test": "npm run build && node tools/check.mjs && node tools/touch.mjs && node tools/themes.mjs",
+    "test": "npm run build && node tools/sharing.test.mjs && node tools/check.mjs && node tools/touch.mjs && node tools/themes.mjs",
     "capture": "node tools/capture.mjs",
     "tour": "node tools/capture.mjs --tour"
   },

@@ -4,6 +4,7 @@ import clip from 'clipper-lib'
 import { build } from 'esbuild'
 import { create } from 'fontkit'
 import woff2 from 'wawoff2'
+import { publicAsset, renderPage } from './sharing.mjs'
 const read = (path) => fs.readFileSync(path, 'utf8')
 const site = JSON.parse(read('content/site.json'))
 const themes = JSON.parse(read('content/themes.json'))
@@ -268,13 +269,11 @@ const { outputFiles } = await build({
 })
 const bundle = (name) =>
   outputFiles.find((file) => file.path.endsWith(name + '.js')).text.replace(/<\/script/gi, '<\\/script')
-const resumePdf = uri('resume.pdf', 'application/pdf')
-const js = 'const BOOK_ASSETS=' + JSON.stringify({ images, icons, titles, resumePdf }) + ';\n' + bundle('main')
 const notices = fs
   .readdirSync('licenses')
   .map((name) => read('licenses/' + name))
   .join('\n\n')
-const html = read('src/index.html')
+const template = read('src/index.html')
   .replaceAll('@default-mode', site.theme)
   .replace('@chrome', themes[site.theme].ui.ink)
   .replace('/*BOOT*/', () => bundle('boot'))
@@ -284,11 +283,25 @@ const html = read('src/index.html')
       .map((key) => read('src/' + key + '.css'))
       .join('\n'),
   )
-  .replace('@terrain', uri('terrain.svg', 'image/svg+xml'))
-  .replace('@manrope', uri('manrope.woff2', 'font/woff2'))
-  .replace('@inter', uri('inter.woff2', 'font/woff2'))
-  .replace('/*APP*/', () => js.replace(/<\/script/gi, '<\\/script'))
   .replace('/*LICENSES*/', () => notices.replaceAll('<', '&lt;'))
-fs.mkdirSync('dist', { recursive: true })
-fs.writeFileSync('dist/index.html', html)
-console.log(`Built dist/index.html (${(Buffer.byteLength(html) / 1048576).toFixed(2)} MiB)`)
+
+// Keep the portable book self-contained and the public HTML small enough for link readers.
+fs.mkdirSync('dist/site', { recursive: true })
+for (const hosted of [false, true]) {
+  const asset = hosted ? publicAsset : uri
+  const html = renderPage(template, site, { hosted, asset })
+    .replace('@terrain', asset('terrain.svg', 'image/svg+xml'))
+    .replace('@manrope', asset('manrope.woff2', 'font/woff2'))
+    .replace('@inter', asset('inter.woff2', 'font/woff2'))
+  const media = hosted
+    ? Object.fromEntries(Object.keys(images).map(key => [key, asset(key + '.webp')]))
+    : images
+  const data = { images: media, icons, titles, resumePdf: asset('resume.pdf', 'application/pdf') }
+  const js = 'const BOOK_ASSETS=' + JSON.stringify(data) + ';\n' + bundle('main')
+  if (hosted) fs.writeFileSync('dist/site/book.js', js)
+  const script = hosted ? '<script src="/book.js"></script>' : '<script>' + js + '</script>'
+  const path = hosted ? 'dist/site/index.html' : 'dist/index.html'
+  const output = html.replace('<!--APP-->', () => script)
+  fs.writeFileSync(path, output)
+  console.log(`Built ${path} (${(Buffer.byteLength(output) / 1024).toFixed(1)} KiB)`)
+}

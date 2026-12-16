@@ -1,7 +1,12 @@
 {
   "version": 1,
   "name": "Jon Michael Evans",
+  "author": "Jon-Michael Evans",
   "origin": "https://jonmichaelevans.com",
+  "preview": {
+    "image": "beyond-the-work.jpg",
+    "alt": "Jon-Michael Evans, snow-covered peaks and a mountain biker at sunset rise from the pages of an open atlas."
+  },
   "profile": "https://www.linkedin.com/in/jon-michael-evans/",
   "theme": "dark",
   "series": "Beyond the Work",
@@ -29,7 +34,7 @@
       "label": "Home",
       "path": "/",
       "title": "Beyond the Work",
-      "description": "Jon-Michael Evans on building software for schools, clinics, real estate agents and global businesses, and life away from the keyboard.",
+      "description": "I’m Jon-Michael Evans. My pop-up book takes you from building software for California schools to scuba diving on the Great Barrier Reef.",
       "visibility": "public",
       "aliases": [],
       "motion": {

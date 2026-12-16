@@ -5,6 +5,18 @@
   isolation: isolate;
   outline: 0;
 }
+/* The interactive chapter replaces this cover as soon as the book starts. */
+#companion .static-cover {
+  display: grid;
+  gap: 1.25rem;
+  max-width: 50rem;
+  padding-block: 3rem;
+  font-size: clamp(1rem, 2vw, 1.2rem);
+  line-height: 1.55;
+}
+.static-cover img { width: 100%; height: auto; }
+.static-cover a { color: var(--sky); font-weight: 800; }
+.static-cover noscript { color: var(--muted); }
 #companion::before {
   content: '';
   height: 1px;

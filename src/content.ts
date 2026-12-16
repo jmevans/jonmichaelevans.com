@@ -113,7 +113,7 @@ export const editorial = {
   entries: copy.entries as Record<string, Entry>,
   footer: copy.footer,
 }
-export const { profile, name, series } = site
+export const { profile, name, author, series } = site
 export const { motion } = book
 export const indexFor = (id: string) =>
   chapters.findIndex((p) => p.id === id || p.aliases?.includes(id))

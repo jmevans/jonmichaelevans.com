@@ -1,4 +1,4 @@
-import { chapters, indexFor, loadPrints, motion, name, profile, two } from './content'
+import { author, chapters, indexFor, loadPrints, motion, name, profile, two } from './content'
 import { read, dismiss, reading } from './reader'
 import { byId, action } from './controls'
 import { updateCompanion } from './chapters/Chapter'
@@ -110,7 +110,7 @@ function change(index: number) {
   active = index
   indicate(index)
   const p = chapters[index]
-  document.title = p.title + ' · ' + name
+  document.title = p.title + ' · ' + author
   byId('live').textContent = `${p.label}, chapter ${index + 1} of ${count}. ${p.heading}`
   targets.replaceChildren()
   for (const hit of scene?.hits(active) || []) {

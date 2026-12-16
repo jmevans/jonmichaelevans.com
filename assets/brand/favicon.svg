@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Jon-Michael Evans">
+  <rect width="64" height="64" rx="14" fill="#080c10"/>
+  <path fill="#fff" d="M14 14h24l-5 24c-1.7 8.3-7.6 13-16 13C8.8 51 4.2 46 5.8 38h10.1c-.5 3 .7 4.5 3.1 4.5 2.2 0 3.6-1.7 4.2-4.6L26.4 22H12.3Z"/>
+  <path fill="#00e5ff" d="M49 14h10L41 50H31Z"/>
+</svg>

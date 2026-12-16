@@ -4,11 +4,32 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="@chrome">
-<meta name="robots" content="noindex">
-<title>Beyond the Work · Jon Michael Evans</title>
+<title>{{title}}</title>
+<meta name="description" content="{{description}}">
+<meta name="author" content="{{author}}">
+<meta name="robots" content="{{robots}}">
+<link rel="canonical" href="{{url}}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{{author}}">
+<meta property="og:url" content="{{url}}">
+<meta property="og:title" content="{{title}}">
+<meta property="og:description" content="{{description}}">
+<meta property="og:image" content="{{image}}">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{{alt}}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{title}}">
+<meta name="twitter:description" content="{{description}}">
+<meta name="twitter:image" content="{{image}}">
+<meta name="twitter:image:alt" content="{{alt}}">
+<!--ICONS-->
+<script type="application/ld+json">/*SCHEMA*/</script>
 <script>/*BOOT*/</script>
 <style>/*PALETTES*/
 /*CSS*/</style>
+<noscript><style>#skip-book,#masthead,#stage,#instructions,#site-footer { display: none; }</style></noscript>
 </head>
 <body>
 <button id="skip-book" type="button">Skip to chapter content</button>
@@ -56,7 +77,15 @@
 </div>
 <div id="loading" aria-live="polite">Opening the book…</div>
 </section>
-<section id="companion" tabindex="-1" aria-labelledby="chapter-title"></section>
+<section id="companion" tabindex="-1" aria-labelledby="chapter-title">
+  <div class="static-cover measure">
+    <h1 class="display-title" id="chapter-title">{{author}} <span>{{series}}</span></h1>
+    <img src="{{cover}}" width="1200" height="630" alt="{{alt}}" loading="lazy" fetchpriority="low">
+    <p>{{lead}}</p>
+    <a href="{{profile}}">Connect on LinkedIn ↗</a>
+    <noscript>Enable JavaScript to open the interactive book.</noscript>
+  </div>
+</section>
 <p id="instructions" class="sr">Drag left or right to turn a page, or use the arrow keys. Choose Orbit view and drag to look around. Use the book button to read a chapter as text. Press Escape to skip a transition.</p>
 <div id="live" aria-live="polite" class="sr"></div>
 </main>
@@ -65,7 +94,6 @@
 <div class="dialog-top"><span id="section"></span><button id="close" type="button" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></svg></button></div>
 <article></article>
 </dialog>
-<noscript>Enable JavaScript to open this interactive book.</noscript>
 <template>/*LICENSES*/</template>
-<script>/*APP*/</script>
+<!--APP-->
 </body></html>

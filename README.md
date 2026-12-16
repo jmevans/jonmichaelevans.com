@@ -37,7 +37,7 @@ npm ci
 npm run build
 ```
 
-The output is a single file at `dist/index.html`. Reopen it after building. To compare two versions, save a copy of the previous HTML before the next build.
+The build produces two editions. Open `dist/index.html` locally for a self-contained review copy. Publish the contents of `dist/site/` at the root of the public domain for search and link previews. The project’s `firebase.json` points Firebase Hosting at that folder. Running the build leaves the live site unchanged.
 
 | To change                                                                    | Edit                                                     |
 | ---------------------------------------------------------------------------- | -------------------------------------------------------- |
@@ -55,6 +55,7 @@ The output is a single file at `dist/index.html`. Reopen it after building. To c
 | Footer component and scoped styles                                           | `src/footer/Footer.ts` and `src/footer/Footer.css`       |
 | Shared actions and icons                                                     | `src/controls.ts`                                        |
 | Chapter names, headings, action labels, article copy, LinkedIn URL           | `content/site.json`                                      |
+| Search title, description, public domain and preview image                    | `content/site.json`, `assets/brand/` and `tools/sharing.mjs` |
 | Order, secondary chapter photos, foreground cards and timing                 | `content/book.json`                                      |
 | Fold sequence, overlap and camera pullback                                   | `src/motion.ts`                                          |
 | River, map print, compass, star field and color washes                       | `src/atlas.ts`                                           |
@@ -68,6 +69,15 @@ The output is a single file at `dist/index.html`. Reopen it after building. To c
 | Article renderer and styles                                                  | `src/reader.ts` and `src/reader.css`                     |
 
 The `motion` settings are in milliseconds except `parallax`, the maximum passive horizontal camera angle in radians, and `dragThreshold`, the fraction of the turn required to commit. For example, change `turnMs` to `2900` to give the page more time to curl. A full drag covers 54% of the stage width.
+
+### Search and shared links
+
+The public edition includes a static cover, a short introduction and the LinkedIn link before the 3D book loads. The first HTML response includes the canonical URL, Open Graph tags, a large X card and the preferred image in structured data. All chapter links use fragments such as `#travel`, so they share one preview. Search engines and sharing services choose what they show. The offline edition embeds the icon and the cover and retains its `noindex` instruction.
+
+1. Set `origin` in `content/site.json` to the public HTTPS origin. It currently points to `https://jonmichaelevans.com`. Edit `author` and the Home page’s `title` and `description` for the preview text. The header uses `name` separately.
+2. Replace `assets/brand/beyond-the-work.jpg` with a 1200 × 630 JPEG. The current cover is an AI illustration based on the Home spread and portrait. Update `preview.alt` to describe the new image. For a fresh image URL, change its filename and `preview.image` together.
+3. For a new site mark, edit `assets/brand/favicon.svg`. Export the matching 96 × 96 PNG, the 16, 32 and 48 pixel sizes in `favicon.ico`, and the opaque 180 × 180 Apple touch icon. Keep the icon filenames stable.
+4. Run `npm test`. After hosting, verify the homepage, `/favicon-96.png` and the JPEG open without signing in. Check the URL in [LinkedIn Post Inspector](https://www.linkedin.com/post-inspector/) and [Google Search Console](https://search.google.com/search-console/).
 
 ### Customize light and dark mode
 
@@ -231,7 +241,7 @@ The chapter data is separate from the view. `content.ts` adapts the site snapsho
 
 The camera fits the projected page corners and high points of the scenery in the viewport. Orbit mode temporarily disables the clickable 3D labels to prevent accidental navigation while looking around. Chapter selection resets the camera.
 
-For integration into the portfolio, load the book as an optional presentation on its own route. Feed it validated chapter records from the existing content repository. Retain the ordinary site routes and text reader, lazy-load Three.js, and fetch only approved records for publication. This standalone build includes the snapshot directly. It has no live CMS adapter or publish command.
+Both editions use the same content snapshot and reader. The hosting build serves the code, fonts, illustrations and public PDF as separate files. The offline build embeds them. Neither build connects to a live CMS.
 
 ## Verify
 
