@@ -4,10 +4,10 @@
   "chapters": {
     "work": {
       "cards": [
-        ["California\nRegistry", "registry", "capitol", "medical-cross"],
-        ["Modulim", "modulim", "optics", "cpu"],
-        ["Alphanuity\nCorp", "alphanuity", "office", "building"],
-        ["GAPR, Inc.", "gapr", "knee", "heart"]
+        ["Public\nHealth", "registry", "capitol", "medical-cross"],
+        ["Medical\nImaging", "modulim", "optics", "cpu"],
+        ["Real\nEstate", "rpr", "office", "building"],
+        ["All\nProjects", "work", "laptop", "briefcase"]
       ]
     },
     "learnings": {

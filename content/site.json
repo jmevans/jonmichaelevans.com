@@ -29,7 +29,7 @@
       "label": "Home",
       "path": "/",
       "title": "Beyond the Work",
-      "description": "Builder. Problem-Solver. Curious Explorer. Explore the work, ideas and interests of Jon Michael Evans.",
+      "description": "Jon-Michael Evans on building software for schools, clinics, real estate agents and global businesses, and life away from the keyboard.",
       "visibility": "public",
       "aliases": [],
       "motion": {
@@ -67,8 +67,8 @@
           "icon": "bulb"
         }
       ],
-      "eyebrow": "Technology / Healthcare / People / Design / Life",
-      "lead": "I build things, solve complex problems, and stay curious about what’s next — in technology, healthcare, and in life.",
+      "eyebrow": "Jon-Michael Evans / Beyond the Work",
+      "lead": "I’m a software engineer and the founder of Alphanuity. I’ve spent more than twenty years making technology useful in places as different as a school office, a laboratory and a gym.",
       "actions": [
         {
           "text": "Get to Know Me",
@@ -86,7 +86,7 @@
       "label": "About",
       "path": "/about",
       "title": "About",
-      "description": "Meet Jon Michael Evans, a software engineer, solution architect and entrepreneur working across technology and healthcare.",
+      "description": "How Jon-Michael Evans went from building online banking software to starting Alphanuity and leading engineering teams in the U.S. and Vietnam.",
       "visibility": "public",
       "aliases": [],
       "motion": {
@@ -97,8 +97,8 @@
       "heading": "The person\nbehind the work.",
       "photo": "portrait-room",
       "alt": "Jon Michael Evans in a navy blazer and white shirt.",
-      "lead": "I’m Jon-Michael. I started out writing software. These days I’m just as likely to be talking through a problem with a client as I am to be working on the code.",
-      "text": "Through Alphanuity, I’ve built engineering teams in the U.S. and Vietnam and worked on everything from medical imaging to California’s immunization registry.",
+      "lead": "I’m Jon-Michael. I studied electrical engineering and computer science at USC. Every so often, I get to use both in the same afternoon.",
+      "text": "I’ve written the Bluetooth controls for a scent diffuser, connected lab equipment to reporting software and helped a startup figure out how a medical pump should work in someone’s hands. I founded Alphanuity in 2011 so I could choose the problems I wanted to spend time on and the people I’d tackle them with.",
       "actions": [
         {
           "text": "My journey",
@@ -116,18 +116,18 @@
       "label": "Work",
       "path": "/work",
       "title": "Work & Projects",
-      "description": "Selected ventures and projects in public health, software engineering and medical device technology.",
+      "description": "Project stories from public health, real estate, medical devices, finance, fitness, energy and entertainment.",
       "visibility": "public",
       "aliases": [],
       "motion": {
         "effect": "inherit",
         "duration": 0
       },
-      "eyebrow": "Work / Projects & ventures",
-      "heading": "Ideas into\nreal-world\nsolutions.",
+      "eyebrow": "Work / Project stories",
+      "heading": "From one\ndevice to a\nwhole state.",
       "photo": "bridge",
       "alt": "A miniature Golden Gate Bridge spans a circuit board.",
-      "lead": "I build software, lead engineering teams and work with people who know the problem firsthand.",
+      "lead": "I’ve written Bluetooth controls for a diffuser and led 25 people building software for California’s public health system.",
       "actions": []
     },
     {
@@ -136,7 +136,7 @@
       "label": "Learnings",
       "path": "/learnings",
       "title": "Learnings",
-      "description": "Artificial intelligence, books, videos and working notes.",
+      "description": "Notes on testing AI-generated code, automating everyday tasks and learning from the way other people build products.",
       "visibility": "unlisted",
       "aliases": ["ideas", "reads"],
       "motion": {
@@ -147,21 +147,36 @@
       "heading": "Ideas worth\nexploring.",
       "photo": "brain",
       "alt": "A glass brain with gold filaments rises from an open book.",
-      "lead": "Artificial intelligence, books and videos that shape what I explore next.",
+      "lead": "How much AI-generated code survives review? When should automation stop? Notes from projects and products I’m curious about.",
       "notes": [
         {
-          "title": "AI-assisted development",
-          "text": "If a team can try a coding assistant but cannot share its production codebase, what can it learn from a small, isolated prototype? I would start with a real but bounded task, document the constraints and compare the generated result with the code the team would actually merge. Which assumptions did the tool make? What needed rewriting to fit the architecture? Which tests caught a problem, and what did a human reviewer catch that the tests missed? The useful measure is not how quickly a prototype appeared. It is how much of that work survived review and helped the team deliver safely.",
+          "title": "How much AI-generated code survives review?",
+          "text": "On a public health project we could experiment with coding assistants, with limits on access to production code. An isolated mockup gave us a place to start. It also took away a lot of context. A tool could produce a convincing screen without knowing how our application handled sign-in, reported errors or tested a change. I’m interested in the distance between that first demo and the pull request an engineer is willing to approve. Which pieces survived? How much time did we spend putting the missing context back?",
           "badge": "Draft"
         },
         {
-          "title": "Modernizing a live application",
-          "text": "Before replacing a part of an application, trace a single task through the old system. What does the user expect to see, and which other systems depend on that result? Document the inputs, decisions, side effects and recovery paths. Those answers become a first set of tests for the replacement. I prefer to move one meaningful workflow at a time, keeping the old and new paths observable while the team learns. The migration is complete only when the new path works for the people using it and the team can support it without relying on hidden knowledge of the old one.",
+          "title": "Modernizing an app people still use",
+          "text": "When we moved a real estate app from Xamarin to Flutter, the requests for improvements kept coming. I like to pick one task, such as looking up a property, and try it on both phones. What does an agent expect to see? Where do the two versions behave differently? Those answers give us tests for the replacement. They also open up a useful conversation with the product team. Which differences do we want to keep, and which did we inherit by accident?",
           "badge": "Draft"
         },
         {
-          "title": "Medical image integration",
-          "text": "A successful transfer only answers one question. Can the person who needs the image find it in the right place, associated with the right study? I would follow a sample image from acquisition through the integration and into the archive. Then I would work backward from the moment someone might notice a missing study: what signal would the support team see, what could it retry, and who owns the handoff? The technical interface is only part of the workflow. The result needs to be discoverable and trustworthy where the next person works.",
+          "title": "An image can arrive and still be missing",
+          "text": "A successful transfer tells me the archive accepted an image. I still want to sit at the other end and try to find it. Does it show up under the expected study? Can the person reviewing it tell which image is which? Working on medical imaging has made me more particular about where I end an integration test. Sometimes the most revealing step happens in a piece of software my team didn’t write.",
+          "badge": "Draft"
+        },
+        {
+          "title": "Where should the automation stop?",
+          "text": "I worked on automated membership billing at LA Fitness years before I earned my UiPath automation developer certification. One detail from that project still shapes how I think about automation. The software could flag an expired card. Someone still needed to decide how to follow up with the member. When I look at a process now, I want to see the exception report early. It tells me who’s going to inherit the work the automation leaves behind.",
+          "badge": "Draft"
+        },
+        {
+          "title": "What caught my eye about Rent Offers",
+          "text": "When Steven Boyd launched Rent Offers on iOS and Android, I shared his work on LinkedIn. I liked the way he turned a listed rent into the start of a conversation. Renters could make an offer and owners could see what people were willing to pay. One detail I especially like is that you can make an offer on the place you already live in before the lease comes up for renewal. A rental search usually starts with where to move. Steven made room for another question. What would it take to stay?",
+          "badge": "Draft"
+        },
+        {
+          "title": "Which systems would this change affect?",
+          "text": "Here’s a problem I’d like to put to an AI assistant. A bank is changing the format of a loan file. Which applications need testing, and who should be in the room? A search might turn up the file specification. I’d also give the assistant a knowledge graph that connects the file to the services that read it, the reports they produce and the teams responsible for each one. Then I’d ask it to show the evidence for every connection. I’d test it against a change we’ve already made and see which dependencies it missed.",
           "badge": "Draft"
         },
         {
@@ -268,7 +283,7 @@
       "label": "My journey",
       "path": "/about/journey",
       "title": "My journey",
-      "description": "From software development and consulting to running a company and leading engineering teams.",
+      "description": "How online banking, a gym’s hiring paperwork and a move into consulting led me to start Alphanuity.",
       "visibility": "public",
       "aliases": [],
       "motion": {
@@ -276,53 +291,53 @@
         "duration": 0
       },
       "parent": "about",
-      "heading": "From writing code to building teams.",
+      "heading": "Why I kept changing industries.",
       "eyebrow": "About / My journey",
       "wide": false,
       "blocks": [
         {
           "type": "lead",
-          "text": "At Avanade I worked as a software developer. At Neudesic I became a principal consultant. At Alphanuity I took on both sides of a project, from scoping the work with a client to getting the software into people’s hands."
+          "text": "One of the perks of writing software is that you get to learn somebody else’s business in surprising detail. I know a little about what happens when a gym hires someone in a new state, how a lab gets a result off an instrument and what a real estate agent needs at a showing."
         },
         {
           "type": "h2",
-          "text": "Starting a company"
+          "text": "One credit union, then several"
         },
         {
           "type": "text",
-          "text": "In 2011 I started Alphanuity. Building a team meant finding people who could work well together across time zones. I helped set up operations in Vietnam, hired engineers and worked with local partners."
+          "text": "At Wescom I worked on the online banking site members used and on software that other credit unions could put to work. Building for a second institution makes you look closely at the first. Which rules belong to banking, and which are just the way this particular credit union does things?"
         },
         {
           "type": "h2",
-          "text": "From discovery to delivery"
+          "text": "The last trip to the printer"
         },
         {
           "type": "text",
-          "text": "Running a company put me in conversations with clients before a project had a technical plan. I learned to ask what they needed to change, what the existing system already did well and what a team could realistically deliver. I still like staying close to the implementation: architecture, code review, testing and the decisions that arise once the work is underway."
+          "text": "At LA Fitness, putting hiring forms online still left a trip to the printer for signatures. Back in 2004, I was already working with biometric signatures so a new hire could finish the whole process electronically. Today that sounds ordinary. That’s one of my favorite things about working with new technology."
         },
         {
           "type": "h2",
-          "text": "Working in healthcare"
+          "text": "Learning a new business"
         },
         {
           "type": "text",
-          "text": "At Modulim, I worked on getting images from a medical device into a clinical archive. Later, on California’s immunization registry, I led engineers working on the applications behind a statewide public service."
+          "text": "Consulting at Avanade and Neudesic took me inside an energy company, a health insurer, an entertainment company and a real estate marketplace. I could carry some of the engineering from one job to the next. I had to learn all over again what counted as a good result."
         },
         {
           "type": "h2",
-          "text": "Working across disciplines"
+          "text": "Starting Alphanuity"
         },
         {
           "type": "text",
-          "text": "The best technical decision often needs a conversation with someone outside engineering. I have worked with product owners, analysts, quality teams, operations and people who use the software day to day. I try to make the tradeoffs clear enough that the whole team can make a sound decision together."
+          "text": "I wanted more say in which projects I took on and who I worked with. Starting a company took me to Vietnam, where I hired engineers and built partnerships. It also put me in the room much earlier, sometimes when a founder still needed to work out what was worth building."
         },
         {
           "type": "h2",
-          "text": "How I work"
+          "text": "Still writing code"
         },
         {
           "type": "text",
-          "text": "I start with the person using the software. What do they need to do, and where do they get stuck? I stay close to the implementation so I can help the team work through the details behind those answers."
+          "text": "On California’s immunization registry I led a team of 25 and still paired with engineers on the code. I like being able to follow a problem in both directions, from a physician stuck at registration down to the service handling the identity check, and back again."
         },
         {
           "type": "h2",
@@ -330,13 +345,17 @@
         },
         {
           "type": "text",
-          "text": "Outside work I lift, run and make time to explore. Travel has taken me to 41 places beyond the United States, and food is part of how I stay curious about a place. This site brings those interests together with the work rather than pretending they live in separate boxes."
+          "text": "Outside work I lift, run and walk. I’ve visited 41 places beyond the United States. Give me a free afternoon somewhere new and a good suggestion for where to eat, and I’m happy."
         }
       ],
       "actions": [
         {
-          "text": "View résumé",
-          "to": "resume"
+          "text": "Building Alphanuity",
+          "to": "alphanuity"
+        },
+        {
+          "text": "Explore my work",
+          "to": "work"
         }
       ]
     },
@@ -423,7 +442,7 @@
       "label": "California Immunization Registry",
       "path": "/work/public-health",
       "title": "California Immunization Registry",
-      "description": "California Immunization Registry — selected public health work by Jon Michael Evans.",
+      "description": "Five statewide applications, a school roster lookup and the identity check a physician needs to complete.",
       "visibility": "public",
       "aliases": [],
       "motion": {
@@ -438,62 +457,228 @@
       "blocks": [
         {
           "type": "meta",
-          "text": "California Department of Public Health · 2024–2026"
+          "text": "California Department of Public Health"
         },
         {
           "type": "lead",
-          "text": "Before physicians can issue a medical exemption, they need to register. If the identity check fails, they can’t complete that first step."
+          "text": "Imagine it’s the week before school starts. You have a list of students and you need to know who’s up to date on immunizations. How many times should you have to type in a name?"
         },
         {
           "type": "h2",
-          "text": "My role"
+          "text": "One student or a whole roster"
         },
         {
           "type": "text",
-          "text": "Through Alphanuity, I led engineering strategy and delivery across five statewide public health applications. I also worked directly on the architecture of the Azure-hosted services behind them."
+          "text": "With California’s School and Child Care Roster Lookup, staff can upload a list from their student information system. For each student the registry can match, the school sees whether the student meets the immunization requirements for their grade."
         },
         {
           "type": "h2",
-          "text": "The system around the applications"
+          "text": "Five applications, one team"
         },
         {
           "type": "text",
-          "text": "The work covered more than screens and APIs. Identity, data access, observability, release processes and integrations all affected whether a person could complete a task. I worked with the team to understand those dependencies and make changes that could be reviewed and supported in a public health environment."
+          "text": "I led a 25-person engineering team across five statewide applications, including the roster tool, the medical exemption portal and the software staff use to manage them. I worked alongside the engineers on the Azure services behind the screens, from sign-in to the .NET code that retrieves records."
         },
         {
           "type": "h2",
-          "text": "At the point of sign-up"
+          "text": "When a physician couldn’t register"
         },
         {
           "type": "text",
-          "text": "The registration process depended on an outside identity service. I worked with the provider and the team to coordinate planned changes and establish who to contact when the service was unavailable. During a production interruption we used that relationship to work through the issue together."
+          "text": "The exemption portal relied on an outside service to verify a physician’s identity. If that check stalled, the physician couldn’t finish signing up. We’d worked out a direct line to the provider ahead of time. When the service was interrupted, our engineers and the provider could investigate together."
         },
         {
           "type": "h2",
-          "text": "Inside the engineering team"
+          "text": "Trying AI within the rules"
         },
         {
           "type": "text",
-          "text": "The applications used Angular, .NET APIs and SQL Server. I helped the team evaluate AI-assisted development within the department’s restrictions. Work included isolated prototypes, code review and automated tests before integration."
-        },
-        {
-          "type": "h2",
-          "text": "Using new tools with care"
-        },
-        {
-          "type": "text",
-          "text": "We explored coding assistants while respecting limits on what could be shared with them. In some cases that meant working from a separate prototype or mockup rather than pointing a tool at the production repository. Generated work still had to fit the architecture, pass through a pull request and go through the same quality and security checks as other changes."
+          "text": "We also explored AI-assisted development. Where access to the production code was restricted, we used stand-alone mockups and prototypes. Engineers adapted the useful pieces to the application and put them through code review, automated tests and security checks."
         }
       ],
-      "actions": []
+      "actions": [
+        {
+          "text": "Medicare enrollment",
+          "to": "medicare"
+        }
+      ]
+    },
+    {
+      "id": "rpr",
+      "layout": "project",
+      "label": "Property data at a showing",
+      "path": "/work/real-estate-mobile",
+      "title": "Property data at a showing",
+      "description": "Rebuilding RPR Mobile in Flutter while agents continued to use the national real estate platform.",
+      "visibility": "public",
+      "aliases": [],
+      "motion": {
+        "effect": "inherit",
+        "duration": 0
+      },
+      "parent": "work",
+      "category": "Real estate",
+      "heading": "Property data at a showing",
+      "eyebrow": "Work / Real estate",
+      "wide": false,
+      "blocks": [
+        {
+          "type": "meta",
+          "text": "National Association of REALTORS® · RPR Mobile"
+        },
+        {
+          "type": "lead",
+          "text": "A buyer asks what similar homes have sold for. The agent is standing in a driveway. That’s a good place to judge how well a property research app works."
+        },
+        {
+          "type": "h2",
+          "text": "The scale behind the screen"
+        },
+        {
+          "type": "text",
+          "text": "Realtors Property Resource (RPR) brings together data on millions of homes and commercial properties across the U.S. In its 2024 review, the National Association of REALTORS® reported more than 548,000 users across the entire platform, desktop and mobile combined. My team worked on the mobile app."
+        },
+        {
+          "type": "h2",
+          "text": "Two phones, one change"
+        },
+        {
+          "type": "text",
+          "text": "I led the move from Xamarin to Flutter. We kept the services behind the app and brought the iOS and Android code together. A change to a shared screen could now reach both phones without the team maintaining two versions of the same feature."
+        },
+        {
+          "type": "h2",
+          "text": "The product kept moving"
+        },
+        {
+          "type": "text",
+          "text": "New accessibility and design needs came up as we worked through the screens. We folded those changes into the rebuild, automated tests and releases, and added reporting so support could see errors that happened out in the field. We delivered ahead of schedule."
+        }
+      ],
+      "actions": [
+        {
+          "text": "Behind the property data",
+          "to": "listings"
+        }
+      ]
+    },
+    {
+      "id": "fitness",
+      "layout": "project",
+      "label": "Hiring without a printer",
+      "path": "/work/fitness",
+      "title": "Hiring without a printer",
+      "description": "How state-specific forms, biometric signatures and payroll software came together at LA Fitness.",
+      "visibility": "public",
+      "aliases": [],
+      "motion": {
+        "effect": "inherit",
+        "duration": 0
+      },
+      "parent": "work",
+      "category": "Fitness & operations",
+      "heading": "Hiring without a printer",
+      "eyebrow": "Work / Fitness & operations",
+      "wide": false,
+      "blocks": [
+        {
+          "type": "meta",
+          "text": "LA Fitness · Hiring and member billing"
+        },
+        {
+          "type": "lead",
+          "text": "An online hiring form still leaves a pile of paper if the last instruction is “print and sign.” In 2004, that last step was the one I wanted to get rid of."
+        },
+        {
+          "type": "h2",
+          "text": "One set of answers"
+        },
+        {
+          "type": "text",
+          "text": "Different states needed different forms. I built a site that collected the new hire’s information once, filled in the right PDFs for the state and captured a biometric signature. The data also flowed into Great Plains, the business software the company used."
+        },
+        {
+          "type": "h2",
+          "text": "The HR team takes over"
+        },
+        {
+          "type": "text",
+          "text": "I trained the HR team and supported the application after it went live. A new employee could now finish the entire hiring packet electronically, right down to the signature on the last page."
+        },
+        {
+          "type": "h2",
+          "text": "The other side of the gym"
+        },
+        {
+          "type": "text",
+          "text": "Membership billing had its own tangle of formats. Each bank or card provider sent different files. I built translations and reports so staff could reconcile totals and see which accounts needed attention, including cards that had expired."
+        }
+      ],
+      "actions": [
+        {
+          "text": "How banks exchange loan data",
+          "to": "loans"
+        }
+      ]
+    },
+    {
+      "id": "medicare",
+      "layout": "project",
+      "label": "From enrollment to billing",
+      "path": "/work/medicare",
+      "title": "From enrollment to billing",
+      "description": "Connecting Medicare Part D enrollment, billing and information exchange for hundreds of thousands of members.",
+      "visibility": "public",
+      "aliases": [],
+      "motion": {
+        "effect": "inherit",
+        "duration": 0
+      },
+      "parent": "work",
+      "category": "Health insurance",
+      "heading": "From enrollment to billing",
+      "eyebrow": "Work / Health insurance",
+      "wide": false,
+      "blocks": [
+        {
+          "type": "meta",
+          "text": "UnitedHealthcare · Medicare Part D"
+        },
+        {
+          "type": "lead",
+          "text": "A member enrolls in a prescription drug plan once. Behind that one decision, several systems have to agree on what happens next."
+        },
+        {
+          "type": "h2",
+          "text": "One enrollment, several destinations"
+        },
+        {
+          "type": "text",
+          "text": "I worked on UnitedHealthcare’s Medicare Part D integration. The systems handled enrollment, billing and information exchange for hundreds of thousands of members. My part was to design and build the connections and the reports that went with them."
+        },
+        {
+          "type": "h2",
+          "text": "Following the message"
+        },
+        {
+          "type": "text",
+          "text": "I used Microsoft BizTalk to lay out the steps a message should take and define where each system would receive it. I also wrote reports that let people see the results of the processing. At that volume, being able to account for the work was as important as moving it along."
+        }
+      ],
+      "actions": [
+        {
+          "text": "California’s registry",
+          "to": "registry"
+        }
+      ]
     },
     {
       "id": "modulim",
       "layout": "project",
-      "label": "Modulim",
+      "label": "Where the image goes next",
       "path": "/work/medical-imaging",
-      "title": "Modulim",
-      "description": "Modulim — selected medical imaging work by Jon Michael Evans.",
+      "title": "Where the image goes next",
+      "description": "Connecting Clarifi’s optical imaging software to Ambra Health and supporting the device in the field.",
       "visibility": "public",
       "aliases": [],
       "motion": {
@@ -502,68 +687,57 @@
       },
       "parent": "work",
       "category": "Medical imaging",
-      "heading": "Modulim",
+      "heading": "From Modulim’s camera to the clinic",
       "eyebrow": "Work / Medical imaging",
       "wide": false,
       "blocks": [
         {
           "type": "meta",
-          "text": "Medical device software · 2019–2023"
+          "text": "Modulim · Clarifi Imaging System"
         },
         {
           "type": "lead",
-          "text": "A device captures an image. The next person who needs it may be working in a different application altogether."
+          "text": "Modulim’s Clarifi system uses patterns of light to map oxygenation in tissue without touching the skin. I worked on what happens after the device captures that image."
         },
         {
           "type": "h2",
-          "text": "The handoff"
+          "text": "A different screen"
         },
         {
           "type": "text",
-          "text": "Medical teams use a picture archiving and communication system, or PACS, to store and retrieve images. For Modulim, the integration challenge was getting images from the device software into that archive."
+          "text": "The person reviewing a study may be nowhere near the device. I built the software that moves images from Clarifi into Ambra Health, the picture archiving and communication system where a clinical team can retrieve them."
         },
         {
           "type": "h2",
-          "text": "My contribution"
+          "text": "A room without a connection"
         },
         {
           "type": "text",
-          "text": "Working through Alphanuity, I designed changes to the software architecture and built the middleware that connected Modulim’s imaging system to Ambra Health PACS."
+          "text": "A device still needs to work when the network is unavailable. I helped redesign the desktop software to support both online and offline use. We changed the existing .NET application in stages so the team could verify each change as the product evolved."
         },
         {
           "type": "h2",
-          "text": "Modernizing while the product kept moving"
+          "text": "When the device is miles away"
         },
         {
           "type": "text",
-          "text": "The desktop application was already in use, so changing it required more than a new design. I worked through the existing behavior and introduced improvements in stages, keeping compatibility and the next release in view. For medical device software, a change also needs a clear path through verification and validation."
-        },
-        {
-          "type": "h2",
-          "text": "Supporting the software"
-        },
-        {
-          "type": "text",
-          "text": "I also helped introduce Application Insights. This gave the support team a way to investigate what happened inside the application when a user reported a problem."
-        },
-        {
-          "type": "h2",
-          "text": "A useful result"
-        },
-        {
-          "type": "text",
-          "text": "The integration connected an imaging workflow to the archive where a clinical team could use its results. For me, the engineering lesson is to follow the image all the way to the next person in the process, then make failures visible enough to investigate."
+          "text": "If a customer called about a problem, support needed a way to see what had happened inside the application. I helped introduce Azure Application Insights, which gave the team a record of application events and errors to investigate alongside the customer’s description."
         }
       ],
-      "actions": []
+      "actions": [
+        {
+          "text": "Inside the lab",
+          "to": "lab"
+        }
+      ]
     },
     {
-      "id": "alphanuity",
+      "id": "pump",
       "layout": "project",
-      "label": "Alphanuity Corp",
-      "path": "/work/alphanuity",
-      "title": "Alphanuity Corp",
-      "description": "Alphanuity Corp — selected software & consulting work by Jon Michael Evans.",
+      "label": "A pump you could try in software",
+      "path": "/work/medical-pump",
+      "title": "A pump you could try in software",
+      "description": "Testing a medical pump interface in software before committing to the production design.",
       "visibility": "public",
       "aliases": [],
       "motion": {
@@ -571,69 +745,152 @@
         "duration": 0
       },
       "parent": "work",
-      "category": "Software & consulting",
-      "heading": "Alphanuity Corp",
-      "eyebrow": "Work / Software & consulting",
+      "category": "Medical devices",
+      "heading": "A pump you could try in software",
+      "eyebrow": "Work / Medical devices",
       "wide": false,
       "blocks": [
         {
           "type": "meta",
-          "text": "Software consulting · Founded in 2011"
+          "text": "Perceptive Medical · Product prototype"
         },
         {
           "type": "lead",
-          "text": "Owning a software company has meant working on a project long before the first line of code and staying involved after release."
+          "text": "A drawing can show you where a button goes. To judge whether the next screen makes sense, you need to press it."
         },
         {
           "type": "h2",
-          "text": "What I do"
+          "text": "Making the controls usable early"
         },
         {
           "type": "text",
-          "text": "I meet with clients, define the scope, work out the budget and bring the engineering team together. My technical work includes system design, implementation and code review."
+          "text": "At Perceptive Medical, I led the development of a software prototype for a new medical pump. The startup needed a way to try out the controls while there was still room to change the device design."
         },
         {
           "type": "h2",
-          "text": "Making a plan people can use"
+          "text": "What to build next"
         },
         {
           "type": "text",
-          "text": "Early discovery should make the work smaller and clearer. I try to identify the people involved, the current workflow, the systems that have to connect and the risks that could change the schedule. That gives a team a basis for sequencing work and explaining tradeoffs to a client."
-        },
-        {
-          "type": "h2",
-          "text": "Building across borders"
-        },
-        {
-          "type": "text",
-          "text": "I established an operation in Vietnam, hired engineers and developed partnerships there. Our teams worked across locations on client projects."
-        },
-        {
-          "type": "h2",
-          "text": "Leading across roles"
-        },
-        {
-          "type": "text",
-          "text": "Delivery has meant working with engineers, product and project leads, analysts and quality teams. I have mentored people across those roles, helped resolve technical disagreements and stayed involved when a production issue needed a calm path to an answer."
-        },
-        {
-          "type": "h2",
-          "text": "Where that work led"
-        },
-        {
-          "type": "text",
-          "text": "Alphanuity’s client work spans real estate, healthcare and public services. My own assignments have included a mobile migration from Xamarin to Flutter, medical image integration and applications for California’s immunization registry."
+          "text": "I worked with the team designing the pump’s interface. With a working prototype, people could step through a task, point to the moment they expected something different and show us why. We used that feedback to shape the interface for the production device."
         }
       ],
-      "actions": []
+      "actions": [
+        {
+          "text": "Knee brace research",
+          "to": "gapr"
+        }
+      ]
+    },
+    {
+      "id": "lab",
+      "layout": "project",
+      "label": "From instrument to report",
+      "path": "/work/laboratory",
+      "title": "From instrument to report",
+      "description": "Building the connections between laboratory instruments, a new information system and the people receiving reports.",
+      "visibility": "public",
+      "aliases": [],
+      "motion": {
+        "effect": "inherit",
+        "duration": 0
+      },
+      "parent": "work",
+      "category": "Laboratory software",
+      "heading": "From instrument to report",
+      "eyebrow": "Work / Laboratory software",
+      "wide": false,
+      "blocks": [
+        {
+          "type": "meta",
+          "text": "Aviir · Laboratory information system"
+        },
+        {
+          "type": "lead",
+          "text": "A lab instrument can produce a result long before anyone outside the lab can use it. I got to work on both ends of that journey at Aviir."
+        },
+        {
+          "type": "h2",
+          "text": "Starting with the instruments"
+        },
+        {
+          "type": "text",
+          "text": "We built the lab’s information system from the ground up. I connected the equipment to it using SQL Server Integration Services, moved existing data into the new system and built interfaces for outside clients."
+        },
+        {
+          "type": "h2",
+          "text": "A common language"
+        },
+        {
+          "type": "text",
+          "text": "Different clients needed information in different formats. We used a common model in STARLIMS so each connection could translate to and from the same set of terms. I also led development of the lab report, the part of the system the recipient actually saw."
+        }
+      ],
+      "actions": [
+        {
+          "text": "Medical imaging",
+          "to": "modulim"
+        }
+      ]
+    },
+    {
+      "id": "diffuser",
+      "layout": "project",
+      "label": "A schedule over Bluetooth",
+      "path": "/work/connected-devices",
+      "title": "A schedule over Bluetooth",
+      "description": "Designing Bluetooth controls for a scent diffuser with the team building the hardware.",
+      "visibility": "public",
+      "aliases": [],
+      "motion": {
+        "effect": "inherit",
+        "duration": 0
+      },
+      "parent": "work",
+      "category": "Consumer electronics",
+      "heading": "A schedule over Bluetooth",
+      "eyebrow": "Work / Consumer electronics",
+      "wide": false,
+      "blocks": [
+        {
+          "type": "meta",
+          "text": "Arome d’Art · iOS and Android"
+        },
+        {
+          "type": "lead",
+          "text": "Say you want a room to smell like citrus at eight tomorrow morning. You can set that up in a few taps. What, exactly, does the phone have to tell the diffuser?"
+        },
+        {
+          "type": "h2",
+          "text": "Agreeing on the commands"
+        },
+        {
+          "type": "text",
+          "text": "I worked with the engineers building the hardware to decide which commands the device needed to understand. Finding the right diffuser, connecting to it, turning it on and setting a schedule were all separate pieces of the conversation."
+        },
+        {
+          "type": "h2",
+          "text": "From a tap to the device"
+        },
+        {
+          "type": "text",
+          "text": "I wrote the Bluetooth connection in Flutter for iOS and Android and set up automated builds for both app stores. I like this kind of project because you can put the phone down and check the result in the room."
+        }
+      ],
+      "actions": [
+        {
+          "text": "Prototyping a medical pump",
+          "to": "pump"
+        }
+      ]
     },
     {
       "id": "gapr",
       "layout": "project",
-      "label": "GAPR, Inc.",
+      "label": "A knee brace in motion",
       "path": "/work/gapr",
-      "title": "GAPR, Inc.",
-      "description": "GAPR, Inc. — selected medical device research work by Jon Michael Evans.",
+      "title": "A knee brace in motion",
+      "description": "Exploring how a soft support and a roller move as the knee bends.",
       "visibility": "public",
       "aliases": [],
       "motion": {
@@ -641,37 +898,278 @@
         "duration": 0
       },
       "parent": "work",
-      "category": "Medical device research",
-      "heading": "GAPR, Inc.",
-      "eyebrow": "Work / Medical device research",
+      "category": "Device research",
+      "heading": "A knee brace in motion",
+      "eyebrow": "Work / Device research",
       "wide": false,
       "blocks": [
         {
           "type": "meta",
-          "text": "Medical device research · Early concept"
+          "text": "GAPR, Inc. · Early research"
         },
         {
           "type": "lead",
-          "text": "I’m a co-inventor and lead technologist on GAPR’s Intelligent Unloading Knee Brace project."
+          "text": "Most of my work starts with software. This one starts with a soft support, a roller behind the knee and a very ordinary movement."
         },
         {
           "type": "h2",
-          "text": "The concept"
+          "text": "What happens as the knee bends?"
         },
         {
           "type": "text",
-          "text": "The patent-pending design uses a soft support with a roller behind the knee. The team is exploring how that structure behaves as the knee bends."
+          "text": "I’m a co-inventor and the lead technologist on GAPR’s Intelligent Unloading Knee Brace project. We’re studying how the parts of the brace move together as the joint bends."
         },
         {
           "type": "h2",
-          "text": "What the research can tell us"
+          "text": "What we can measure"
         },
         {
           "type": "text",
-          "text": "Early bench work examines mechanical behavior under controlled conditions. It does not establish a clinical benefit."
+          "text": "The first step is to examine the mechanics under controlled conditions on a test bench. Whether the design helps people is a separate clinical question that this early work can’t answer."
         }
       ],
-      "actions": []
+      "actions": [
+        {
+          "text": "The medical pump prototype",
+          "to": "pump"
+        }
+      ]
+    },
+    {
+      "id": "integration",
+      "layout": "project",
+      "label": "Watching messages move",
+      "path": "/work/enterprise-integration",
+      "title": "Watching messages move",
+      "description": "A real-time view of a global SAP integration and a performance challenge at Disney.",
+      "visibility": "public",
+      "aliases": [],
+      "motion": {
+        "effect": "inherit",
+        "duration": 0
+      },
+      "parent": "work",
+      "category": "Energy & entertainment",
+      "heading": "Watching messages move",
+      "eyebrow": "Work / Energy & entertainment",
+      "wide": false,
+      "blocks": [
+        {
+          "type": "meta",
+          "text": "Shell and Disney · Connecting business systems"
+        },
+        {
+          "type": "lead",
+          "text": "One application says it sent a message. The other has no record of it. On a global system, where do you start looking?"
+        },
+        {
+          "type": "h2",
+          "text": "A window into Shell’s global rollout"
+        },
+        {
+          "type": "text",
+          "text": "I led 18 developers across two teams on a global SAP integration for Shell. We used BizTalk to move business documents between systems. I designed and wrote interfaces and built a desktop tool that let us watch messages pass through those connections in real time."
+        },
+        {
+          "type": "h2",
+          "text": "Getting the same change everywhere"
+        },
+        {
+          "type": "text",
+          "text": "With 12 developers on one team and six on the other, each interface needed a repeatable path from a developer’s machine to a working system. I set up shared builds and deployment scripts so the teams could use the same process."
+        },
+        {
+          "type": "h2",
+          "text": "A different bottleneck at Disney"
+        },
+        {
+          "type": "text",
+          "text": "Disney had built its own service bus, a central way for applications to exchange messages. While helping the team roll it out company-wide for a Microsoft Project integration, I worked on performance problems in the SQL queries the bus relied on. Sometimes the place to speed up a messaging system is the database."
+        }
+      ],
+      "actions": [
+        {
+          "text": "Medicare at scale",
+          "to": "medicare"
+        }
+      ]
+    },
+    {
+      "id": "loans",
+      "layout": "project",
+      "label": "Room for the next lender",
+      "path": "/work/lending-insurance",
+      "title": "Room for the next lender",
+      "description": "Bringing banks onto a loan processing platform and scaling a lender-placed insurance system.",
+      "visibility": "public",
+      "aliases": [],
+      "motion": {
+        "effect": "inherit",
+        "duration": 0
+      },
+      "parent": "work",
+      "category": "Mortgages & insurance",
+      "heading": "Room for the next lender",
+      "eyebrow": "Work / Mortgages & insurance",
+      "wide": false,
+      "blocks": [
+        {
+          "type": "meta",
+          "text": "RealEC and Assurant · Two approaches to growth"
+        },
+        {
+          "type": "lead",
+          "text": "Every new bank brings its own way of sending loan data. The last thing an existing customer wants to hear is that it has to change its connection so the next bank can join."
+        },
+        {
+          "type": "h2",
+          "text": "A new engine behind old connections"
+        },
+        {
+          "type": "text",
+          "text": "At RealEC, I helped move loan processing from Visual Basic 6 to C#. I built a component that read the type of each incoming message and selected the right interface to handle it. Existing connections kept working as we moved processing over in stages."
+        },
+        {
+          "type": "h2",
+          "text": "Making room for another bank"
+        },
+        {
+          "type": "text",
+          "text": "I built an interface for a major bank using MISMO, a common mortgage data standard, and used RabbitMQ to send work to a separate calculation service. The redesigned platform could spread processing across more machines, and it took less time to connect new customers."
+        },
+        {
+          "type": "h2",
+          "text": "When the workload grows"
+        },
+        {
+          "type": "text",
+          "text": "At Assurant I put together and led a 12-person team building a lender-placed insurance platform. We organized the software around events in the insurance process. The team could give a busy service more computing power or run additional copies as demand grew."
+        }
+      ],
+      "actions": [
+        {
+          "text": "Global systems at Shell and Disney",
+          "to": "integration"
+        }
+      ]
+    },
+    {
+      "id": "listings",
+      "layout": "project",
+      "label": "What sits behind an address",
+      "path": "/work/property-data",
+      "title": "What sits behind an address",
+      "description": "Following real estate data through an evaluation portal, a listing platform and partner reporting.",
+      "visibility": "public",
+      "aliases": [],
+      "motion": {
+        "effect": "inherit",
+        "duration": 0
+      },
+      "parent": "work",
+      "category": "Real estate data",
+      "heading": "What sits behind an address",
+      "eyebrow": "Work / Real estate data",
+      "wide": false,
+      "blocks": [
+        {
+          "type": "meta",
+          "text": "Property evaluations, listing services and partner data"
+        },
+        {
+          "type": "lead",
+          "text": "Type in a street address and ask for a property evaluation. The person waiting for the answer sees one request. The business also has to fulfill it, keep track of it and send an invoice."
+        },
+        {
+          "type": "h2",
+          "text": "The order behind the report"
+        },
+        {
+          "type": "text",
+          "text": "For Realtors Property Resource, I designed a site for ordering evaluations and built portals for customers and administrators. I connected the invoicing software to Microsoft Reporting Services so the system could generate the bill as well."
+        },
+        {
+          "type": "h2",
+          "text": "Getting listings out to other systems"
+        },
+        {
+          "type": "text",
+          "text": "On a separate project, Upstream, I worked on the services that distributed real estate listing data. We used cloud storage and message queues on Amazon Web Services so the software receiving data and the software processing it could work at different speeds."
+        },
+        {
+          "type": "h2",
+          "text": "Following a lead"
+        },
+        {
+          "type": "text",
+          "text": "At a real estate startup, the question was which leads to pass to outside partners. I worked on the integration that pulled those leads from the company’s systems and evaluated a move to Looker for reporting. Looking at how the software actually ran also uncovered performance problems in the cloud setup."
+        }
+      ],
+      "actions": [
+        {
+          "text": "Out at a showing",
+          "to": "rpr"
+        }
+      ]
+    },
+    {
+      "id": "alphanuity",
+      "layout": "project",
+      "label": "Building Alphanuity",
+      "path": "/work/alphanuity",
+      "title": "Building Alphanuity",
+      "description": "Why I started Alphanuity and how I built engineering teams in the United States and Vietnam.",
+      "visibility": "public",
+      "aliases": [],
+      "motion": {
+        "effect": "inherit",
+        "duration": 0
+      },
+      "parent": "work",
+      "category": "Building a company",
+      "heading": "Building Alphanuity",
+      "eyebrow": "Work / Building a company",
+      "wide": false,
+      "blocks": [
+        {
+          "type": "meta",
+          "text": "California and Vietnam · Founded in 2011"
+        },
+        {
+          "type": "lead",
+          "text": "As a consultant, I’d often join a project after someone had decided what to build. I started Alphanuity because I wanted to be there for that decision, too."
+        },
+        {
+          "type": "h2",
+          "text": "How much do we need to build?"
+        },
+        {
+          "type": "text",
+          "text": "For a startup working on a medical pump, the first useful piece of software was a prototype people could try. For a national real estate app, we could replace the code on the phone and keep the services behind it. I enjoy the early conversations that uncover those options."
+        },
+        {
+          "type": "h2",
+          "text": "Building a team across the Pacific"
+        },
+        {
+          "type": "text",
+          "text": "I went to Vietnam to set up our engineering operation, hire developers and build local partnerships. Working across time zones gives you a very practical test of how well you’ve explained a decision. Can the next person pick it up and keep going while you’re asleep?"
+        },
+        {
+          "type": "h2",
+          "text": "What I keep doing myself"
+        },
+        {
+          "type": "text",
+          "text": "I still like to pair with an engineer on a difficult piece of code or work through an incident with a service provider. It keeps me close to the consequences of the decisions I made with the client at the beginning."
+        }
+      ],
+      "actions": [
+        {
+          "text": "How I got here",
+          "to": "journey"
+        }
+      ]
     },
     {
       "id": "health",

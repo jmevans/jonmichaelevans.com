@@ -225,12 +225,13 @@ function changeInPlace(i: number) {
 function go(to: string, origin: HTMLElement) {
   const i = indexFor(to)
   if (i !== -1) {
-    if (to === 'eats' && targets.contains(origin) && i === active) {
-      const menu = companion.querySelector<HTMLElement>('.chapter-section')
-      if (menu) {
-        menu.tabIndex = -1
-        menu.focus({ preventScroll: true })
-        menu.scrollIntoView({ block: 'start', behavior: reduced.matches ? 'instant' : 'smooth' })
+    if ((to === 'eats' || to === 'work') && i === active && (targets.contains(origin) || reading())) {
+      const section = companion.querySelector<HTMLElement>('.chapter-section')
+      if (section) {
+        if (reading()) dismiss()
+        section.tabIndex = -1
+        section.focus({ preventScroll: true })
+        section.scrollIntoView({ block: 'start', behavior: reduced.matches ? 'instant' : 'smooth' })
         return
       }
     }

@@ -3,19 +3,19 @@
     "home": {
       "title": "Hi, I’m",
       "accent": "Jon-Michael.",
-      "lead": "I build software, lead teams and stay curious about the world beyond the screen.",
-      "body": "For more than two decades, I’ve worked where technology meets real people and complicated systems. Through Alphanuity, I’ve led teams in the U.S. and Vietnam and helped deliver software for healthcare, public services and other industries.",
+      "lead": "I love it when a piece of software makes a whole step disappear from someone’s day.",
+      "body": "At LA Fitness, it was printing a stack of forms for each new hire. In a California school office, it’s looking up immunization records one student at a time. More than twenty years into building software, I still like getting close enough to the work to see which step we can take out.",
       "photo": "portrait-room",
       "actions": [
         { "text": "Get to know me", "to": "about" },
-        { "text": "View résumé", "to": "resume" }
+        { "text": "Inside Alphanuity", "to": "alphanuity" }
       ],
       "sections": [
-        { "kind": "projects", "title": "Selected work", "items": ["registry", "modulim", "alphanuity"], "more": { "text": "All work", "to": "work" } },
-        { "kind": "insights", "title": "How I approach the work", "cards": [
-          { "title": "Understand the real task", "text": "I start by asking who needs the software, what they are trying to accomplish and where the current process breaks down. The answer often changes what the team should build first." },
-          { "title": "Stay close to the details", "text": "Architecture matters most when it survives implementation. I work through tradeoffs with the engineers, review the code and make room for testing and support from the start." },
-          { "title": "Build people and systems", "text": "I’ve hired and mentored engineers and worked alongside product, delivery and quality teams. Good delivery depends on the people who will keep improving the system after launch." }
+        { "kind": "projects", "title": "Selected work", "items": ["registry", "rpr", "modulim"], "more": { "text": "All work", "to": "work" } },
+        { "kind": "insights", "title": "A few more places I’ve worked", "cards": [
+          { "title": "Looking up a car’s value", "text": "On the Kelley Blue Book redesign, I worked on landing pages and the paths through the site. HTML5 and CSS3 were new enough that part of my job was showing other developers what they could do with them." },
+          { "title": "Running a community site", "text": "I helped rebuild a group of four Microsoft community sites and ran one of them. Writing the tools to manage the content took on a different meaning when I was also the one using them." },
+          { "title": "Building for colleges", "text": "At a community college district in Southern California, I designed a course management application and helped automate software releases. I also taught the developers how to run the new process themselves." }
         ] },
         { "kind": "features", "title": "Beyond the work", "items": ["health", "travel"], "more": { "text": "Explore travel", "to": "travel" } }
       ]
@@ -31,24 +31,26 @@
     "work": {
       "title": "What I’ve",
       "accent": "built.",
-      "lead": "From public health applications to medical imaging and mobile modernization, my work has usually involved software people already depend on.",
-      "body": "I lead discovery and design, assemble teams and still get involved in implementation. The work below shows both sides: building something new and changing a live system without losing what people rely on.",
+      "lead": "What does a medical imaging device have in common with a real estate app?",
+      "body": "Both have to work where someone happens to be. For a clinician, that might be a room with no network connection. For an agent, it’s the front steps of a house with a buyer waiting for an answer. Those details have shaped some of my biggest engineering decisions.",
       "photo": "workshop",
-      "actions": [{ "text": "View résumé", "to": "resume" }, { "text": "Get in touch", "to": "contact" }],
+      "actions": [{ "text": "Building Alphanuity", "to": "alphanuity" }, { "text": "Get in touch", "to": "contact" }],
       "sections": [
-        { "kind": "insights", "title": "Where I spend my time", "cards": [
-          { "title": "Application modernization", "text": "I help teams understand an existing application before replacing parts of it: the workflows, integrations, data and behaviors that cannot disappear during a migration." },
-          { "title": "Healthcare technology", "text": "My work has included statewide public health applications and software that moves medical images from a device into a clinical archive. Reliability and a clear handoff matter in both." },
-          { "title": "Engineering leadership", "text": "I bring people together around a practical plan, then stay involved in architecture, review, testing and release. I’ve built teams across the U.S. and Vietnam." }
-        ] },
-        { "kind": "projects", "title": "Projects & ventures", "items": ["registry", "modulim", "alphanuity", "gapr"] }
+        { "kind": "projects", "title": "Everyday tasks at scale", "items": ["registry", "rpr", "fitness", "medicare"] },
+        { "kind": "projects", "title": "Where software meets hardware", "items": ["modulim", "pump", "lab", "diffuser", "gapr"] },
+        { "kind": "projects", "title": "Behind the scenes", "items": ["integration", "loans", "listings"] },
+        { "kind": "insights", "title": "What a prototype can tell you", "cards": [
+          { "title": "Which events are close enough?", "text": "When Microsoft’s Virtual Earth and Atlas were still in beta, I built a map for a talent agency. An algorithm I wrote matched events to a client’s location and existing plans. Proximity was only half the answer." },
+          { "title": "Could one site serve both phones?", "text": "In 2010, I built a mobile web prototype for Premera Blue Cross. The team could try the same site on an iPhone and an Android phone, then use the working code as a starting point for its own mobile work." },
+          { "title": "Can AI help with the code off limits?", "text": "On a public health project, we gave coding assistants isolated examples and mockups. The interesting part came when engineers brought the results back for review. How much would fit the real application and pass its tests?" }
+        ], "more": { "text": "My notes", "to": "learnings" } }
       ]
     },
     "learnings": {
       "title": "Always",
       "accent": "learning.",
-      "lead": "Artificial intelligence, books and videos that shape what I explore next.",
-      "body": "A useful idea usually leaves me with a question. How would that work on a real project? What would make it fail? My notes are where I work through those questions.",
+      "lead": "Some of my best engineering questions turn up after the software works.",
+      "body": "A medical image made it to the archive. Can anyone find it? The AI prototype runs. How much of the code will we keep? These are a few of the questions I’m working through.",
       "photo": "library",
       "sections": [
         { "kind": "insights", "title": "Explore the shelf", "cards": [
@@ -119,19 +121,51 @@
   "entries": {
     "registry": {
       "icon": "medical-cross",
-      "summary": "I led the engineering team behind five statewide public health applications."
+      "summary": "A school can check a whole roster at once. I led a team of 25 across five statewide applications, including the one that makes that possible."
+    },
+    "rpr": {
+      "icon": "building",
+      "summary": "We rebuilt a national property research app in Flutter so one team could deliver changes to iPhone and Android users together."
+    },
+    "fitness": {
+      "icon": "file-text",
+      "summary": "At LA Fitness, a new hire could fill out state-specific paperwork and sign it without anyone touching a printer."
+    },
+    "medicare": {
+      "icon": "heart",
+      "summary": "Hundreds of thousands of members depended on enrollment and billing systems exchanging the right information."
     },
     "modulim": {
       "icon": "cpu",
-      "summary": "I built the software that connects a medical imaging device to a clinical archive."
+      "summary": "Modulim’s device uses light to map oxygen in tissue. I built the connection that puts those images in the clinical archive."
     },
-    "alphanuity": {
-      "icon": "building",
-      "summary": "I founded Alphanuity in 2011 and helped set up our engineering team in Vietnam."
+    "pump": {
+      "icon": "device-laptop",
+      "summary": "A working software prototype gave a startup a way to try out a medical pump’s controls while the device was still taking shape."
+    },
+    "lab": {
+      "icon": "medical-cross",
+      "summary": "I helped build a lab’s first information system, from the instruments on the bench to the report that left the lab."
+    },
+    "diffuser": {
+      "icon": "cpu",
+      "summary": "I worked with the hardware team to turn a schedule on a phone into commands a Bluetooth scent diffuser could understand."
     },
     "gapr": {
+      "icon": "heart",
+      "summary": "As a co-inventor, I’m exploring a mechanical question. How does a soft brace with a roller behind the knee move as the joint bends?"
+    },
+    "integration": {
       "icon": "code",
-      "summary": "I’m a co-inventor on a project exploring how a soft knee support moves as the knee bends."
+      "summary": "On a global SAP project, I led 18 developers and built a way to watch messages move between systems in real time."
+    },
+    "loans": {
+      "icon": "briefcase",
+      "summary": "In mortgage processing and insurance, we needed room to grow while banks kept sending data through their existing connections."
+    },
+    "listings": {
+      "icon": "building",
+      "summary": "An address goes in and a property evaluation comes back. My work in real estate also covered listing feeds, reports and invoicing."
     },
     "health": {
       "image": "run",
@@ -145,7 +179,7 @@
     }
   },
   "footer": {
-    "strapline": "Software engineering, healthcare and life beyond the screen.",
+    "strapline": "Software, the people who use it and life beyond the screen.",
     "landscape": "alpine",
     "links": [
       { "text": "LinkedIn", "to": "profile", "icon": "brand-linkedin" },

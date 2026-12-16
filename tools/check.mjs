@@ -3,6 +3,11 @@ import { readFileSync } from 'node:fs'
 import { launch, url } from './browser.mjs'
 const browser = await launch(),
   errors = []
+const site = JSON.parse(readFileSync('content/site.json'))
+const work = JSON.parse(readFileSync('content/editorial.json')).chapters.work
+const projects = work.sections
+  .filter((section) => section.kind === 'projects')
+  .flatMap((section) => section.items)
 async function setup(options = {}, fragment = '', disable = false) {
   const p = await browser.newPage({ offline: true, viewport: { width: 1152, height: 648 }, ...options })
   p.setDefaultTimeout(60000)
@@ -214,9 +219,19 @@ try {
   await at(p, 'home')
   await p.locator('.section-more[data-to="work"]').click()
   await at(p, 'work')
-  assert.equal(await p.locator('.project-row').count(), 4)
+  assert.deepEqual(
+    await p.locator('.project-row').evaluateAll((rows) => rows.map((row) => row.dataset.to)),
+    projects,
+  )
+  await article(p, '#companion .actions [data-to="alphanuity"]', /Alphanuity/i)
   assert.equal(await p.locator('.insight-card').count(), 3)
   assert.ok(await p.evaluate(() => scrollY > 0))
+  await p.locator('#back-top').click()
+  await p.locator('#targets [data-to="work"]').click()
+  assert.ok(await p.locator('.chapter-section:focus .project-row').count())
+  await p.locator('.project-row[data-to="rpr"]').click()
+  assert.match(await p.locator('#article-title').textContent(), /showing/i)
+  await article(p, 'dialog [data-to="listings"]', /address/i)
   await p.goBack()
   await at(p, 'home')
   await article(p, '#site-footer [data-to="privacy"]', /Privacy/i)
@@ -243,10 +258,20 @@ try {
   console.log('Mobile layout and text reader passed')
   const fallback = await setup({ viewport: { width: 320, height: 620 } }, '#work', true)
   await at(fallback, 'work')
-  await article(fallback, '#companion [data-to="registry"]', /Immunization/i)
+  await fallback.locator('#read').click()
+  await fallback.locator('dialog .photos [data-to="work"]').click()
+  assert.ok(await fallback.locator('.chapter-section:focus .project-row').count())
+  for (const id of projects) {
+    const project = site.pages.find((entry) => entry.id === id)
+    await fallback.locator(`.project-row[data-to="${id}"]`).click()
+    assert.equal(await fallback.locator('#article-title').textContent(), project.heading)
+    assert.ok(await fallback.locator('dialog').evaluate((el) => el.scrollWidth <= el.clientWidth + 1), id)
+    await fallback.keyboard.press('Escape')
+  }
   await fallback.locator('#footer-chapters [data-to="learnings"]').click()
   await at(fallback, 'learnings')
-  assert.equal(await fallback.locator('.note-row').count(), 6)
+  const notes = site.pages.find((p) => p.id === 'learnings').notes
+  assert.equal(await fallback.locator('.note-row').count(), notes.length)
   await article(fallback, '.note-row[data-to="note-1"]', /Modernizing/i)
   await fallback.locator('#navigation [data-to="activities"]').click()
   await at(fallback, 'activities')
