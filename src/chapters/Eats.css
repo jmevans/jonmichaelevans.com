@@ -2,6 +2,11 @@
   scroll-margin-top: var(--bar);
   outline: 0;
 }
+#companion[data-chapter='eats'] .actions { container: eats-links / inline-size; }
+@container eats-links (max-width: 560px) {
+  .actions > * { flex-grow: 1; }
+  .actions > :first-child { flex-basis: 100%; }
+}
 .eats-group {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -194,4 +199,40 @@ dialog .section-more + .dish-nav { margin-top: 18px; }
   [data-menu] > .eats-group li { aspect-ratio: 1.48; }
   [data-menu] .menu-item { padding: 18px; }
   [data-menu] .menu-caption strong { font-size: 23px; }
+}
+
+/* A course with one item has room for its whole story beside the image. */
+[data-menu] > .menu-feature { display: block; }
+[data-menu] > .menu-feature li {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(26px, 4vw, 74px);
+  align-items: center;
+  aspect-ratio: auto;
+}
+.menu-feature .menu-item { aspect-ratio: 1.43; height: auto; }
+.menu-feature img { object-position: center 34%; }
+.menu-copy {
+  color: var(--muted);
+  font-size: clamp(16px, 1.3vw, 20px);
+  line-height: 1.65;
+  text-wrap: pretty;
+  max-width: 32em;
+}
+.menu-copy p { margin: 0; }
+.menu-copy .menu-lead {
+  color: var(--text);
+  font-weight: 800;
+  font-size: clamp(24px, 2.5vw, 40px);
+  letter-spacing: -.04em;
+  text-wrap: balance;
+  line-height: 1.13;
+  margin-bottom: .65em;
+}
+.menu-copy .section-more { margin-top: .8em; text-align: left; }
+.menu-copy .section-more .symbol { flex-shrink: 0; }
+@media (max-width: 760px) {
+  [data-menu] > .menu-feature li { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+  .menu-feature .menu-item { aspect-ratio: 1.63; }
+  .menu-copy { max-width: none; }
 }

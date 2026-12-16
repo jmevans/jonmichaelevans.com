@@ -233,6 +233,10 @@
       "photo": "eats",
       "actions": [
         {
+          "text": "Coffee first",
+          "to": "menu-coffee"
+        },
+        {
           "text": "Skip to dessert",
           "to": "menu-dessert"
         },
@@ -246,6 +250,11 @@
           "kind": "eats",
           "title": "On the menu",
           "more": { "text": "Surprise me", "to": "surprise" }
+        },
+        {
+          "kind": "eats",
+          "source": "coffee",
+          "title": "My coffee obsession."
         },
         {
           "kind": "eats",

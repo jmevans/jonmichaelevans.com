@@ -1,5 +1,11 @@
-import { assets, dishes, favorites, two } from '../content'
+import { assets, dishes, favorites, two, type Link } from '../content'
 import { action, el, icon } from '../controls'
+
+function relatedItem(link: Link) {
+  const button = action(link.to, link.text, 'section-more')
+  button.append(icon('arrow-right'))
+  return button
+}
 
 // Every view uses the same stable dish IDs, independent of the order on the page.
 export function eatsIndex(source?: string) {
@@ -9,7 +15,8 @@ export function eatsIndex(source?: string) {
     if (group.intro) menu.append(el('p', group.intro, 'menu-intro'))
   }
   const grid = el('ul', '', 'eats-group')
-  for (const dish of groups.flatMap(group => group.items)) {
+  const items = groups.flatMap(group => group.items)
+  for (const dish of items) {
     const entry = el('li')
     const button = action('dish-' + dish.id, '', 'menu-item')
     const photo = el('img')
@@ -20,6 +27,13 @@ export function eatsIndex(source?: string) {
     caption.append(el('span', dish.name), el('strong', dish.dish))
     button.append(photo, caption, icon('arrow-up-right'))
     entry.append(button)
+    if (source && items.length === 1) {
+      grid.classList.add('menu-feature')
+      const story = el('div', '', 'menu-copy')
+      story.append(el('p', dish.note, 'menu-lead'), el('p', dish.detail))
+      if (dish.action) story.append(relatedItem(dish.action))
+      entry.append(story)
+    }
     grid.append(entry)
   }
   menu.append(grid)
@@ -62,11 +76,7 @@ export function dishDetail(id: string) {
   next.append(icon('arrow-right'))
   nav.append(previous, el('span', two(index + 1) + ' / ' + two(dishes.length)), next)
   const nodes: HTMLElement[] = [heading, photo, el('p', dish.note, 'lead'), el('p', dish.detail)]
-  if (dish.action) {
-    const link = action(dish.action.to, dish.action.text, 'section-more')
-    link.append(icon('arrow-right'))
-    nodes.push(link)
-  }
+  if (dish.action) nodes.push(relatedItem(dish.action))
   nodes.push(nav)
   return {
     title: 'Eats / ' + dish.name,

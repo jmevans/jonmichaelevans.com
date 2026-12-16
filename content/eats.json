@@ -115,6 +115,22 @@
       ]
     },
     {
+      "name": "My coffee obsession",
+      "section": "coffee",
+      "items": [
+        {
+          "id": "blackeye",
+          "name": "Coffee",
+          "dish": "My morning Blackeye",
+          "image": "food/blackeye",
+          "icon": "coffee",
+          "note": "Four shots of espresso still count as one cup.",
+          "detail": "I can’t start my day without what I call a Blackeye. I pull a quad shot on my Breville Barista Pro. These days I go back and forth between Vietnamese coffee beans and Ruta Maya.",
+          "action": { "text": "How I take my espresso after dinner", "to": "dish-affogato" }
+        }
+      ]
+    },
+    {
       "name": "Dessert",
       "section": "dessert",
       "intro": "Ice cream is a personal obsession. My two Häagen‑Dazs favorites are Coffee Almond Toffee Crunch and Rum Raisin. Put me in an Italian gelateria and we’ll be here all afternoon.",
@@ -154,7 +170,8 @@
           "image": "food/affogato",
           "icon": "coffee",
           "note": "When somebody asks if I want coffee or dessert, this is my answer.",
-          "detail": "Pour a shot of hot espresso over a scoop of gelato. You get a few spoonfuls while the middle is still cold and the edges are melting into the coffee. I love those first few bites almost as much as the last sip."
+          "detail": "Pour a shot of hot espresso over a scoop of gelato. You get a few spoonfuls while the middle is still cold and the edges are melting into the coffee. I love those first few bites almost as much as the last sip.",
+          "action": { "text": "My morning Blackeye", "to": "dish-blackeye" }
         },
         {
           "id": "mille-crepes",

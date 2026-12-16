@@ -492,7 +492,7 @@
       "label": "Eats",
       "path": "/eats",
       "title": "Eats",
-      "description": "Favorite dishes, a food truck I co-owned and my ice cream obsession, from Häagen-Dazs Rum Raisin to gelato on a summer walk in Italy.",
+      "description": "My morning Blackeye, a food truck I co-owned, favorite dishes and an ice cream obsession that stretches from Rum Raisin to gelato in Italy.",
       "visibility": "public",
       "aliases": [],
       "motion": {
@@ -503,7 +503,7 @@
       "heading": "Good food.\nGreat company.",
       "photo": "pho",
       "alt": "Chopsticks lift a tangle of rice noodles from a bowl of beef phở.",
-      "lead": "I’ll share just about anything on the table. You might want to order your own ice cream.",
+      "lead": "I start the day with four shots of espresso. Sometimes I end it with one over gelato.",
       "actions": [
         {
           "text": "View menu",

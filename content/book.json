@@ -22,7 +22,7 @@
       "rotation": { "visible": 3, "intervalMs": 4800, "icon": "plane-tilt" }
     },
     "eats": {
-      "rotation": { "visible": 3, "intervalMs": 4800, "icon": "cutlery", "start": "dish-burgers" }
+      "rotation": { "visible": 3, "intervalMs": 4800, "icon": "cutlery", "start": "dish-steaks" }
     },
     "activities": {
       "rotation": { "visible": 3, "intervalMs": 6500, "icon": "compass", "start": "adventure-dive" }

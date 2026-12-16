@@ -22,7 +22,7 @@ The seven chapters are Home, Work, Travel, Eats, Activities, Learnings and Conta
 
 - **Work** has 12 project stories. Choose **All Projects** for the full list, or **Career portfolio** for a first-person account of the work across five sections. Use **Related stories** to open an article and **Back to portfolio** to return to the same point.
 - **Travel** pairs a rotating Earth with 41 illustrated postcards. Select a card or place name. Use the Previous and Next buttons or the left and right arrow keys in the reader. The Vietnam postcard also links to the story of building a team across the Pacific.
-- **Eats** has a food truck story, 13 savory dishes and six dessert stories. Select **View menu** to browse or **Surprise me** for a random dish. **Skip to dessert** jumps to the sweets in both the chapter and text reader.
+- **Eats** has a food truck story, 13 savory dishes, a morning Blackeye and six dessert stories. Select **View menu** to browse or **Surprise me** for a random pick. **Coffee first** and **Skip to dessert** jump to their sections in both the chapter and text reader.
 - **Activities** opens with the bucket list. Choose **Start in Irvine** to read the nine adventures in order, or **All stories** inside any story to choose another. **My training week** covers lifting, running and hiking.
 - **Learnings** contains an AI exercise, two suggested book chapters, two talks and ten linked engineering notes. The text reader and the pop-up cards use the same material.
 
@@ -182,6 +182,12 @@ Each entry in `content/eats.json` supplies a rotating card, a menu tile, a reade
 ```
 
 Use a square WebP such as `assets/food/italian.webp`. For personal stories, replace the example dish and its two paragraphs with your own order and memories. The build checks image paths, missing text, duplicate IDs and minimum gallery size. Keep the layout, dish reader and styles together in `src/chapters/Eats.ts` and `src/chapters/Eats.css`.
+
+### Edit the coffee story
+
+In `content/eats.json`, find the `blackeye` item in the `coffee` section. Change `detail` when you switch beans. The book, chapter and reader share this entry. To use your own photo, replace the AI illustration in `assets/food/blackeye.webp` with a square WebP.
+
+The **Coffee first** shortcut in `content/editorial.json` targets `menu-coffee`. A named section with one entry shows the story alongside the image. Adding a second entry switches it to the regular menu grid. The two `action` links between `dish-blackeye` and `dish-affogato` let readers move between morning coffee and dessert.
 
 ### Edit dessert
 
