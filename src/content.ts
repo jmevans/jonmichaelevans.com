@@ -33,8 +33,15 @@ export const pages = Object.fromEntries(
   site.pages.filter((p) => p.visibility !== 'draft').map((p) => [p.id, p]),
 ) as Record<string, Page>
 type Rotation = { visible: number; intervalMs: number; icon: string; start?: string }
-const overrides: Record<string, { photo?: string; cards?: string[][]; rotation?: Rotation }> =
-  book.chapters
+type Spread = {
+  portrait: string
+  subject: string
+  photo?: string
+  actions?: Link[]
+  cards?: string[][]
+  rotation?: Rotation
+}
+const overrides: Record<string, Spread> = book.chapters
 type Dish = {
   id: string
   name: string
@@ -80,6 +87,9 @@ export const chapters = book.order.map((id) => {
   }
   return {
     ...p,
+    portrait: custom.portrait,
+    subject: custom.subject,
+    heroActions: custom.actions ?? p.actions,
     photo: custom?.photo || p.photo || 'alpine',
     rotation: rotation && deck ? { cards: deck, intervalMs: rotation.intervalMs } : undefined,
     tiles:

@@ -95,14 +95,15 @@ export function buildScene(stage: HTMLElement, canvas: HTMLCanvasElement, mode: 
         else hit.lift = target
       }
     }
-    spread.fold(rise)
+    const compact = stage.classList.contains('compact')
+    spread.fold(rise, compact)
     const looping = play && rise > 0.99 && spread.tick(elapsed, hover)
     shell(angle)
-    hills(rise)
+    hills(rise, compact)
     leaf(phase, frame)
-    const radius = 19.7
-    const pitch = 0.341 + overhead * 0.66 + vista * 0.083 - y * motion.parallax * 0.443 + orbitY
-    const yaw = -0.017 - 0.333 * overhead + x * motion.parallax + orbitX - 0.132 * vista
+    const radius = 25.4
+    const pitch = 0.244 + overhead * 0.757 + vista * 0.083 - y * motion.parallax * 0.443 + orbitY
+    const yaw = -0.333 * overhead + x * motion.parallax + orbitX - 0.132 * vista
     const lift = Math.sin(angle * Math.PI)
     const centerY =
       1.846 -
@@ -119,8 +120,8 @@ export function buildScene(stage: HTMLElement, canvas: HTMLCanvasElement, mode: 
     camera.lookAt(0, centerY, 0)
     const orbitPad = Math.abs(orbitX) * 1.26 + Math.abs(orbitY) * 2.11
     const viewHeight = Math.max(
-      8.39 + overhead * 2.46 + vista * 1.25 + orbitPad + 1.945 * lift,
-      (14.71 + 2 * orbitPad) / camera.aspect,
+      6.88 + overhead * 3.97 + vista * 1.25 + orbitPad + 1.945 * lift,
+      (14.32 + 2 * orbitPad) / camera.aspect,
     )
     // Fit the actual board corners and the high points of both ridges. When
     // looking around, center the projected book rather than its spine.
@@ -151,7 +152,7 @@ export function buildScene(stage: HTMLElement, canvas: HTMLCanvasElement, mode: 
     const show = Math.max(0, Math.min(1, (rise - 0.031) * 3.2))
     fit(center + 3.02, 0.5 + 4.41 * show, -3.28)
     fit(center - 0.9, 0.5 + 4.28 * show, -2.89)
-    for (const side of [-1, 1]) fit(center + side * 3.551, 0.54 + 4.48 * show, 0.612)
+    for (const side of [-1, 1]) fit(center + side * 4.36, 0.54 + 4.48 * show, 0.44)
     const pad = Math.min(1, Math.abs(orbitX) * 3 + Math.abs(orbitY) * 4)
     const extent = Math.max(viewHeight, (high - low) * 1.063, (2.077 * ext) / camera.aspect)
     const mid = Math.min(low + 0.481 * extent, Math.max(high - 0.481 * extent, (low + high) * pad * 0.5))

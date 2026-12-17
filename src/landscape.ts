@@ -110,11 +110,11 @@ function ridge(g: T.Group, tall: boolean) {
         [264, 238],
         [277, 232],
         [291, 217],
-        [309, 214],
-        [318, 194],
-        [328, 187],
-        [349, 170],
-        [359, 173],
+        [309, 222],
+        [318, 234],
+        [328, 237],
+        [349, 253],
+        [359, 271],
       ]
   const base = tall ? 340 : 321
   const points: Point[] = [...top, [359, base], [0, base]]
@@ -265,7 +265,7 @@ export function landscape(parent: T.Group) {
     [-4.889, -0.71, 1.68],
     [-4.942, 1.179, 1.249],
     [-1.589, -1.262, 1.61],
-    [4.718, -1.59, 2.495],
+    [4.718, -1.59, 1.54],
     [4.891, -0.45, 1.725],
     [4.736, 1.484, 1.316],
     [1.608, -1.41, 1.945],
@@ -278,7 +278,16 @@ export function landscape(parent: T.Group) {
     fir.scale.set(h * 0.79, h, h * 0.56)
     grove(fir, i * 451 + 37)
   }
-  return (value: number) => {
+  // The compact layout moves the photo cards off the page. A pair of
+  // folded tree stands occupy their former position inside the two cutouts.
+  const foreground = mount(root)
+  for (const side of [-1, 1]) {
+    const fir = hinge(foreground, side * 1.05, 1.07, side * 0.09, 0.48, 0.94, folds)
+    fir.scale.set(1.07, side === 1 ? 1.28 : 1.19, 0.58)
+    grove(fir, side === 1 ? 9 : 41)
+  }
+  return (value: number, compact: boolean) => {
+    foreground.visible = compact
     root.visible = value > 0.001
     if (root.visible) for (const animate of folds) animate(value)
   }

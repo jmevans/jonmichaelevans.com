@@ -90,7 +90,12 @@ function populate(p: Page) {
     article.append(activityDirectory())
     return
   }
-  options(article, p.actions, indexFor(p.id) >= 0 ? (p as (typeof chapters)[number]).tiles : undefined)
+  const chapter = chapters[indexFor(p.id)]
+  const links = [...p.actions]
+  for (const link of chapter?.heroActions ?? []) {
+    if (!links.some(existing => existing.to === link.to)) links.push(link)
+  }
+  options(article, links, chapter?.tiles)
   if (p.id === 'learnings' && p.notes) {
     article.append(el('h2', 'From my notebook'))
     const list = el('ul', '', 'reader-notes')

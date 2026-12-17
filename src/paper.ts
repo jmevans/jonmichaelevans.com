@@ -119,6 +119,8 @@ export function dieCut(
   rim = 0.014,
   openings: Point[][] = [],
   pierced = false,
+  referenceWidth = 360,
+  edgeColor = '#ffdfad',
 ) {
   const img = pictures[photo]
   let tex = cutoutTextures.get(photo)
@@ -151,8 +153,8 @@ export function dieCut(
   for (let i = 0; i < v.count; i++)
     uv.setXY(
       i,
-      (v.getX(i) / scale + origin[0]) / 360,
-      1 - (origin[1] - v.getY(i) / scale / aspect) / ((360 * img.height) / img.width),
+      (v.getX(i) / scale + origin[0]) / referenceWidth,
+      1 - (origin[1] - v.getY(i) / scale / aspect) / ((referenceWidth * img.height) / img.width),
     )
   const print = ink(tex, { alphaTest: 0.35 })
   const backing = pierced ? print : ink('#dfb987')
@@ -173,7 +175,7 @@ export function dieCut(
   }
   const trim = new T.BufferGeometry()
   trim.setAttribute('position', new T.Float32BufferAttribute(rimVertices, 3))
-  mesh(g, trim, '#ffdfad')
+  mesh(g, trim, edgeColor)
   return g
 }
 export function cutoutPortrait(parent: T.Object3D, formal = false) {

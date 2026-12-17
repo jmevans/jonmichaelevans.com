@@ -37,6 +37,7 @@ const paletteCss = modes
   })
   .join('\n')
 const book = JSON.parse(read('content/book.json'))
+const plates = JSON.parse(read('src/hero/plates.json'))
 const editorial = JSON.parse(read('content/editorial.json'))
 const travel = JSON.parse(read('content/travel.json'))
 const eats = JSON.parse(read('content/eats.json'))
@@ -151,6 +152,19 @@ if (site.navigation.join(',') !== book.order.join(',')) throw Error('Navigation 
 for (const id of book.order) {
   const p = site.pages.find((p) => p.id === id)
   if (!ids.has(id)) throw Error('Unknown or draft chapter ' + id)
+  const spread = book.chapters[id]
+  for (const key of [spread?.portrait, ...(spread?.subject === 'globe' ? [] : [spread?.subject])]) {
+    const plate = plates[key]
+    check(plate && /^hero\/[a-z-]+$/.test(plate.image), id + ' / unknown cutout ' + key)
+    const point = xy => Array.isArray(xy) && xy.length === 2 && xy.every(Number.isFinite)
+    const polygon = points => Array.isArray(points) && points.length >= 3 && points.every(point)
+    check(Number.isFinite(plate.x) && plate.scale > 0 && plate.stripHeight > 0 &&
+      point(plate.origin) && polygon(plate.outline) && (plate.holes ?? []).every(polygon) &&
+      (plate.wires ?? []).every(pair => pair.length === 2 && pair.every(point)), key + ' / cutout shape')
+    images[plate.image] ??= uri(plate.image + '.webp', 'image/webp')
+  }
+  const actions = spread.actions ?? p.actions
+  check(actions.length <= 2 && actions.every(link => link.text?.trim() && valid.has(link.to)), id + ' / hero links')
   const lines = p.heading.split('\n')
   if (lines.length > 3) throw Error('At most 3 heading lines per spread')
   titles[id] = lines.map((s, i) => outline(s + (i === lines.length - 1 ? ' /' : '')))
@@ -298,7 +312,7 @@ const template = read('src/index.html')
   .replace('/*BOOT*/', () => bundle('boot'))
   .replace('/*PALETTES*/', () => paletteCss)
   .replace('/*CSS*/', () =>
-    ['site', 'theme/ThemeSwitch', 'reader', 'chapters/Chapter', 'chapters/Travel', 'chapters/Eats', 'chapters/Activities', 'chapters/Books', 'chapters/Resume', 'footer/Footer']
+    ['site', 'theme/ThemeSwitch', 'hero/CompactSpread', 'reader', 'chapters/Chapter', 'chapters/Travel', 'chapters/Eats', 'chapters/Activities', 'chapters/Books', 'chapters/Resume', 'footer/Footer']
       .map((key) => read('src/' + key + '.css'))
       .join('\n'),
   )

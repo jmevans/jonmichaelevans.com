@@ -22,7 +22,7 @@ The seven chapters are Home, Work, Travel, Eats, Activities, Learnings and Conta
 
 - **Work** has 12 project stories. Choose **All Projects** for the full list, or **Career portfolio** for a first-person account of the work across five sections. Use **Related stories** to open an article and **Back to portfolio** to return to the same point.
 - **Travel** pairs a rotating Earth with 41 illustrated postcards. Select a card or place name. Use the Previous and Next buttons or the left and right arrow keys in the reader. The Vietnam postcard also links to the story of building a team across the Pacific.
-- **Eats** has a food truck story, 13 savory dishes, a morning Blackeye and six dessert stories. Select **View menu** to browse or **Surprise me** for a random pick. **Coffee first** and **Skip to dessert** jump to their sections in both the chapter and text reader.
+- **Eats** has a food truck story, 13 savory dishes, a morning Blackeye and six dessert stories. Select **View Menu** to browse, **Favorite Flavors** to jump to dessert or **Surprise me** below the book for a random pick. **Coffee first** and **Skip to dessert** jump to their sections in both the chapter and text reader.
 - **Activities** opens with the bucket list. Choose **Start in Irvine** to read the nine adventures in order, or **All stories** inside any story to choose another. **Back home in SoCal** covers lifting, running, hiking and golf.
 - **Learnings** contains an AI exercise, a personal bookshelf, two engineering chapters, two talks and ten linked engineering notes. The text reader and the pop-up cards use the same material.
 
@@ -56,7 +56,9 @@ The build produces two editions. Open `dist/index.html` locally for a self-conta
 | Shared actions and icons                                                     | `src/controls.ts`                                        |
 | Chapter names, headings, action labels, article copy, LinkedIn URL           | `content/site.json`                                      |
 | Search title, description, public domain and preview image                    | `content/site.json`, `assets/brand/` and `tools/sharing.mjs` |
-| Order, secondary chapter photos, foreground cards and timing                 | `content/book.json`                                      |
+| Chapter order, pop-up artwork, buttons, cards and timing                     | `content/book.json`                                      |
+| Hero illustrations and their cut lines                                       | `assets/hero/`, `src/hero/plates.json` and `src/hero/scenery.ts` |
+| Narrow-screen layout and button labels                                       | `src/hero/CompactSpread.ts` and `src/hero/CompactSpread.css` |
 | Fold sequence, overlap and camera pullback                                   | `src/motion.ts`                                          |
 | River, map print, compass, star field and color washes                       | `src/atlas.ts`                                           |
 | Layer positions, folds, fir trees, ridges, sun and shadows                   | `src/landscape.ts` and `src/scene.ts`                    |
@@ -180,9 +182,9 @@ Each entry in `content/travel.json` needs a short stable ID, a display name, an 
 
 Use `place-vietnam` to open the postcard from another story. For a new destination, add an entry and its square WebP file, keeping the subject in the upper two thirds above the card label. A width of about 400 pixels works for the card. Use a larger source for an introduction image. After changing the number of places, check any explicit counts in chapter copy.
 
-The order of the regions and places controls the card sequence. Set `rotation.visible` and `rotation.intervalMs` for Travel, Eats or Activities in `content/book.json` to change the group size and timing. Hovering or focusing a card holds the current set. Reduced motion stops automatic rotation. The Home travel link uses the independent coast image in `content/site.json`.
+The order of the regions and places controls the card sequence. Set `rotation.visible` and `rotation.intervalMs` for Travel, Eats or Activities in `content/book.json` to change the group size and timing. Hovering or focusing a card holds the current set. Reduced motion stops automatic rotation. The Home travel card uses the coast image in `content/book.json`.
 
-The surfer's contour and opening under the arm live in `src/surf.ts`. Its points use the original square artwork scaled to 1254 units. The globe and stand are built in `src/globe.ts`. The globe uses geographic imagery and rotates independently of the destination cards. It does not mark the travel history on the surface.
+The globe and stand are built in `src/globe.ts`. The globe uses geographic imagery and rotates independently of the destination cards. It does not mark the travel history on the surface.
 
 ### Edit the menu
 
@@ -217,9 +219,31 @@ An optional `action` links a dish to a related story. The gelato entry links to 
 
 The original ice cream note draws on [the Los Angeles Times account of Fidel Castro’s fondness for ice cream](https://www.latimes.com/archives/la-xpm-1991-11-05-wr-1156-story.html). Häagen-Dazs lists [Coffee Almond Toffee Crunch](https://www.icecream.com/us/en/brands/haagen-dazs/products/coffee-almond-crunch-ice-cream-bar) and [Rum Raisin](https://www.icecream.com/us/en/brands/haagen-dazs/products/rum-raisin-ice-cream) on its US menu.
 
-### Edit the layered illustrations
+### Edit the chapter heroes
 
-The `photo` key in `content/site.json` selects the Work, Eats and Learnings cutouts. The matching transparent images are `assets/bridge.webp`, `assets/pho.webp` and `assets/brain.webp`. The two outlines in `src/cutouts.ts` use a 1254-unit square with its origin at the upper left. Trace a replacement image along the back silhouette and the raised foreground edge. Keep a small overlap behind the front piece so the joint stays closed during a page turn. The bridge uses alpha on both faces to keep the cables clear. A new photo key without a matching outline falls back to a rectangular print. The large images below the 3D book are configured independently in `content/editorial.json`.
+Each chapter uses the same folding book. The following keys in `content/book.json` select the figure on the left and the object on the right.
+
+| Chapter | `portrait` | `subject` | Opening cards |
+| --- | --- | --- | --- |
+| Home | `skydiver` | `biker` | Activities, Travel, Learnings |
+| Work | `suit` | `golden-gate` | Software Projects, Public Health, Medical Imaging |
+| Travel | `backpacker` | `globe` | Netherlands, Germany, Italy |
+| Eats | `coffee` | `pho` | Crêpe cake, Cheesecake, Italian |
+| Activities | `helmet` | `biker` | Scuba diving, Skydiving, Whitewater rafting |
+| Learnings | `reader` | `brain` | Artificial Intelligence, Books, Videos |
+| Contact | `welcome` | `letter` | My Story, LinkedIn, Résumé |
+
+To change the text, edit the matching page’s `heading` and `lead` in `content/site.json`. Use two or three lines for the heading. Home uses the space under its title for buttons. On Activities, the helmet illustration accompanies the adventure headline. The sign, buttons and cards have separate text and navigation targets. You can edit them without changing the artwork.
+
+Set up to two `actions` in the chapter’s book settings. Each takes `text` and `to`. Omitting the list uses the page actions. A link to the current chapter scrolls to its first section. The destination `profile` opens the existing LinkedIn page. Contact uses this for both **Get in Touch** and **LinkedIn**. Keep email addresses out of the published content and assets. To edit the content below the book, use `content/editorial.json`.
+
+For fixed cards, edit `cards`. For Travel, Eats and Activities, use `rotation.start` to pick the first card and `rotation.intervalMs` to change the delay. This rotates the featured deck independently of the directory below the book. The compact layout in `src/hero/CompactSpread.ts` and its adjacent CSS move the heading, copy and buttons around the 3D scene for easier reading on phones. Both layouts share the same card data and navigation.
+
+### Replace an illustration
+
+The artwork in `assets/hero/` contains the supplied chapter designs. The renderer samples the pixels within each outline and mounts the resulting cutout on a hinged, gold-edged piece of card. All seven WebP files ship with the site, including source pixels outside the outlines. Use only artwork that can be public.
+
+To add an illustration, save a WebP there and give it a matching entry in `src/hero/plates.json`. Set `image` to its key, such as `hero/work`. Trace `outline` and any `holes` in pixels from the image’s upper left. Set `origin` at the bottom of the cutout, `scale` in book units per pixel, `x` for the position across the book and `stripHeight` for the curved support. The optional `wires` array adds fine lines across openings such as bridge cables. The `globe` subject uses the animated Earth in `src/globe.ts`. Check the changes in both themes, including Orbit view and a phone viewport.
 
 ### Change the pop-up sequence
 
@@ -232,7 +256,7 @@ The paper surfaces, cut edges, curved sheet and shadows use Three.js geometry. T
 ### Make a chapter
 
 1. Duplicate the data shape of an existing shared chapter in `content/site.json` and give it a unique ID. Include a short heading with two or three lines separated by `\n`, a concise lead and a photo key.
-2. Add its ID to `order` in `content/book.json`. Keep Home first. Add one to four cards under `chapters` using the entry format below. Each card contains a two-line caption, a destination ID, an image key and an SVG icon key.
+2. Add its ID to `order` in `content/book.json`. Keep Home first. Set `portrait` and `subject` using the table above. Add one to four cards under `chapters` using the entry format below. Each card contains a two-line caption, a destination ID, an image key and an SVG icon key.
 3. Use a chapter ID to turn the page or an article ID to open the reader. Place additional WebP or outline SVG files in `assets`. Use the file name without the extension for the key. The SVG loader accepts untransformed Tabler-style paths in a 24 × 24 view box.
 4. Add the new ID to `chapters` in `content/editorial.json`. Set `title`, `accent`, `photo` and `sections`. Use an empty array for a chapter with just an introduction.
 5. Rebuild and check that titles fit and every control opens the intended destination. Check mobile navigation spacing when adding a chapter.
@@ -241,7 +265,7 @@ The paper surfaces, cut edges, curved sheet and shadows use Three.js geometry. T
 ["Public\nHealth", "registry", "laptop", "medical-cross"]
 ```
 
-The portrait and rider outlines depend on the original crops. Replacing these photographs requires adjusting the cut lines in `src/paper.ts`. Generic photo mounts crop their images automatically. The type generator expects Inter Italic with a weight axis. To substitute a display face, check the font license, glyph coverage and metrics, then update the font in `assets` and build tooling.
+Generic photo mounts crop their images automatically. The type generator expects Inter Italic with a weight axis. To substitute a display face, check the font license, glyph coverage and metrics, then update the font in `assets` and build tooling.
 
 ### Architecture and future integration
 
@@ -266,4 +290,4 @@ To export a 1280 × 720 demonstration from the current build, put FFmpeg on the 
 
 The [golf photograph](https://images.unsplash.com/photo-1587174486073-ae5e5cff23aa) is used under the [Unsplash License](https://unsplash.com/license).
 
-Portfolio copy, original references and concept images are drawn from the existing Beyond the Work project. The surfer uses Jon-Michael’s supplied likeness. The surfer, adventure scenes, destination artwork, weights and the Work, Learnings and Eats illustrations use AI-generated imagery. Dish examples and tasting notes are editorial drafts. The project illustrations do not depict actual client sites, products or patient information. The Earth textures were adapted from [Solar System Scope](https://www.solarsystemscope.com/textures/) via Three.js under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See `licenses/earth.txt` for details. The book’s topographic patterns, materials and paper geometry are generated in the renderer. The background in the reading section uses the topography pattern by Steve Schoger from [Hero Patterns](https://heropatterns.com/) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Three.js and the Tabler icons use the MIT license. Manrope and Inter use the SIL Open Font License. See `licenses`. These notices are also embedded in the downloadable HTML.
+Portfolio copy, original references and concept images are drawn from the existing Beyond the Work project. The seven hero designs use Jon-Michael’s supplied likeness. The portraits, adventure scenes, destination artwork and chapter illustrations include AI-generated imagery. Dish examples and tasting notes are editorial drafts. The project illustrations do not depict actual client sites, products or patient information. The Earth textures were adapted from [Solar System Scope](https://www.solarsystemscope.com/textures/) via Three.js under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See `licenses/earth.txt` for details. The book’s topographic patterns, materials and paper geometry are generated in the renderer. The background in the reading section uses the topography pattern by Steve Schoger from [Hero Patterns](https://heropatterns.com/) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Three.js and the Tabler icons use the MIT license. Manrope and Inter use the SIL Open Font License. See `licenses`. These notices are also embedded in the downloadable HTML.

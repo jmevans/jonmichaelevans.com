@@ -4,6 +4,7 @@ import { launch, url } from './browser.mjs'
 const browser = await launch(),
   errors = []
 const site = JSON.parse(readFileSync('content/site.json'))
+const book = JSON.parse(readFileSync('content/book.json'))
 const activities = JSON.parse(readFileSync('content/activities.json'))
 const books = JSON.parse(readFileSync('content/books.json'))
 const work = JSON.parse(readFileSync('content/editorial.json')).chapters.work
@@ -43,6 +44,15 @@ async function at(p, id) {
   assert.equal(await p.locator('#navigation [aria-current]').count(), 1)
   assert.equal(await p.locator('#footer-chapters [aria-current]').getAttribute('data-to'), id)
   assert.equal(await p.locator('#companion').getAttribute('data-chapter'), id)
+  if (!await p.locator('body').evaluate(el => el.classList.contains('no-3d'))) {
+    const entry = book.chapters[id]
+    const page = site.pages.find(page => page.id === id)
+    const links = entry.actions ?? page.actions
+    assert.deepEqual(await p.locator('#targets .action').evaluateAll(nodes =>
+      nodes.map(node => ({ text: node.ariaLabel, to: node.dataset.to }))), links)
+    assert.equal(await p.locator('#targets .tile').count(), entry.rotation?.visible ?? entry.cards?.length ?? page.tiles.length)
+    assert.equal(await p.locator('a[href^="mailto:"]').count(), 0)
+  }
   assert.ok(await p.locator('#chapter-title').isVisible())
   assert.ok(await p.locator('#site-footer').isVisible())
   assert.equal(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), true)
@@ -79,7 +89,7 @@ try {
   await at(p, 'home')
   assert.ok(await p.evaluate(() => Math.abs(document.querySelector('#stage').getBoundingClientRect().bottom - innerHeight) < 2))
   assert.ok(await p.locator('#to-chapter').isVisible())
-  assert.equal(await p.locator('#targets button').count(), 6)
+  assert.equal(await p.locator('#targets button').count(), 5)
   await p.locator('#orbit').click()
   assert.equal(await p.locator('#orbit').getAttribute('aria-pressed'), 'true')
   const initialMode = await p.locator('html').getAttribute('data-theme')
@@ -122,9 +132,13 @@ try {
   await p.emulateMedia({ reducedMotion: 'reduce' })
   await p.locator('#targets [data-to="travel"]').click()
   await at(p, 'travel')
-  const gallery = p.locator('#targets button')
+  const gallery = p.locator('#targets .tile')
   const labels = () => gallery.evaluateAll((buttons) => buttons.map((button) => button.ariaLabel))
   const places = await p.locator('.travel-region li').allTextContents()
+  const startPlace = book.chapters.travel.rotation.start
+  const position = JSON.parse(readFileSync('content/travel.json')).regions.flatMap(r => r.places)
+    .findIndex(place => 'place-' + place.id === startPlace)
+  if (position > 0) places.push(...places.splice(0, position))
   const first = await labels()
   assert.deepEqual(first, places.slice(0, first.length))
   await p.mouse.move(0, 0)
@@ -161,7 +175,7 @@ try {
     await p.keyboard.press('Escape')
   }
   const menu = JSON.parse(readFileSync('content/eats.json')).groups.flatMap((g) => g.items)
-  const rotation = JSON.parse(readFileSync('content/book.json')).chapters.eats.rotation
+  const rotation = book.chapters.eats.rotation
   const start = rotation.start ? menu.findIndex(d => 'dish-' + d.id === rotation.start) : 0
   assert.ok(start >= 0)
   const cardAt = i => menu[(start + i) % menu.length]
@@ -181,10 +195,13 @@ try {
   await dishes.first().click()
   assert.equal(await p.locator('#article-title').textContent(), cardAt(visible).dish)
   await p.keyboard.press('Escape')
-  await p.locator('#targets [data-to="surprise"]').click()
+  await p.locator('#targets [data-to="menu-dessert"]').click()
+  assert.ok(await p.locator('#companion [data-menu="dessert"]:focus').count())
+  await p.locator('#companion .section-more[data-to="surprise"]').click()
   const surprise = await p.locator('#article-title').textContent()
   assert.ok(menu.some(({ dish }) => dish === surprise))
   await p.keyboard.press('Escape')
+  await p.locator('#back-top').click()
   await p.locator('#targets [data-to="eats"]').click()
   assert.ok(await p.locator('.chapter-section:focus').count())
   const entries = p.locator('.menu-item')
@@ -207,13 +224,13 @@ try {
   console.log('Eats rotation, menu, random pick and dish navigation passed')
   await p.locator('#dots [data-to="learnings"]').click()
   await at(p, 'learnings')
-  assert.deepEqual(await p.locator('#targets button').evaluateAll((buttons) => buttons.map((button) => button.ariaLabel)), ['Artificial Intelligence', 'Books', 'Videos'])
+  assert.deepEqual(await p.locator('#targets .tile').evaluateAll((buttons) => buttons.map((button) => button.ariaLabel)), ['Artificial Intelligence', 'Books', 'Videos'])
   for (const [id, title, hosts] of [
     ['ai-lab', /give an AI the menu/i, []],
     ['bookshelf', /my bookshelf/i, ['abseil.io', 'sre.google']],
     ['watchlist', /two talks/i, ['www.infoq.com', 'www.youtube.com']],
   ]) {
-    await p.locator('#targets [data-to="' + id + '"]').click()
+    await p.locator('#targets .tile[data-to="' + id + '"]').click()
     assert.match(await p.locator('#article-title').textContent(), title)
     if (id === 'bookshelf') {
       const finished = books.filter(book => book.rating)
@@ -383,7 +400,7 @@ try {
   const fallback = await setup({ viewport: { width: 320, height: 620 } }, '#work', true)
   await at(fallback, 'work')
   await fallback.locator('#read').click()
-  await fallback.locator('dialog .photos [data-to="work"]').click()
+  await fallback.getByRole('dialog').getByRole('link', { name: 'All Projects' }).click()
   assert.ok(await fallback.locator('.chapter-section:focus .project-row').count())
   for (const id of projects) {
     const project = site.pages.find((entry) => entry.id === id)
@@ -405,7 +422,7 @@ try {
   await at(fallback, 'learnings')
   assert.equal(await fallback.locator('.note-row').count(), site.pages.find(p => p.id === 'learnings').notes.length)
   await fallback.locator('#read').click()
-  await fallback.locator('dialog [data-to="bookshelf"]').click()
+  await fallback.locator('dialog .actions [data-to="bookshelf"]').click()
   await fallback.getByRole('searchbox').fill('Griffith')
   await fallback.locator('.book-list summary:visible').click()
   assert.match(await fallback.locator('.book-list details[open]').innerText(), /Mark Douglas/)

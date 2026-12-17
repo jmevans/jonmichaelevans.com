@@ -10,18 +10,13 @@ import {
   block,
   shade,
   gild,
-  cutoutPortrait,
-  cyclist,
   lettering,
   type Corner,
 } from './paper'
 import {
   fade,
   grain,
-  leather,
   paper,
-  themedPaper,
-  printPhoto,
   tilePrint,
   paintTile,
   actionPrint,
@@ -29,9 +24,7 @@ import {
 } from './prints'
 import { hinge, score } from './landscape'
 import { smooth } from './motion'
-import { createGlobe } from './globe'
-import { createSurfCutout } from './surf'
-import { createCutout, hasCutout } from './cutouts'
+import { scenery } from './hero/scenery'
 
 export type Hit = {
   key: string
@@ -41,6 +34,7 @@ export type Hit = {
   bounds: [number, number, number, number]
   lift: number
   kind: 'tile' | 'action'
+  image?: string
   update?: (tile: Tile) => void
 }
 type Fold = (t: number) => void
@@ -50,16 +44,14 @@ const trim = new T.MeshLambertMaterial({ color: '#f3c98f', side: T.DoubleSide })
 
 function card(parent: T.Group, t: Tile, i: number, n: number, folds: Fold[]) {
   const mid = i - (n - 1) * 0.5
-  const w = n === 4 ? 1.736 : 1.897,
-    h = 1.505,
-    u = 0.384
-  const x =
-    mid * (w + 0.157) +
-    (n === 4 ? Math.sign(mid) * 0.19 : 0) -
-    u * 0.5 -
-    (n === 2 ? 1.22 : n === 3 ? 0.61 : 0)
-  const base = score(parent, x, 2.32 - Math.abs(mid) * 0.146, w * 0.93)
-  base.rotation.y = -mid * 0.118
+  const w = n === 4 ? 1.69 : 1.965,
+    h = 1.365,
+    u = 0.37
+  const x = mid * (w + 0.245) - u * 0.5
+  const base = score(parent, x, 2.48 - Math.abs(mid) * 0.035, w * 0.93)
+  // The middle mount bridges the dip at the spine.
+  if (Math.abs(x) < 0.3) base.position.y = 0.579
+  base.rotation.y = -mid * 0.038
   const g = mount(base),
     pivot = mount(g)
   const half = w / 2
@@ -73,7 +65,7 @@ function card(parent: T.Group, t: Tile, i: number, n: number, folds: Fold[]) {
     quad(pivot, coords[0], coords[1], coords[2], coords[3], map)
   const edge = points(0, 0),
     back = points(0, -0.055)
-  face(edge, '#ffe3b9')
+  face(edge, '#ffe299')
   face(back, '#865939')
   const print = tilePrint(t)
   face(points(0.019, 0.003), print)
@@ -124,6 +116,7 @@ function card(parent: T.Group, t: Tile, i: number, n: number, folds: Fold[]) {
     bounds: [-half + 0.11, 0.035, half + u - 0.13, h],
     lift: 0,
     kind: 'tile',
+    image: t.image,
     update(tile) {
       dissolve ??= previousPrint()
       dissolve()
@@ -132,12 +125,13 @@ function card(parent: T.Group, t: Tile, i: number, n: number, folds: Fold[]) {
       print.needsUpdate = true
       hit.label = tile.label.replace(/\n/g, ' ')
       hit.to = tile.to
+      hit.image = tile.image
     },
   }
   folds.push((rise) => {
     const t = smooth(0.507 + i * 0.044, 0.87 + i * 0.042, rise)
     base.visible = t > 0
-    pivot.rotation.x = Math.PI / 2 - (Math.PI / 2 + 0.245) * t + hit.lift * 0.126
+    pivot.rotation.x = Math.PI / 2 - (Math.PI / 2 + 0.192) * t + hit.lift * 0.126
     g.position.y = 0.025 + 0.091 * hit.lift - 0.21 * (1 - smooth(0, 0.24, t))
     g.position.z = 0.054 * hit.lift
     brace.scale.y = Math.max(0.001, t)
@@ -155,8 +149,8 @@ function action(
   y: number,
 ) {
   const g = mount(parent, x, y, 0.23)
-  const w = 1.769,
-    h = 0.424
+  const w = 1.823,
+    h = 0.412
   block(
     g,
     0,
@@ -180,247 +174,111 @@ function action(
     kind: 'action',
   } as Hit
 }
-function easel(palette: BookPalette, parent: T.Group, w: number, h: number) {
-  const a = w / 2
-  const wood = leather(512, 512)
-  const surface = themedPaper(palette, 768, 400, (c, w, h, { book }) => {
-    c.fillStyle = fade(c, 0, 0, w, h, book.plaque)
-    c.fillRect(0, 0, w, h)
-    c.strokeStyle = '#b6905b'
-    c.lineWidth = 2
-    for (let m = 0; m < 3; m++) c.strokeRect(5 + 5 * m, 5 + 5 * m, w - 10 - 10 * m, h - 10 - 10 * m)
-    grain(c, 13)
-  })
-  const gap = 1.17
-  quad(parent, [-a + 0.118, gap, 0], [a - 0.118, gap, 0], [a, h, 0], [-a, h, 0], surface)
+
+// A double-sided paper sign with a raised frame and a pair of folding supports.
+function easel(palette: BookPalette, parent: T.Group, y: number, top: number, width: number) {
+  const bottom = y - 0.3
+  const edge = themedInk(palette, ({ book }) => book.plaque[0])
+  const face = themedInk(palette, ({ book }) => book.plaque[1])
   for (const side of [-1, 1]) {
-    const x = side * (a - 0.187)
-    quad(
-      parent,
-      [x - 0.107, 0, 0.011],
-      [x + 0.107, 0, 0.011],
-      [x + 0.134, gap, 0.011],
-      [x - 0.134, gap, 0.011],
-      surface,
-    )
-    const top: Corner = [x, 1.45, -0.079],
-      back: Corner = [x, 0, -0.69],
-      base: Corner = [x, 0, -0.047]
-    quad(parent, base, back, top, top, bronze)
+    const x = side * (width / 2 - 0.23)
+    block(parent, x, y / 2, -0.096, 0.155, y, 0.08, edge)
+    quad(parent, [x, 0, -0.12], [x, 0, -0.85], [x, y, -0.12], [x, y, -0.12], bronze)
   }
-  quad(
-    parent,
-    [-a + 0.118, gap, 0],
-    [-a, h, 0],
-    [-a - 0.25, h, -0.23],
-    [-a + 0.118, gap, -0.2],
-    wood,
-  )
-  quad(parent, [a - 0.118, gap, 0], [a, h, 0], [a + 0.25, h, -0.23], [a - 0.118, gap, -0.2], wood)
-  gild(parent, [a, h, 0.012], [-a, h, 0.012], 0.014)
+  block(parent, 0, (top + bottom) / 2, -0.046, width, top - bottom, 0.106, trim, 0.018)
+  block(parent, 0, (top + bottom) / 2, 0.01, width - 0.052, top - bottom - 0.05, 0.034, face)
 }
+
 export function createSpread(parent: T.Group, index: number, palette: BookPalette) {
-  const p = chapters[index],
-    home = p.id === 'home',
-    about = p.id === 'about'
-  const root = mount(parent)
+  const p = chapters[index]
+  const spread = mount(parent)
+  const root = mount(spread)
   const folds: Fold[] = [],
     hits: Hit[] = []
-  const main = hinge(
-    root,
-    home ? 0.182 : -1.38,
-    home ? 0.167 : -0.065,
-    home ? 0 : 0.041,
-    0.243,
-    0.758,
-    folds,
-    { lean: -0.086 },
-  )
-  const focus = hinge(
-    root,
-    home ? -3.521 : 3.29,
-    home ? 0.866 : 0.676,
-    home ? 0.187 : -0.193,
-    0.322,
-    0.817,
-    folds,
-    { lean: -0.076 },
-  )
-  const art = mount(focus)
-  art.scale.setScalar(home ? 0.884 : 0.901)
-  const globe = p.id === 'travel' ? createGlobe(art) : undefined
-  if (home || about) cutoutPortrait(art, about)
-  else if (globe) folds.push(globe.fold)
-  else if (p.id === 'activities') createSurfCutout(art)
-  else if (hasCutout(p.photo)) folds.push(createCutout(art, p.photo))
-  else {
-    const photo = paper(840, 1080, (c, w, h) => {
-      printPhoto(c, p.photo, 0, 0, w, h, p.id === 'contact' ? 0 : 0.5)
-      c.fillStyle = fade(c, 0, h * 0.63, 0, h, ['#05090c00', '#05080aee'])
-      c.fillRect(0, 0, w, h)
-      c.strokeStyle = '#ffe6be'
-      c.lineWidth = 6
-      c.strokeRect(3, 3, w - 6, h - 6)
-    })
-    block(art, 0, 2.21, 0, 3.28, 4.42, 0.095, bronze)
-    sheet(art, 0, 2.21, 0.051, 3.287, 4.42, photo)
-  }
-  for (const side of globe ? [] : [-1, 1]) {
-    const x = side * 0.81
-    const support = mount(focus, x, 0, -0.082)
-    // Keep the brace below the open space between the book and the brain.
-    const height = p.id === 'learnings' ? 0.65 : 1.32
-    const edge: Corner = [0, 0, -0.832],
-      bottom: Corner = [0, 0, 0],
-      high: Corner = [0, height, 0]
-    quad(support, bottom, edge, high, high, bronze)
-    quad(support, edge, [0.134, 0, -0.832], [0.134, height, 0], high, '#7d5436')
-    gild(support, high, edge, 0.009)
-    folds.push((r) => {
-      const t = smooth(0.553, 0.831, r)
-      support.scale.z = Math.max(0.002, t)
-      support.visible = t > 0.002
-    })
-  }
-  if (home) {
-    const rider = hinge(root, 3.759, 0.414, -0.254, 0.367, 0.851, folds, { lean: -0.035 })
-    const biker = mount(rider, 0, 0.331, 0)
-    biker.scale.setScalar(0.971)
-    cyclist(biker)
-    const mountainFoot = mount(rider, -0.626, 0.092, -0.089)
-    quad(
-      mountainFoot,
-      [-1.02, 0, 0.07],
-      [1.2, 0, 0.075],
-      [1.71, 0.65, -0.2],
-      [-1.02, 0.244, -0.067],
-      bronze,
-    )
-  }
-  for (const [x, z, w] of home
-    ? [
-        [-3.52, 0.866, 2.485],
-        [3.47, 0.414, 2.22],
-        [-1.626, 0.177, 0.336],
-        [1.991, 0.177, 0.336],
-      ]
-    : [
-        [3.29, 0.676, 2.66],
-        [-1.38, -0.065, 4.36],
-      ]) {
-    const base = score(root, x, z, w)
-    base.rotation.y = -x * 0.051
-    folds.push((value) => {
-      base.visible = value > 0.173
-    })
-  }
+  const { globe, compact } = scenery(spread, p, folds)
+  const main = hinge(root, 0, 0.62, 0, 0.29, 0.79, folds, { lean: -0.063, clearance: 0.298 })
   const lines = assets.titles[p.id]
-  const startX = home ? -2.254 : -2.884
-  const y = home ? 3.38 : 3.607
-  const step = home ? 0.515 : 0.496
-  const hasButtons = home || about || p.id === 'eats'
-  const actionsY = home ? 1.755 : p.id === 'eats' ? 1.53 : 1.605
-  const size = home ? 4.627 : 5.085
-  const offset = home ? 0 : -0.287
-  easel(
-    palette,
-    mount(main, home ? 0 : -0.354, 0.018, -0.083),
-    home ? 3.992 : 4.826,
-    home ? 3.001 : 3.269,
-  )
-  const letteringGroup = mount(main, 0, 0, 0)
+  const home = p.id === 'home'
+  const tall = lines.length === 3
+  const actionsY = home ? 1.91 : tall ? 1.397 : 1.675
+  const panelW = tall ? 4.07 : 4.32
+  const bottomLine = home ? 2.518 : tall ? 2.561 : 2.924
+  easel(palette, main, actionsY, bottomLine + 0.015, 3.995)
   const backing = themedInk(palette, ({ book }) => book.backing)
+  const foil = paper(120, 160, (c, w, h) => {
+    c.fillStyle = fade(c, w, 0, 0, h, ['#fadc7d', '#c49945', '#795523', '#d8a645'])
+    c.fillRect(0, 0, w, h)
+    grain(c)
+  })
+  const cap = tall ? 0.398 : 0.459
+  const maxWidth = home ? 4.60 : tall ? 3.65 : 4.24
+  const width = (w: number) => Math.min(maxWidth, w * cap)
+  const widest = Math.max(...lines.map(line => width(line.width)))
   lines.forEach((line, i) => {
-    const shadeIndex = i === lines.length - 1 ? 2 : i === 0 ? 0 : 1
-    const row = mount(letteringGroup, startX, y - i * step, 0)
-    const capH = home ? 0.405 : 0.416
-    const rowWidth = Math.min(size, line.width * capH)
-    const depth = 0.36
-    quad(
-      row,
-      [-0.013, -0.073, 0.057],
-      [rowWidth + 0.093, -0.073, 0.057],
-      [rowWidth + 0.136, capH + 0.026, 0.057],
-      [0.042, capH + 0.026, 0.057],
-      backing,
-    )
-    quad(
-      row,
-      [-0.013, -0.073, 0.057],
-      [0.042, capH + 0.026, 0.057],
-      [-0.338, capH - 0.064, -depth],
-      [-0.416, -0.173, -depth],
-      bronze,
-    )
-    quad(
-      row,
-      [-0.013, -0.073, 0.057],
-      [rowWidth + 0.093, -0.073, 0.057],
-      [rowWidth - 0.29, -0.173, -depth],
-      [-0.416, -0.173, -depth],
-      charcoal,
-    )
-    gild(row, [0.042, capH + 0.026, 0.057], [-0.338, capH - 0.064, -depth], 0.005)
-    shade(row, rowWidth * 0.45, 0.032, -0.039, rowWidth + 0.81, 0.948)
-    const type = lettering(palette, row, line, size, capH, shadeIndex)
-    type.position.z = 0.061
+    const variant = i === lines.length - 1 ? 2 : i === 0 ? 0 : 1
+    const y = bottomLine + (lines.length - 1 - i) * (cap + 0.103)
+    const row = mount(main, -widest / 2 + 0.13 + i * 0.049, y)
+    row.rotation.z = 0.026
+    const w = width(line.width)
+    const height = Math.min(cap, maxWidth / line.width)
+    const top = cap + 0.044
+    const low = -0.052
+    const left: Corner = [-0.075, low, 0]
+    const high: Corner = [0.028, top, 0]
+    const right: Corner = [w + 0.058, low, 0]
+    const flag: Corner = [-0.445, low, 0]
+    const tip: Corner = [-0.35, top, 0]
+    quad(row, left, right, [w + 0.156, top, 0], high, backing)
+    quad(row, flag, left, high, tip, foil)
+    const lower: Corner = [-0.459, low - 0.035, -0.087]
+    quad(row, lower, flag, tip, [-0.357, top - 0.035, -0.087], bronze)
+    quad(row, flag, lower, [w + 0.043, low - 0.035, -0.087], right, charcoal)
+    gild(row, tip, high, 0.006, '#ffde8b')
+    gild(row, left, flag, 0.006, '#ecbe60')
+    shade(row, w * 0.45, -0.065, -0.123, w + 0.83, 0.5, 0.59)
+    const type = lettering(palette, row, line, maxWidth, cap, variant)
+    type.position.z = 0.01
+    type.scale.y = cap / height
+    type.scale.z = 0.65
     folds.push((rise) => {
       const t = smooth(0.036 + i * 0.073, 0.726 + i * 0.082, rise)
       row.rotation.x = -0.306 * (1 - t)
-      row.position.z = 0.078 + (0.055 + i * 0.101) * t
+      row.position.z = 0.183 + (0.064 + i * 0.082) * t
     })
   })
   if (!home) {
-    const copy = p.lead || p.description
-    const textHeight = lines.length === 3 ? 1.075 : 1.11
-    const by = lines.length === 3 ? 1.97 : 2.387
-    block(
-      main,
-      -0.355,
-      by,
-      -0.034,
-      4.87,
-      textHeight,
-      0.16,
-      themedInk(palette, ({ book }) => book.paragraph),
-      0.025,
-    )
-    sheet(
-      main,
-      -0.355,
-      by,
-      0.053,
-      4.87,
-      textHeight,
-      ink(bioPrint(palette, p.eyebrow, copy), { transparent: true }),
-    )
+    const bottom = actionsY + 0.255
+    const height = bottomLine - 0.011 - bottom
+    const y = bottom + height / 2
+    block(main, 0, y, 0.069, panelW, height, 0.099, trim, 0.014)
+    block(main, 0, y, 0.12, panelW - 0.052, height - 0.057, 0.035,
+      themedInk(palette, ({ book }) => book.paragraph))
+    sheet(main, 0, y - 0.027, 0.144, panelW - 0.12, height - 0.159,
+      ink(bioPrint(palette, p.lead || p.description), { transparent: true }))
   }
-  if (hasButtons)
-    p.actions.slice(0, 2).forEach((link, i) => {
-      const hit = action(palette, main, link, i, offset + (i - 0.5) * 1.932, actionsY)
-      hits.push(hit)
-      folds.push(() => {
-        hit.root.position.z = 0.451 + 0.194 * hit.lift
-        hit.root.position.y = actionsY + 0.028 * hit.lift
-      })
+  const links = p.heroActions
+  links.forEach((link, i) => {
+    const x = (i - (links.length - 1) / 2) * 1.963
+    const hit = action(palette, main, link, i, x, actionsY)
+    hits.push(hit)
+    folds.push(() => {
+      hit.root.position.z = 0.168 + 0.124 * hit.lift
+      hit.root.position.y = actionsY + 0.028 * hit.lift
     })
-  // Reserve the right page for the sculpture and its foreground leaf.
-  const shift: Record<string, number> = {
-    activities: -1.08, travel: -0.36, learnings: -0.97, eats: -0.94, work: -1.06,
-  }
-  const cards = mount(root, shift[p.id] ?? 0)
-  if (p.id === 'work') cards.scale.x = 0.955
-  p.tiles.forEach((tile, i) => hits.push(card(cards, tile, i, p.tiles.length, folds)))
+  })
+  p.tiles.forEach((tile, i) => hits.push(card(root, tile, i, p.tiles.length, folds)))
   const gallery = p.rotation
   const tiles = hits.filter((hit) => hit.kind === 'tile')
   let nextRotation = 0
   let first = 0
   return {
-    root,
+    root: spread,
     hits,
-    fold(rise: number) {
-      root.visible = rise > 0.001
-      if (root.visible) for (const fn of folds) fn(rise)
+    fold(rise: number, small: boolean) {
+      spread.visible = rise > 0.001
+      root.visible = !small
+      compact(small)
+      if (spread.visible) for (const fn of folds) fn(rise)
     },
     tick(elapsed: number, hover: string) {
       if (!gallery) return false

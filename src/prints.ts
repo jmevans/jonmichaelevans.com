@@ -208,8 +208,8 @@ export function paintTile(c: Ctx, w: number, h: number, t: Tile) {
   c.save()
   c.transform(1, 0, 0.24, 1, -0.24 * h, 0)
   c.save()
-  c.translate(70, 425)
-  c.scale(4.43, 4.43)
+  c.translate(72, 405)
+  c.scale(4.1, 5.33)
   c.strokeStyle = 'white'
   c.lineWidth = 1.8
   c.lineJoin = c.lineCap = 'round'
@@ -222,7 +222,7 @@ export function paintTile(c: Ctx, w: number, h: number, t: Tile) {
       ? t.label.replace(' ', '\n').split('\n')
       : t.label.split('\n')
   lines.forEach((s, i) =>
-    stamp(c, s, 193, lines.length === 1 ? 499 : 460 + i * 70, 66, 'white', 388),
+    stamp(c, s, 186, lines.length === 1 ? 496 : 454 + i * 79, 76, 'white', 402),
   )
   c.restore()
   grain(c, 6)
@@ -252,23 +252,34 @@ export function actionPrint(palette: BookPalette, label: string, primary: boolea
     c.stroke()
   })
 }
-export function bioPrint(palette: BookPalette, eye: string, body: string) {
-  return themedPaper(palette, 1440, Math.round(1440 * 0.26), (c, w, _h, { book, ui }) => {
-    c.textAlign = 'left'
-    stamp(c, eye.toUpperCase().split('').join(' '), 30, 66, 38, ui.sky, w - 60)
-    c.font = '600 58px Manrope'
-    const lines: string[] = []
-    let line = ''
-    for (const word of body.split(' ')) {
-      if (c.measureText(line + ' ' + word).width > w - 60) {
-        lines.push(line)
-        line = ''
-      }
-      line += (line ? ' ' : '') + word
-    }
-    lines.push(line)
-    c.font = `600 ${Math.min(58, 215 / lines.length)}px Manrope`
+export function bioPrint(palette: BookPalette, body: string) {
+  return themedPaper(palette, 1440, 272, (c, w, h, { book }) => {
     c.fillStyle = book.body
-    lines.forEach((s, i) => c.fillText(s, 30, 155 + Math.min(72, 254 / lines.length) * i, w - 60))
+    c.textBaseline = 'middle'
+    c.textAlign = 'left'
+    c.letterSpacing = '-2px'
+    const max = w - 96
+    // Use sentence boundaries where they fit and otherwise wrap at whole words.
+    const twoLines = body.length < 96
+    for (let size = 74; size >= 36; size--) {
+      c.font = `700 ${size}px Manrope`
+      const lines: string[] = []
+      for (const sentence of body.split(/(?<=[.?!])\s+/)) {
+        let line = ''
+        for (const word of sentence.split(/\s+/)) {
+          if (line && c.measureText(line + ' ' + word).width > max) {
+            lines.push(line)
+            line = ''
+          }
+          line += (line ? ' ' : '') + word
+        }
+        lines.push(line)
+      }
+      const step = size * 1.155
+      if (size > 36 && ((twoLines && lines.length > 2) || step * lines.length > h - 15)) continue
+      const gap = Math.min(step, h / lines.length)
+      lines.forEach((s, i) => c.fillText(s, 48, h / 2 + 6 + (i - (lines.length - 1) / 2) * gap, max))
+      break
+    }
   })
 }

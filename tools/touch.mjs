@@ -35,6 +35,12 @@ try {
     )
   await wait('home')
   assert.ok(await page.locator('#stage canvas').isVisible())
+  assert.ok(await page.locator('#stage.compact #spread-title').isVisible())
+  assert.ok(await page.locator('#targets button').evaluateAll(buttons =>
+    buttons.length === 5 && buttons.every(button => {
+      const rect = button.getBoundingClientRect()
+      return rect.height >= 44 && rect.width >= 44 && rect.left >= 0 && rect.right <= innerWidth
+    })))
   if (process.env.BOOK_SHOTS)
     await page.screenshot({ path: process.env.BOOK_SHOTS + '/home.png', scale: 'css' })
   const initialMode = await page.locator('html').getAttribute('data-theme')
@@ -42,6 +48,7 @@ try {
   assert.notEqual(await page.locator('html').getAttribute('data-theme'), initialMode)
   await page.locator('#orbit').tap()
   assert.equal(await page.locator('#orbit').getAttribute('aria-pressed'), 'true')
+  assert.ok(await page.locator('#targets').evaluate(el => el.inert))
   await stroke(96, 192, 178, 57)
   await wait('home')
   await page.locator('#orbit').tap()
@@ -67,6 +74,21 @@ try {
   await page.locator('#close').tap()
   await page.locator('#back-top').tap()
   await page.waitForFunction(() => window.scrollY === 0)
+  await page.locator('#targets .action[data-to="about"]').tap()
+  await page.waitForSelector('dialog[open]')
+  await page.locator('#close').tap()
+  await page.locator('#targets .tile[data-to="activities"]').tap()
+  await wait('activities')
+  await page.setViewportSize({ width: 1080, height: 650 })
+  await page.waitForSelector('#stage:not(.compact) #targets .tile')
+  assert.equal(await page.locator('#targets img').count(), 0)
+  await page.setViewportSize({ width: 320, height: 640 })
+  await page.waitForSelector('#stage.compact #targets .tile img')
+  assert.equal(await page.locator('#targets img').count(), 3)
+  assert.ok(await page.locator('#targets .tile').evaluateAll(nodes =>
+    nodes.every(el => el.textContent === el.ariaLabel && el.querySelector('img').naturalWidth > 0)))
+  await page.locator('#targets .action[data-to="adventure-skate"]').tap()
+  await page.waitForSelector('dialog[open]')
   assert.deepEqual(errors, [])
   console.log('Touchscreen emulation passed for orbit, chapter gestures and the article reader')
 } finally {

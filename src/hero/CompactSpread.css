@@ -1,0 +1,153 @@
+#spread-title, #spread-lead { display: none; }
+
+/* The original book controls stay in tab order when the layout changes.
+   On narrow screens they sit in normal flow, below the animated scene. */
+#stage.compact {
+  --gutter: clamp(14px, 5vw, 36px);
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto auto 48px;
+  min-height: 486px;
+  justify-items: center;
+  grid-template-columns: 100%;
+  isolation: isolate;
+}
+.no-3d #stage.compact { display: none; }
+#stage.compact canvas {
+  position: relative;
+  grid-row: 2;
+  min-height: 0;
+  height: 100%;
+  mask-image: linear-gradient(transparent, black 5%, black 95%, transparent);
+}
+.compact #spread-title {
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  padding-block: clamp(10px, 3svh, 30px) 4px;
+  font: italic 900 clamp(24px, min(9.35vw, 4.75svh), 57px)/0.97 Inter, sans-serif;
+  letter-spacing: -0.055em;
+  text-transform: uppercase;
+  transform: rotate(-1.6deg);
+}
+#spread-title span { padding-inline: 0.11em; }
+#spread-title span:last-child {
+  background: var(--gradient);
+  color: transparent;
+  background-clip: text;
+}
+#spread-title span:last-child::after { content: ' /'; }
+.compact #spread-lead {
+  display: block;
+  text-wrap: balance;
+  padding-inline: var(--gutter);
+  max-width: 38em;
+  text-align: center;
+  font-size: clamp(14px, min(4vw, 1.96svh), 20px);
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  line-height: 1.34;
+  grid-row: 3;
+}
+#stage.compact #targets {
+  display: grid;
+  grid-row: 4;
+  position: relative;
+  width: min(100%, 740px);
+  height: auto;
+  grid-template-columns: repeat(calc(2 * var(--tile-count)), minmax(0, 1fr));
+  gap: clamp(12px, 2.7svh, 28px) 9px;
+  padding: clamp(12px, 2svh, 24px) var(--gutter) clamp(10px, 2svh, 24px);
+}
+#stage.compact #targets button {
+  position: relative;
+  grid-column: span var(--tile-count);
+  min-height: clamp(44px, 5.6svh, 58px);
+  padding-inline: 4px;
+  color: var(--text);
+  font-size: clamp(13px, 3.5vw, 18px);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  border: 1px solid var(--outline);
+  gap: 0.45em;
+}
+#stage.compact #targets .action:first-child {
+  color: var(--on-accent);
+  border-color: var(--sky);
+  background: var(--sky);
+}
+#stage.compact #targets .action:only-of-type,
+#stage.compact #targets .action:first-child:has(+ .tile) {
+  grid-column: 1 / -1;
+}
+#stage.compact #targets .tile {
+  grid-row: 2;
+  grid-column: span 2;
+  height: clamp(80px, min(14svh, 29vw), 160px);
+  justify-content: start;
+  align-items: end;
+  text-align: left;
+  padding: 0.6em;
+  border: 1.5px solid #dfb467;
+  border-radius: 2px;
+  transform: skew(-6deg);
+  clip-path: none;
+  overflow: hidden;
+  background: #0e1516;
+  color: white;
+  font-size: clamp(12px, 3.1vw, 17px);
+  line-height: 1.12;
+  box-shadow: 0 3px 7px #0208142e;
+}
+.compact #targets .tile img, .compact #targets .tile::after {
+  position: absolute;
+  inset: 0 -10%;
+  width: 120%;
+  height: 100%;
+  object-fit: cover;
+  transform: skew(6deg);
+}
+.compact #targets .tile::after {
+  content: '';
+  background: linear-gradient(transparent 12%, #06070948 40%, #030609fa 94%);
+}
+.compact #targets .tile span {
+  position: relative;
+  z-index: 1;
+  transform: skew(6deg);
+  overflow-wrap: anywhere;
+}
+#stage.compact #view-controls {
+  height: 48px;
+  border-top: 1px solid var(--stroke);
+  inset-inline: 0;
+  padding-inline: var(--gutter);
+}
+.compact :is(#gesture, #orbit, #to-chapter) {
+  white-space: nowrap;
+  gap: 5px;
+  font-size: 12px;
+}
+.compact #gesture svg { width: 19px; }
+.compact #deck { display: none; }
+#stage.compact #targets button > * { pointer-events: none; }
+#stage.compact #targets button:focus-visible {
+  outline: 3px solid var(--sky);
+  outline-offset: 3px;
+}
+#stage.compact.orbiting #targets, #stage.compact[aria-busy='true'] #targets {
+  visibility: visible;
+  opacity: 0.6;
+}
+@media (max-height: 720px) {
+  .compact #spread-title { padding-block: 10px 0; }
+  #stage.compact #targets { gap: 10px 6px; padding-block: 10px; }
+  #stage.compact #targets .tile { height: 74px; }
+}
+@media (max-width: 370px) {
+  .compact #to-chapter span { font-size: 0; }
+  #stage.compact #targets button { gap: 0.2em; font-size: 12px; }
+  #stage.compact #targets .tile { padding-inline: 0.4em; }
+}
+@media (forced-colors: active) {
+  #spread-title span:last-child { color: CanvasText; }
+}

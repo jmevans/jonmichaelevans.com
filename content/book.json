@@ -2,35 +2,76 @@
   "order": ["home", "work", "travel", "eats", "activities", "learnings", "contact"],
   "motion": { "openMs": 3870, "turnMs": 2280, "dragThreshold": 0.33, "parallax": 0.071 },
   "chapters": {
-    "work": {
+    "home": {
+      "portrait": "skydiver",
+      "subject": "biker",
       "cards": [
-        ["Public\nHealth", "registry", "capitol", "medical-cross"],
-        ["Medical\nImaging", "modulim", "optics", "cpu"],
-        ["Real\nEstate", "rpr", "office", "building"],
-        ["All\nProjects", "work", "laptop", "briefcase"]
+        ["Activities &\nAdventures", "activities", "activities/snow", "compass"],
+        ["Travel &\nExploration", "travel", "coast", "plane-tilt"],
+        ["Learnings &\nNotes", "learnings", "light", "bulb"]
       ]
     },
+    "work": {
+      "portrait": "suit",
+      "subject": "golden-gate",
+      "actions": [
+        { "text": "See My Work", "to": "resume" },
+        { "text": "All Projects", "to": "work" }
+      ],
+      "cards": [
+        ["Software\nProjects", "alphanuity", "laptop", "code"],
+        ["Public\nHealth", "registry", "capitol", "medical-cross"],
+        ["Medical\nImaging", "modulim", "optics", "cpu"]
+      ]
+    },
+    "travel": {
+      "portrait": "backpacker",
+      "subject": "globe",
+      "photo": "coast",
+      "actions": [
+        { "text": "Explore Places", "to": "travel" },
+        { "text": "Travel Stories", "to": "vietnam-team" }
+      ],
+      "rotation": { "visible": 3, "intervalMs": 4800, "icon": "plane-tilt", "start": "place-netherlands" }
+    },
+    "eats": {
+      "portrait": "coffee",
+      "subject": "pho",
+      "actions": [
+        { "text": "View Menu", "to": "eats" },
+        { "text": "Favorite Flavors", "to": "menu-dessert" }
+      ],
+      "rotation": { "visible": 3, "intervalMs": 4800, "icon": "cutlery", "start": "dish-mille-crepes" }
+    },
+    "activities": {
+      "portrait": "helmet",
+      "subject": "biker",
+      "rotation": { "visible": 3, "intervalMs": 6500, "icon": "compass", "start": "adventure-dive" }
+    },
     "learnings": {
+      "portrait": "reader",
+      "subject": "brain",
+      "actions": [
+        { "text": "Read Learnings", "to": "learnings" },
+        { "text": "Browse Books", "to": "bookshelf" }
+      ],
       "cards": [
         ["Artificial\nIntelligence", "ai-lab", "ai", "cpu"],
         ["Books", "bookshelf", "books", "book"],
         ["Videos", "watchlist", "projector", "video"]
       ]
     },
-    "travel": {
-      "photo": "coast",
-      "rotation": { "visible": 3, "intervalMs": 4800, "icon": "plane-tilt" }
-    },
-    "eats": {
-      "rotation": { "visible": 3, "intervalMs": 4800, "icon": "cutlery", "start": "dish-steaks" }
-    },
-    "activities": {
-      "rotation": { "visible": 3, "intervalMs": 6500, "icon": "compass", "start": "adventure-dive" }
-    },
     "contact": {
+      "portrait": "welcome",
+      "subject": "letter",
+      "actions": [
+        { "text": "Get in Touch", "to": "profile" },
+        { "text": "About Me", "to": "about" }
+      ],
       "cards": [
-        ["Connect on\nLinkedIn", "profile", "laptop", "arrow-up-right"],
-        ["Career\nPortfolio", "resume", "alpine", "briefcase"]
+        ["My Story", "journey", "coast", "book"],
+        ["LinkedIn", "profile", "travel/canada", "brand-linkedin"],
+        ["Résumé", "resume", "alpine", "file-text"]
       ]
     }
   }

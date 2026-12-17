@@ -133,7 +133,7 @@
         "duration": 0
       },
       "eyebrow": "Work / Project stories",
-      "heading": "From one\ndevice to a\nwhole state.",
+      "heading": "Work.\nProjects.\nImpact.",
       "photo": "bridge",
       "alt": "A miniature Golden Gate Bridge spans a circuit board.",
       "lead": "I’ve written Bluetooth controls for a diffuser and led 25 people building software for California’s public health system.",
@@ -563,10 +563,10 @@
         "duration": 0
       },
       "eyebrow": "Contact / Get in touch",
-      "heading": "Good things\nbegin with\na conversation.",
+      "heading": "Let’s\nconnect.",
       "photo": "portrait-street",
       "alt": "Jon walking outdoors in an olive jacket and sunglasses.",
-      "lead": "Tell me about the project you’re building, a place you’d revisit or a dish I should try.",
+      "lead": "Have a project, idea or question? I’d love to hear from you.",
       "actions": [
         {
           "text": "Connect on LinkedIn",
@@ -1505,7 +1505,7 @@
         "effect": "inherit",
         "duration": 0
       },
-      "heading": "The world\nis an open\nbook.",
+      "heading": "Travel.\nPlaces.\nPerspective.",
       "eyebrow": "Travel / Places visited",
       "wide": true,
       "blocks": [

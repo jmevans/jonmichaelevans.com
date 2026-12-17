@@ -4,6 +4,7 @@ import { byId, action } from './controls'
 import { updateCompanion } from './chapters/Chapter'
 import { mountFooter } from './footer/Footer'
 import { mountThemeSwitch } from './theme/ThemeSwitch'
+import { compact, setCompactCopy, labelButton } from './hero/CompactSpread'
 import { buildScene, type Scene } from './scene'
 import { clamp, idle, type Frame } from './motion'
 
@@ -45,6 +46,7 @@ function shiftView(side: number, up: number) {
 }
 function setOrbit(value: boolean) {
   orbiting = value
+  targets.inert = value || stage.getAttribute('aria-busy') === 'true'
   stage.classList.toggle('orbiting', value)
   orbit.setAttribute('aria-pressed', String(value))
   orbit.querySelector('span')!.textContent = value ? 'Reset view' : 'Orbit view'
@@ -103,7 +105,9 @@ function indicate(index: number) {
 }
 function busy(value: boolean) {
   stage.setAttribute('aria-busy', String(value))
-  targets.hidden = deck.hidden = value
+  deck.hidden = value
+  targets.inert = value || orbiting
+  targets.hidden = value && !compact.matches
   hover = ''
 }
 function change(index: number) {
@@ -113,11 +117,11 @@ function change(index: number) {
   document.title = p.title + ' · ' + author
   byId('live').textContent = `${p.label}, chapter ${index + 1} of ${count}. ${p.heading}`
   targets.replaceChildren()
+  setCompactCopy(p)
   for (const hit of scene?.hits(active) || []) {
     const btn = document.createElement('button')
     btn.className = hit.kind
-    btn.ariaLabel = hit.label
-    btn.dataset.to = hit.to
+    labelButton(btn, hit)
     btn.dataset.key = hit.key
     btn.onfocus = () => {
       hover = hit.key
@@ -144,9 +148,8 @@ function paint(elapsed: number) {
   if (!targets.hidden)
     scene.hits(active).forEach((hit, i) => {
       const button = targets.children[i] as HTMLElement
-      if (button.ariaLabel !== hit.label) button.ariaLabel = hit.label
-      if (button.dataset.to !== hit.to) button.dataset.to = hit.to
-      scene!.position(hit, button)
+      if (button.ariaLabel !== hit.label || button.dataset.to !== hit.to) labelButton(button, hit)
+      if (!compact.matches) scene!.position(hit, button)
     })
   return animating
 }
@@ -236,7 +239,7 @@ function go(to: string, origin: HTMLElement) {
   }
   const i = indexFor(to)
   if (i !== -1) {
-    if ((to === 'eats' || to === 'work') && i === active && (targets.contains(origin) || reading())) {
+    if (i === active && (targets.contains(origin) || reading())) {
       const section = companion.querySelector<HTMLElement>('.chapter-section')
       if (section) {
         if (reading()) dismiss()
@@ -248,7 +251,7 @@ function go(to: string, origin: HTMLElement) {
       companion.contains(origin) ||
       (reading() && stage.getBoundingClientRect().bottom <= byId('masthead').offsetHeight)
     if (reading()) dismiss()
-    if (below || (i === active && targets.contains(origin))) {
+    if (below) {
       changeInPlace(i)
       showContent()
     } else {
@@ -428,6 +431,14 @@ async function start() {
       refresh()
     })
     observer.observe(stage)
+    observer.observe(canvas)
+    compact.addEventListener('change', () => {
+      setCompactCopy(chapters[active])
+      targets.hidden = stage.getAttribute('aria-busy') === 'true' && !compact.matches
+      scene?.hits(active).forEach((hit, i) => labelButton(targets.children[i] as HTMLElement, hit))
+      scene?.resize()
+      refresh()
+    })
     const visibility = new IntersectionObserver(([entry]) => {
       onScreen = entry.isIntersecting
       if (onScreen) refresh()
