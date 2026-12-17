@@ -1,4 +1,5 @@
 import { activities, assets, chapters, editorial, indexFor, name, pages, type Link, type Page, type Tile } from './content'
+import { bookshelf } from './chapters/Books'
 import { dishDetail, menuList } from './chapters/Eats'
 import { adventureDetail, activityDirectory } from './chapters/Activities'
 import { resumeContent } from './chapters/Resume'
@@ -39,6 +40,10 @@ function populate(p: Page) {
     return
   }
   if (p.lead) article.append(el('p', p.lead, 'lead'))
+  if (p.id === 'bookshelf') {
+    article.append(bookshelf())
+    return
+  }
   if (p.text) article.append(el('p', p.text))
   for (const b of p.blocks || []) {
     if (b.type === 'photo' && b.image) {

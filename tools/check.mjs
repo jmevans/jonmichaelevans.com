@@ -5,6 +5,7 @@ const browser = await launch(),
   errors = []
 const site = JSON.parse(readFileSync('content/site.json'))
 const activities = JSON.parse(readFileSync('content/activities.json'))
+const books = JSON.parse(readFileSync('content/books.json'))
 const work = JSON.parse(readFileSync('content/editorial.json')).chapters.work
 const projects = work.sections
   .filter((section) => section.kind === 'projects')
@@ -209,17 +210,50 @@ try {
   assert.deepEqual(await p.locator('#targets button').evaluateAll((buttons) => buttons.map((button) => button.ariaLabel)), ['Artificial Intelligence', 'Books', 'Videos'])
   for (const [id, title, hosts] of [
     ['ai-lab', /give an AI the menu/i, []],
-    ['bookshelf', /two chapters/i, ['abseil.io', 'sre.google']],
+    ['bookshelf', /my bookshelf/i, ['abseil.io', 'sre.google']],
     ['watchlist', /two talks/i, ['www.infoq.com', 'www.youtube.com']],
   ]) {
     await p.locator('#targets [data-to="' + id + '"]').click()
     assert.match(await p.locator('#article-title').textContent(), title)
+    if (id === 'bookshelf') {
+      const finished = books.filter(book => book.rating)
+      assert.equal(await p.locator('.book-list li:visible').count(), finished.length)
+      assert.equal(await p.locator('.book-list .book-cover').count(), books.length)
+      assert.ok(await p.locator('.book-list .book-cover').first().evaluate(async (img) => (img.scrollIntoView(), img.loading === 'lazy' && (await img.decode(), img.naturalWidth > 10))))
+      const search = p.getByRole('searchbox')
+      await search.fill("can't hurt me")
+      await p.locator('.book-list summary:visible').press('Enter')
+      const open = p.locator('.book-list details[open]')
+      assert.match(await open.innerText(), /motivation/i)
+      await search.fill('coelho')
+      await p.locator('.book-list summary:visible').click()
+      const match = p.locator('.book-list li:visible')
+      assert.match(await match.innerText(), /Santiago/)
+      assert.equal(await match.locator('a[rel="noopener noreferrer"][target="_blank"]').getAttribute('href'), books.find(b => b.title === 'The Alchemist').source)
+      await p.getByRole('button', { name: 'Clear filters' }).click()
+      await p.getByLabel('My rating', { exact: true }).selectOption('3.5')
+      assert.match(await match.innerText(), /3\.5 \/ 5/)
+      await p.getByRole('button', { name: /^To read/ }).click()
+      assert.equal(await match.count(), books.length - finished.length)
+      assert.equal(await match.locator('summary, .book-rating').count(), 0)
+      await search.fill('Stephen Hawking')
+      assert.match(await match.innerText(), /A Brief History of Time/)
+      await p.getByLabel('Genre', { exact: true }).selectOption('Business')
+      assert.equal(await p.locator('.shelf-results [role="status"]').innerText(), 'No matching books')
+      await p.locator('dialog [data-to="engineering-chapters"]').click()
+      assert.match(await p.locator('#article-title').textContent(), /two chapters/i)
+    }
     const links = p.locator('dialog .resource-link[target="_blank"][rel="noopener noreferrer"]')
     assert.deepEqual(await links.evaluateAll((items) => items.map((a) => a.hostname)), hosts)
     await p.keyboard.press('Escape')
     await article(p, '.insight-card [data-to="' + id + '"]', title)
   }
   assert.equal(await p.locator('.insight-card').count(), 3)
+  const booksCard = p.locator('.insight-card:has([data-to="bookshelf"])')
+  assert.ok((await booksCard.locator('.insight-cover').count()) >= 3)
+  assert.match(await booksCard.locator('.insight-stat').innerText(), /\d+ read · \d+ to read/)
+  assert.match(await p.locator('.insight-card:has([data-to="watchlist"]) .insight-stat').innerText(), /\d+ talks/)
+  assert.ok(await booksCard.locator('.insight-cover').first().evaluate(async (img) => (img.scrollIntoView(), img.loading === 'lazy' && (await img.decode(), img.naturalWidth > 10))))
   await p.locator('#read').click()
   assert.equal(await p.locator('.reader-notes button').count(), site.pages.find(p => p.id === 'learnings').notes.length)
   await p.locator('.reader-notes [data-to="note-modernizing"]').click()
@@ -370,6 +404,13 @@ try {
   await fallback.locator('#footer-chapters [data-to="learnings"]').click()
   await at(fallback, 'learnings')
   assert.equal(await fallback.locator('.note-row').count(), site.pages.find(p => p.id === 'learnings').notes.length)
+  await fallback.locator('#read').click()
+  await fallback.locator('dialog [data-to="bookshelf"]').click()
+  await fallback.getByRole('searchbox').fill('Griffith')
+  await fallback.locator('.book-list summary:visible').click()
+  assert.match(await fallback.locator('.book-list details[open]').innerText(), /Mark Douglas/)
+  assert.ok(await fallback.locator('dialog').evaluate(el => el.scrollWidth <= el.clientWidth + 1))
+  await fallback.keyboard.press('Escape')
   await article(fallback, '.note-row[data-to="note-modernizing"]', /Modernizing/i)
   await fallback.locator('#navigation [data-to="travel"]').click()
   await at(fallback, 'travel')
@@ -405,7 +446,7 @@ try {
   await article(fallback, '.postcard [data-to="adventure-surf"]', /From HB to Fiji/i)
   await article(fallback, '.adventure-card[data-to="adventure-rapids"]', /Tutea Falls/i)
   console.log('Adventure stories, keyboard navigation, illustrations and postcard links passed')
-  assert.equal(await fallback.locator('.activity-card').count(), 3)
+  assert.deepEqual(await fallback.locator('.activity-card strong').allTextContents(), activities.items.map(item => item.title))
   await article(fallback, '.activity-card[data-to="activity-strength"]', /Strength training/i)
   await fallback.locator('#navigation [data-to="eats"]').click()
   await at(fallback, 'eats')

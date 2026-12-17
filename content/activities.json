@@ -1,5 +1,5 @@
 {
-  "intro": "Most weeks I’m closer to home. I lift four or five days, run three times and try to get out on a trail whenever I can.",
+  "intro": "Most weeks I’m closer to home. I lift four or five days and run three times. When I have a little more time, I head out for a hike or play a round of golf.",
   "items": [
     {
       "id": "strength",
@@ -27,6 +27,15 @@
       "image": "alpine",
       "icon": "heart",
       "detail": "I’m lucky to have so many trails close to home in Southern California. Hiking is also one of the easiest habits to take on a trip. We can put on a pair of shoes, pick a trail and see a whole different side of the place we’re visiting."
+    },
+    {
+      "id": "golf",
+      "title": "Golfing",
+      "short": "A free afternoon in Southern California is a pretty good excuse to play a round of golf.",
+      "body": "From the fairway, I’d be thrilled to land the ball three feet from the hole.",
+      "image": "golf",
+      "icon": "golf",
+      "detail": "Funny how much longer those three feet look once I’m standing over the putt."
     }
   ],
   "adventures": [
@@ -64,7 +73,7 @@
       "id": "snow",
       "card": "Snowboarding",
       "activity": "Skiing & snowboarding",
-      "title": "Soft as butter",
+      "title": "Floating on pow",
       "short": "I grew up skiing Big Bear and Mammoth. As an adult I traded my skis for a snowboard.",
       "image": "activities/snow",
       "places": [
@@ -72,7 +81,7 @@
       ],
       "paragraphs": [
         "I learned to ski growing up in Southern California. For me, a trip to the snow meant Big Bear or Mammoth. By the time I was an adult I’d switched to a snowboard.",
-        "Then I got to ride in Utah. The best way I can describe that soft snow is butter.",
+        "Then I got to ride in Utah. The powder was so light and fluffy I felt like I was floating through every turn.",
         "I’ve taken a snowboard to Whistler, the mountains around Banff and Jackson Hole, too. If you ask me about Banff, I’ll probably start talking about the view before I get to the snow."
       ]
     },

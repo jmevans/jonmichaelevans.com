@@ -122,6 +122,7 @@ export type Lettering = { width: number; shapes: [number, number][][][] }
 declare const BOOK_ASSETS: {
   resumePdf: string
   images: Record<string, string>
+  covers: Record<string, string>
   icons: Record<string, string[]>
   titles: Record<string, Lettering[]>
 }

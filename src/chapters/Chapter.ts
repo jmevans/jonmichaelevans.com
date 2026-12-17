@@ -1,3 +1,4 @@
+import books from '../../content/books.json'
 import { assets, chapters, editorial, pages, two, type Chapter, type Insight, type Link } from '../content'
 import { action, byId, el, icon } from '../controls'
 import { eatsIndex } from './Eats'
@@ -120,16 +121,44 @@ function story(id: string) {
   return strip
 }
 
+const readBooks = books.filter((b) => b.rating)
+
+function insightStat(to?: string) {
+  if (to === 'bookshelf') return `${readBooks.length} read · ${books.length - readBooks.length} to read`
+  if (to === 'ai-lab' || to === 'watchlist') {
+    const steps = pages[to].blocks!.filter((b) => b.type === 'h2').length
+    return to === 'watchlist' ? `${steps} talks` : `A ${steps}-step experiment`
+  }
+}
+
+function bookCovers() {
+  const strip = el('div', '', 'insight-covers')
+  for (const book of [...readBooks].sort((a, z) => z.rating! - a.rating!).slice(0, 5)) {
+    const img = el('img', '', 'insight-cover')
+    img.src = assets.covers[book.cover]
+    img.alt = ''
+    img.loading = 'lazy'
+    img.decoding = 'async'
+    strip.append(img)
+  }
+  return strip
+}
+
 function insights(cards: Insight[]) {
   const list = el('div', '', 'chapter-insights')
   for (const [index, card] of cards.entries()) {
     const item = el('article', '', 'insight-card')
     item.append(el('span', two(index + 1), 'entry-category'), el('h3', card.title), el('p', card.text))
+    const foot = el('div', '', 'insight-foot')
+    if (card.action?.to === 'bookshelf') foot.append(bookCovers())
+    const stat = insightStat(card.action?.to)
+    if (stat) foot.append(el('span', stat, 'insight-stat'))
     if (card.action) {
       const link = action(card.action.to, card.action.text, 'section-more')
       link.append(icon('arrow-right'))
-      item.append(link)
+      foot.append(link)
     }
+    item.append(foot)
     list.append(item)
   }
   return list

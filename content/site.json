@@ -150,7 +150,7 @@
       "label": "Learnings",
       "path": "/learnings",
       "title": "Learnings",
-      "description": "Notes on testing AI-generated code, automating everyday tasks and learning from the way other people build products.",
+      "description": "My bookshelf, personal ratings, engineering notes and experiments with AI.",
       "visibility": "unlisted",
       "aliases": [
         "ideas",
@@ -164,7 +164,7 @@
       "heading": "Ideas worth\nexploring.",
       "photo": "brain",
       "alt": "A glass brain with gold filaments rises from an open book.",
-      "lead": "How much AI-generated code survives review? When should automation stop? Notes from projects and products I’m curious about.",
+      "lead": "What makes a book worth a second read? How much AI-generated code survives review? A few things I’m learning on and off the job.",
       "notes": [
         {
           "title": "How much AI-generated code survives review?",
@@ -394,7 +394,7 @@
           "actions": [
             {
               "text": "Read about incident roles",
-              "to": "bookshelf"
+              "to": "engineering-chapters"
             },
             {
               "text": "The registry project",
@@ -642,7 +642,7 @@
         },
         {
           "type": "text",
-          "text": "Outside work I lift, run and walk. I’ve visited 41 places beyond the United States. Give me a free afternoon somewhere new and a good suggestion for where to eat, and I’m happy."
+          "text": "Outside work I lift, run, walk and play golf. I’ve visited 41 places beyond the United States. Give me a free afternoon somewhere new and a good suggestion for where to eat, and I’m happy."
         }
       ],
       "actions": [
@@ -1440,7 +1440,7 @@
       "label": "My training week",
       "path": "/activities/my-week",
       "title": "Health & performance",
-      "description": "How I fit lifting, running and walking into a week.",
+      "description": "A week of lifting, running and walking, with room for a round of golf.",
       "visibility": "unlisted",
       "aliases": [],
       "motion": {
@@ -1474,7 +1474,7 @@
         },
         {
           "type": "text",
-          "text": "How do I make room for all the things I enjoy doing and still leave enough time to recover? I’m more interested in finding a week I can repeat than filling every square on the calendar."
+          "text": "How do I leave room for a hike or a round of golf and still give myself time to recover? I’m more interested in finding a week I can repeat than filling every square on the calendar."
         }
       ],
       "actions": [
@@ -1485,6 +1485,10 @@
         {
           "text": "Hiking & walking",
           "to": "activity-outdoors"
+        },
+        {
+          "text": "Golfing",
+          "to": "activity-golf"
         }
       ]
     },
@@ -1562,7 +1566,7 @@
         },
         {
           "type": "text",
-          "text": "LinkedIn, book chapters and talks open on other sites in a new tab. Their privacy practices apply when you visit. The book does not load those sites while you browse here."
+          "text": "LinkedIn, book sources, chapters and talks open on other sites in a new tab. Their privacy practices apply when you visit. The book does not load those sites while you browse here."
         }
       ],
       "actions": [
@@ -1942,6 +1946,25 @@
       "layout": "article",
       "label": "Books",
       "path": "/learnings/bookshelf",
+      "title": "My bookshelf",
+      "description": "Books I’ve finished, my ratings and notes, and what’s still on my reading list.",
+      "visibility": "unlisted",
+      "aliases": [],
+      "motion": {
+        "effect": "inherit",
+        "duration": 0
+      },
+      "parent": "learnings",
+      "heading": "My bookshelf",
+      "eyebrow": "Learnings / Books",
+      "lead": "The ratings are mine, out of five. Open a title for my notes. Where they were short or missing, I’ve added an AI-assisted summary with a source.",
+      "actions": []
+    },
+    {
+      "id": "engineering-chapters",
+      "layout": "article",
+      "label": "Engineering chapters",
+      "path": "/learnings/engineering-chapters",
       "title": "Two chapters to start with",
       "description": "One chapter for a quiet afternoon reviewing a change. One for the afternoon when the phones won’t stop ringing.",
       "visibility": "unlisted",
@@ -1997,6 +2020,10 @@
         {
           "text": "Who calls the provider?",
           "to": "note-incident"
+        },
+        {
+          "text": "My bookshelf",
+          "to": "bookshelf"
         },
         {
           "text": "Two talks",
@@ -2067,7 +2094,7 @@
         },
         {
           "text": "Two book chapters",
-          "to": "bookshelf"
+          "to": "engineering-chapters"
         }
       ]
     }

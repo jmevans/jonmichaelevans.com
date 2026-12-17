@@ -172,9 +172,9 @@
             },
             {
               "title": "Books",
-              "text": "I’m interested in the ideas that stick around long after the last chapter, especially the ones that change how I approach a problem.",
+              "text": "I’ve read The Rookie’s Guide to Options twice. I kept waiting for The Psychopath Test to get good. Here’s what I’ve read, how I rated it and what’s still on my list.",
               "action": {
-                "text": "Open the reading list",
+                "text": "Browse my bookshelf",
                 "to": "bookshelf"
               }
             },

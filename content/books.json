@@ -1,0 +1,1530 @@
+[
+  {
+    "title": "Can’t Hurt Me",
+    "author": "David Goggins",
+    "cover": "cover-cant-hurt-me",
+    "genres": ["Personal growth", "Biography"],
+    "rating": 5,
+    "note": "Great book for motivation.",
+    "summary": "Goggins traces his path from a difficult childhood to endurance racing and pairs the stories with challenges that ask readers to reconsider where their limits are.",
+    "source": "https://davidgoggins.com/book/"
+  },
+  {
+    "title": "How to Win Friends and Influence People",
+    "author": "Dale Carnegie",
+    "cover": "cover-how-to-win-friends-and-influence-people",
+    "genres": ["Personal growth", "Business", "Relationships"],
+    "rating": 5,
+    "note": "This one’s worth reading a couple of times. Carnegie’s advice about how to treat people holds up just as well outside the office as it does in business."
+  },
+  {
+    "title": "The Alchemist",
+    "author": "Paulo Coelho",
+    "cover": "cover-the-alchemist",
+    "genres": ["Personal growth", "Philosophy", "Fiction"],
+    "rating": 5,
+    "summary": "Santiago, a shepherd in Spain, sets out for Egypt after dreaming of buried treasure. Along the way he keeps finding good reasons to settle for the life already in front of him. That’s the beauty of this little fable. It makes the cost of following a dream feel as real as the pull of the dream itself.",
+    "source": "https://www.harpercollins.com/products/the-alchemist-paulo-coelho"
+  },
+  {
+    "title": "The Intelligent Investor",
+    "author": "Benjamin Graham",
+    "cover": "cover-the-intelligent-investor",
+    "genres": ["Money & investing"],
+    "rating": 5,
+    "note": "If you want to understand a company’s financials, I’d start here. Graham gives you a way to look at the business behind a stock. That comes in handy in a business conversation even when you have no intention of buying a share."
+  },
+  {
+    "title": "The Laws of Human Nature",
+    "author": "Robert Greene",
+    "cover": "cover-the-laws-of-human-nature",
+    "genres": ["Personal growth", "Business", "Psychology", "Relationships"],
+    "rating": 5,
+    "note": "One of my top picks for understanding the people you deal with.",
+    "summary": "Greene uses historical portraits to explore why people act against their own interests, how status shapes behavior and why it’s so easy to miss those patterns in ourselves.",
+    "source": "https://www.penguinrandomhouse.com/books/317474/the-laws-of-human-nature-by-robert-greene/"
+  },
+  {
+    "title": "The Rookie’s Guide to Options",
+    "author": "Mark D. Wolfinger",
+    "cover": "cover-the-rookies-guide-to-options",
+    "genres": ["Money & investing"],
+    "rating": 5,
+    "note": "I read this years ago and recently picked it up again. Along with The Intelligent Investor, it’s one of the few books I recommend to people who want to take a more active role in managing their retirement accounts.\n\nIt kills me to hear people talk about buying and selling stocks without giving much thought to a crash. A big loss can take years to recover from. What I like about Wolfinger is the way he gets you thinking about risk and what it costs to protect a position before the market turns."
+  },
+  {
+    "title": "Trading in the Zone: Master the Market with Confidence, Discipline, and a Winning Attitude",
+    "author": "Mark Douglas",
+    "cover": "cover-trading-in-the-zone-master-the-market-with-confi",
+    "genres": ["Money & investing", "Psychology"],
+    "narrator": "Kaleo Griffith",
+    "rating": 5,
+    "summary": "A good trade can lose money. A terrible one can pay off. Douglas explains why judging a decision by the last result makes it so hard to trade consistently. His distinction between having an edge over many trades and knowing what happens next makes this a standout book on risk and discipline.",
+    "source": "https://www.penguinrandomhouse.com/books/350665/trading-in-the-zone-by-mark-douglas/"
+  },
+  {
+    "title": "Unshakeable",
+    "author": "Tony Robbins with Peter Mallouk",
+    "cover": "cover-unshakeable",
+    "genres": ["Money & investing"],
+    "rating": 5,
+    "note": "A great place to start with the fundamentals of getting your finances and retirement plan on firmer ground."
+  },
+  {
+    "title": "Zero to One",
+    "author": "Peter Thiel with Blake Masters",
+    "cover": "cover-zero-to-one",
+    "genres": ["Business"],
+    "rating": 5,
+    "note": "Fantastic book for anyone starting a company. What could you build that nobody else is doing? That question alone is worth the read. There’s enough here that I’d go back through it a second time."
+  },
+  {
+    "title": "12 Rules for Life",
+    "author": "Jordan B. Peterson",
+    "cover": "cover-12-rules-for-life",
+    "genres": ["Personal growth"],
+    "rating": 4,
+    "note": "The rule I keep coming back to is to compare yourself with who you were yesterday. I’m more interested in how much I’ve grown than in how much I’ve acquired. That takes discipline, taking responsibility for myself and spending time with people who want the best for me.\n\nThere’s a lot here about how you treat other people, too. Practice what you preach. Get your own house in order before criticizing someone else’s. Tell the truth, be precise and listen as if the other person knows something you don’t. If I’m doing all the talking, I’m probably not learning much.\n\nTwo more rules worth keeping: leave kids alone when they’re skateboarding and stop to pet a cat. What’s the point of working toward the big things if you can’t enjoy the little ones?"
+  },
+  {
+    "title": "Astrophysics for People in a Hurry",
+    "author": "Neil deGrasse Tyson",
+    "cover": "cover-astrophysics-for-people-in-a-hurry",
+    "genres": ["Science"],
+    "rating": 4,
+    "note": "A good change of pace from what I usually read. Neil deGrasse Tyson, the myth, the legend, manages to explain astrophysics to a layman like me. Go with the audiobook. He narrates it himself."
+  },
+  {
+    "title": "Atomic Habits",
+    "author": "James Clear",
+    "cover": "cover-atomic-habits",
+    "genres": ["Personal growth"],
+    "rating": 4,
+    "note": "A goal gives you a moment to celebrate. A system is what you have to live with every day, so you’d better find some joy in it.\n\nI like Clear’s distinction between “I’m not drinking right now” and “I’m not a drinker.” Decide who you want to be, then give yourself a little more evidence that you’re that person each time you act on it."
+  },
+  {
+    "title": "Beyond Order",
+    "author": "Jordan B. Peterson",
+    "cover": "cover-beyond-order",
+    "genres": ["Personal growth", "Psychology", "Philosophy"],
+    "rating": 4,
+    "summary": "After arguing for more structure in 12 Rules for Life, Peterson looks at what happens when structure becomes a cage. His strongest case is for facing a problem you’ve learned to live with rather than building more rules around it. It’s a useful counterweight to the first book.",
+    "source": "https://www.penguinrandomhouse.com/books/610916/beyond-order-by-jordan-b-peterson/"
+  },
+  {
+    "title": "Buy Then Build",
+    "author": "Walker Deibel",
+    "cover": "cover-buy-then-build",
+    "genres": ["Business", "Money & investing"],
+    "rating": 4,
+    "note": "A great way to rethink starting a company. Buy a business that already has customers and income, then improve it. That can give you quite a head start over building from scratch."
+  },
+  {
+    "title": "Crossing the Chasm",
+    "author": "Geoffrey A. Moore",
+    "cover": "cover-crossing-the-chasm",
+    "genres": ["Business"],
+    "rating": 4,
+    "note": "I’d recommend this to anyone trying to get a startup past its first enthusiastic customers. There’s a big difference between getting early adopters excited and becoming the company the rest of the market trusts."
+  },
+  {
+    "title": "Discipline Equals Freedom",
+    "author": "Jocko Willink",
+    "cover": "cover-discipline-equals-freedom",
+    "genres": ["Personal growth"],
+    "rating": 4,
+    "note": "If your reading has hit a snag, pick this up for a quick win. It’s short, direct and a good reminder to quit making excuses and get moving."
+  },
+  {
+    "title": "Essentialism: The Disciplined Pursuit of Less",
+    "author": "Greg McKeown",
+    "cover": "cover-essentialism-the-disciplined-pursuit-of-less",
+    "genres": ["Personal growth", "Business"],
+    "rating": 4,
+    "note": "It’s easy to spot the stuff piling up around the house. It’s harder to see the same thing happening to your calendar. Every time I say yes to something unimportant, I’ve given away time I could have spent on something that matters."
+  },
+  {
+    "title": "Fooled by Randomness",
+    "author": "Nassim Nicholas Taleb",
+    "cover": "cover-fooled-by-randomness",
+    "genres": ["Personal growth", "Money & investing", "Psychology", "Philosophy"],
+    "rating": 4,
+    "summary": "A profitable trade can hide a bad decision. Taleb asks readers to picture all the other ways that trade could have ended, including the ones that would have wiped the trader out. It’s a sharp way to question a winning record before mistaking it for skill.",
+    "source": "https://www.penguinrandomhouse.com/books/176225/fooled-by-randomness-by-nassim-nicholas-taleb/"
+  },
+  {
+    "title": "How to Change Your Mind",
+    "author": "Michael Pollan",
+    "cover": "cover-how-to-change-your-mind",
+    "genres": ["Psychology", "Health", "Science"],
+    "rating": 4,
+    "note": "It’s interesting to see older ideas about psychedelics resurface in modern research. The examples that caught my attention were the studies pairing them with therapy and the questions researchers are asking about depression and anxiety."
+  },
+  {
+    "title": "Ikigai",
+    "author": "Héctor García and Francesc Miralles",
+    "cover": "cover-ikigai",
+    "genres": ["Personal growth", "Philosophy"],
+    "rating": 4,
+    "note": "I liked the connection between finding purpose and finding joy in everyday life.",
+    "summary": "García and Miralles visit a community in Okinawa to explore the ties between a sense of purpose, everyday routines and staying connected to other people.",
+    "source": "https://www.penguinrandomhouse.com/books/549469/ikigai-by-hector-garcia-and-francesc-miralles/"
+  },
+  {
+    "title": "Never Split the Difference",
+    "author": "Chris Voss with Tahl Raz",
+    "cover": "cover-never-split-the-difference",
+    "genres": ["Personal growth", "Business", "Sales & marketing", "Relationships"],
+    "rating": 4,
+    "note": "A great book on negotiation.",
+    "summary": "Former FBI negotiator Chris Voss shows how naming someone’s concern and asking a well-timed “how” question can bring information to the surface that a compromise would miss.",
+    "source": "https://www.harpercollins.com/products/never-split-the-difference-chris-vosstahl-raz"
+  },
+  {
+    "title": "Principles: Life and Work",
+    "author": "Ray Dalio",
+    "cover": "cover-principles-life-and-work",
+    "genres": ["Personal growth", "Business", "Money & investing", "Leadership"],
+    "rating": 4,
+    "note": "Write down the principles you want to live by and the ones you want your business to run on. Then go back and change them as you learn. Dalio gives you plenty to borrow for both."
+  },
+  {
+    "title": "Rich Dad Poor Dad",
+    "author": "Robert T. Kiyosaki",
+    "cover": "cover-rich-dad-poor-dad",
+    "genres": ["Money & investing"],
+    "rating": 4,
+    "note": "The distinction between being broke and thinking poor stuck with me. One describes a moment in time. The other can shape every decision you make.\n\nKiyosaki’s priorities are pretty clear: build up things that generate income before buying the luxuries. I also liked the idea of taking a job for what it could teach you. What would I learn from a year in sales or marketing?"
+  },
+  {
+    "title": "The 10X Rule",
+    "author": "Grant Cardone",
+    "cover": "cover-the-10x-rule",
+    "genres": ["Business", "Sales & marketing"],
+    "rating": 4,
+    "note": "Obscurity is a real problem when you’re trying to grow a business. You can spend all day making existing customers happy and still have no idea how the next one will find you. Cardone’s answer is to think much bigger about the work it takes to get noticed."
+  },
+  {
+    "title": "The Art of War",
+    "author": "Sun Tzu",
+    "cover": "cover-the-art-of-war",
+    "genres": ["Leadership", "History & politics", "Philosophy"],
+    "rating": 4,
+    "summary": "Sun Tzu’s most interesting question is whether a contest needs to happen at all. Timing, preparation and a clear view of the situation matter long before a decision becomes urgent. The short passages reward a second read, especially with a difficult decision in mind.",
+    "source": "https://www.penguinrandomhouse.com/books/643605/the-art-of-war-by-sun-tzu/"
+  },
+  {
+    "title": "The Awakened Ape",
+    "author": "Jevan Pradas",
+    "cover": "cover-the-awakened-ape",
+    "genres": ["Personal growth", "Health"],
+    "rating": 4,
+    "note": "Pradas compares the daily lives of hunter-gatherer communities with the way most of us live now. It made me think about how much effort it takes to make room for movement and play in a modern day. Also, a pretty good reminder to sit still and meditate."
+  },
+  {
+    "title": "The Go-Giver",
+    "author": "Bob Burg and John David Mann",
+    "cover": "cover-the-go-giver",
+    "genres": ["Business", "Sales & marketing"],
+    "rating": 4,
+    "note": "Survive, save, serve. It’s easy to spend most of your time on the first two. I like the idea of putting more of that energy into making someone else’s life better. Even if it takes a long time for anything to come back your way, that’s a pretty fulfilling way to spend it."
+  },
+  {
+    "title": "The Longevity Code",
+    "author": "Kris Verburgh",
+    "cover": "cover-the-longevity-code",
+    "genres": ["Personal growth", "Health", "Science"],
+    "rating": 4,
+    "note": "What can we do about the changes we usually chalk up to getting older? I enjoyed Verburgh’s look at the science of aging and the questions it raises about how we eat and live."
+  },
+  {
+    "title": "The Power of Habit",
+    "author": "Charles Duhigg",
+    "cover": "cover-the-power-of-habit",
+    "genres": ["Personal growth", "Psychology"],
+    "rating": 4,
+    "note": "When a habit kicks in, I want to know where I am, what time it is, how I’m feeling, who’s around and what happened just before the urge hit. That’s a much better starting point than telling myself to quit.\n\nDuhigg breaks a habit into a cue, a routine and a reward. Keep the cue and reward and try a different routine. It helps to believe the change is possible and to have people around you who believe it too."
+  },
+  {
+    "title": "The Return of Depression Economics and the Crisis of 2008",
+    "author": "Paul Krugman",
+    "cover": "cover-the-return-of-depression-economics-and-the-crisi",
+    "genres": ["Money & investing", "History & politics"],
+    "rating": 4,
+    "note": "Moral hazard is what stuck with me. How big a bet would you make if you got to keep the winnings and someone else had to cover the loss? Krugman walks through financial crises around the world that put that question in perspective."
+  },
+  {
+    "title": "The Richest Man in Babylon",
+    "author": "George S. Clason",
+    "cover": "cover-the-richest-man-in-babylon",
+    "genres": ["Business", "Money & investing"],
+    "rating": 4,
+    "note": "A quick read that gets a lot across in a few stories. Pay yourself first, live below your means and put your money to work. Learn enough to understand the risks you take, especially when debt is involved."
+  },
+  {
+    "title": "The Subtle Art of Not Giving a F*ck",
+    "author": "Mark Manson",
+    "cover": "cover-the-subtle-art-of-not-giving-a-f-ck",
+    "genres": ["Personal growth"],
+    "rating": 4,
+    "note": "I had fun reading this one. It’s easy to spend a ridiculous amount of time worrying about what everyone else is doing or what they think of you. Social media certainly doesn’t help.\n\nThe question I’d rather ask is whether I’m happy with my own life and what I’m doing with it. If the answer is no, what am I going to change?"
+  },
+  {
+    "title": "The Way of the Wolf",
+    "author": "Jordan Belfort",
+    "cover": "cover-the-way-of-the-wolf",
+    "genres": ["Personal growth", "Sales & marketing"],
+    "rating": 4,
+    "summary": "Belfort breaks a sales conversation into parts you can practice, from the tone of the opening to the way you handle a buyer’s hesitation. The strongest idea in his Straight Line approach is to work out where confidence is missing: in the product, the company or the person selling it.",
+    "source": "https://www.simonandschuster.com/books/Way-of-the-Wolf/Jordan-Belfort/9781501164309"
+  },
+  {
+    "title": "Think Again: The Power of Knowing What You Don’t Know",
+    "author": "Adam Grant",
+    "cover": "cover-think-again-the-power-of-knowing-what-you-dont-k",
+    "genres": ["Business", "Psychology"],
+    "rating": 4,
+    "summary": "Grant asks what would happen if we treated an opinion like a scientist treats a hypothesis. A disagreement becomes a chance to find the weak spot in an idea. One particularly good test is to name the evidence that would change your mind before the argument starts.",
+    "source": "https://www.penguinrandomhouse.com/books/607660/think-again-by-adam-grant/"
+  },
+  {
+    "title": "Think and Grow Rich",
+    "author": "Napoleon Hill",
+    "cover": "cover-think-and-grow-rich",
+    "genres": ["Business", "Money & investing"],
+    "rating": 4,
+    "summary": "Hill draws on stories of entrepreneurs and inventors to connect a definite goal with planning, persistence and the people you learn from. The practical challenge holds up: put the goal on paper, decide what you’ll give in return and start before the plan is perfect.",
+    "source": "https://www.penguinrandomhouse.com/books/297065/think-and-grow-rich-by-napoleon-hill/"
+  },
+  {
+    "title": "Thinking in Bets: Making Smarter Decisions When You Don’t Have All the Facts",
+    "author": "Annie Duke",
+    "cover": "cover-thinking-in-bets-making-smarter-decisions-when-y",
+    "genres": ["Personal growth", "Business", "Psychology"],
+    "rating": 4,
+    "note": "A poker player’s perspective on making decisions without all the facts. Duke is especially good on risk. I’d hand this to someone who’s stuck analyzing a decision and waiting for certainty."
+  },
+  {
+    "title": "Tools of Titans",
+    "author": "Tim Ferriss",
+    "cover": "cover-tools-of-titans",
+    "genres": ["Personal growth", "Business"],
+    "rating": 4,
+    "note": "You can open this almost anywhere and find a worthwhile story in a few minutes. What struck me was how often the same things came up across very different careers: exercise, meditation, discipline, reading and seeking out people who know more than you do."
+  },
+  {
+    "title": "Unlimited Power",
+    "author": "Tony Robbins",
+    "cover": "cover-unlimited-power",
+    "genres": ["Personal growth"],
+    "rating": 4,
+    "summary": "Robbins asks what someone who does a job exceptionally well actually does, right down to the questions they ask themselves before they start. That turns a broad idea like confidence into something you can observe, practice and adjust. A good place to start if motivation alone hasn’t changed much.",
+    "source": "https://www.simonandschuster.com/books/Unlimited-Power/Tony-Robbins/9780684845777"
+  },
+  {
+    "title": "Your Best Year Ever",
+    "author": "Michael Hyatt",
+    "cover": "cover-your-best-year-ever",
+    "genres": ["Personal growth"],
+    "listedAs": "Your Best Year Yet",
+    "rating": 3.5,
+    "summary": "Hyatt starts his five-step plan by looking back at unfinished goals and the assumptions behind them. That review gives the next set of goals a better starting point. The rest is familiar planning advice, but connecting each goal to a reason and a next action makes the exercise worth doing.",
+    "source": "https://yourbestyeareverbook.com/"
+  },
+  {
+    "title": "Antifragile",
+    "author": "Nassim Nicholas Taleb",
+    "cover": "cover-antifragile",
+    "genres": ["Money & investing", "Psychology"],
+    "rating": 3,
+    "summary": "A tough system survives a shock. An antifragile one gets better because of it. Taleb moves from the way bones respond to stress to the way institutions handle uncertainty. The distinction is memorable. Figuring out how much stress helps a particular system is a harder question.",
+    "source": "https://www.penguinrandomhouse.com/books/176227/antifragile-by-nassim-nicholas-taleb/"
+  },
+  {
+    "title": "Bad Blood",
+    "author": "John Carreyrou",
+    "cover": "cover-bad-blood",
+    "genres": ["Business"],
+    "rating": 3,
+    "summary": "Carreyrou follows the gap between what Theranos promised investors and what its blood tests could deliver to patients. Former employees risked their careers to challenge the company’s story. The reporting gives a close look at how long a compelling pitch can outlast the evidence for it.",
+    "source": "https://www.penguinrandomhouse.com/books/549478/bad-blood-by-john-carreyrou/"
+  },
+  {
+    "title": "Built to Sell",
+    "author": "John Warrillow",
+    "cover": "cover-built-to-sell",
+    "genres": ["Business"],
+    "rating": 3,
+    "summary": "Warrillow follows an agency owner who wants to sell and discovers how much of the business depends on him. Narrowing the offer and making the work teachable gives the company a life beyond its founder. The agency example is clear, though custom work doesn’t always fit that model.",
+    "source": "https://www.penguinrandomhouse.com/books/309117/built-to-sell-by-john-warrillow/"
+  },
+  {
+    "title": "Crushing It!",
+    "author": "Gary Vaynerchuk",
+    "cover": "cover-crushing-it",
+    "genres": ["Business", "Sales & marketing"],
+    "rating": 3,
+    "note": "If you want a little fire under you, Gary will supply it. The message I got was that it’s less about who you know than who knows you. After that, it’s a lot of social media and a lot of personal branding."
+  },
+  {
+    "title": "Eat That Frog!",
+    "author": "Brian Tracy",
+    "cover": "cover-eat-that-frog",
+    "genres": ["Personal growth"],
+    "rating": 3,
+    "note": "What are the three things you do at work that create the most value? Tracy wants you to plan your day around those and tackle the most important one first. A lot of it comes back to the 80/20 rule. Figure out where the return is, negotiate for time to do that work and get moving."
+  },
+  {
+    "title": "Elon Musk: Tesla, SpaceX, and the Quest for a Fantastic Future",
+    "author": "Ashlee Vance",
+    "cover": "cover-elon-musk-tesla-spacex-and-the-quest-for-a-fanta",
+    "genres": ["Biography", "Technology"],
+    "rating": 3,
+    "note": "Book about Musk.",
+    "summary": "Vance follows Musk from his childhood in South Africa through his early internet companies and the years when both Tesla and SpaceX were struggling to stay afloat.",
+    "source": "https://www.harpercollins.com/products/elon-musk-ashlee-vance"
+  },
+  {
+    "title": "Exactly What to Say",
+    "author": "Phil M. Jones",
+    "cover": "cover-exactly-what-to-say",
+    "genres": ["Personal growth", "Business", "Sales & marketing", "Relationships"],
+    "rating": 3,
+    "note": "There are a few useful turns of phrase here for conversations that aren’t going your way. Some of it reminded me of neuro-linguistic programming."
+  },
+  {
+    "title": "Happiness Hacks",
+    "author": "Alex Palmer",
+    "cover": "cover-happiness-hacks",
+    "genres": ["Personal growth", "Psychology"],
+    "rating": 3,
+    "note": "A quick collection of ideas to try. One that stood out was the ratio of five positive interactions to one negative interaction with your partner. The other was the possibility that chasing happiness can leave you less happy."
+  },
+  {
+    "title": "Healing Mushrooms",
+    "author": "Tero Isokauppila",
+    "cover": "cover-healing-mushrooms",
+    "genres": ["Health"],
+    "rating": 3,
+    "note": "An introduction to cooking with mushrooms and the health benefits the author attributes to different varieties. There are a few recipes, too. What interested me was the broader idea of thinking about food as part of how we take care of ourselves."
+  },
+  {
+    "title": "Killing Lincoln",
+    "author": "Bill O’Reilly and Martin Dugard",
+    "cover": "cover-killing-lincoln",
+    "genres": ["Biography", "History & politics"],
+    "rating": 3,
+    "summary": "O’Reilly and Dugard follow the closing days of the Civil War, Lincoln’s assassination at Ford’s Theatre and the search for John Wilkes Booth. The short, fast-moving scenes make the sequence easy to follow. The wider history of the period gets less room.",
+    "source": "https://us.macmillan.com/books/9781250012166/killinglincoln/"
+  },
+  {
+    "title": "Lifespan: Why We Age—and Why We Don’t Have To",
+    "author": "David A. Sinclair with Matthew D. LaPlante",
+    "cover": "cover-lifespan-why-we-age-and-why-we-dont-have-to",
+    "genres": ["Health", "Science"],
+    "rating": 3,
+    "note": "Sinclair makes the case for treating aging as a disease. The parts about diet, fasting and research into how cells age gave me plenty to look into. There’s a big difference between an interesting research question and knowing what will work in people."
+  },
+  {
+    "title": "Limitless",
+    "author": "Jim Kwik",
+    "cover": "cover-limitless",
+    "genres": ["Personal growth", "Health"],
+    "rating": 3,
+    "summary": "Kwik breaks learning down into what you believe you can do, what motivates you and how you practice. His examples cover memory, attention and reading. The individual exercises are easier to put to the test than the book’s bigger promises about human potential.",
+    "source": "https://www.hayhouse.com/limitless-ebook"
+  },
+  {
+    "title": "Mindsight",
+    "author": "Daniel J. Siegel",
+    "cover": "cover-mindsight",
+    "genres": ["Personal growth", "Psychology"],
+    "rating": 3,
+    "note": "I picked this up because I wanted to be more aware of my own emotions and more mindful of what other people were feeling. I kept finding myself halfway through a paragraph and going back to read it again. Maybe it was my concentration at the time, but that’s a big part of why I gave it a three."
+  },
+  {
+    "title": "Money: Master the Game",
+    "author": "Tony Robbins",
+    "cover": "cover-money-master-the-game",
+    "genres": ["Money & investing"],
+    "rating": 3,
+    "note": "I’d read Unshakeable first. A lot of the same ground gets covered in a much shorter book."
+  },
+  {
+    "title": "Never Eat Alone",
+    "author": "Keith Ferrazzi with Tahl Raz",
+    "cover": "cover-never-eat-alone",
+    "genres": ["Personal growth", "Business", "Relationships"],
+    "rating": 3,
+    "note": "It’s a good reminder of how much of getting where you want to go depends on getting to know people."
+  },
+  {
+    "title": "Own the Day, Own Your Life",
+    "author": "Aubrey Marcus",
+    "cover": "cover-own-the-day-own-your-life",
+    "genres": ["Personal growth", "Health"],
+    "rating": 3,
+    "note": "A good discussion of sleep, discipline and taking care of yourself.",
+    "summary": "Marcus organizes his advice around a single day, connecting morning routines, meals, movement and work to how the day ends.",
+    "source": "https://www.harpercollins.com/products/own-the-day-own-your-life-aubrey-michael-marcus"
+  },
+  {
+    "title": "Property Magic",
+    "author": "Simon Zutshi",
+    "cover": "cover-property-magic",
+    "genres": ["Money & investing"],
+    "rating": 3,
+    "note": "Zutshi focuses on finding motivated sellers. His pitch is a million in property generating fifty thousand in net income a year."
+  },
+  {
+    "title": "Rental Property Investing",
+    "author": "Sean Copson",
+    "cover": "cover-rental-property-investing",
+    "genres": ["Money & investing"],
+    "rating": 3,
+    "note": "Get in the game. Buy income.",
+    "summary": "Copson introduces rental property as a source of cash flow and explains the difference between collecting rent and benefiting from a rise in property value.",
+    "source": "https://www.audiobooks.com/audiobook/rental-property-investing/421038"
+  },
+  {
+    "title": "Rework",
+    "author": "Jason Fried and David Heinemeier Hansson",
+    "cover": "cover-rework",
+    "genres": ["Business"],
+    "rating": 3,
+    "note": "The founders of 37signals, the company behind Basecamp, talk through what they learned building a business. It’s interesting to compare the way they worked with the things you’re usually told a company has to do."
+  },
+  {
+    "title": "Skin in the Game",
+    "author": "Nassim Nicholas Taleb",
+    "cover": "cover-skin-in-the-game",
+    "genres": ["Business", "Money & investing", "History & politics"],
+    "rating": 3,
+    "summary": "Taleb asks who pays when a decision goes wrong. A banker who keeps a bonus while someone else absorbs the loss is his clearest example. Following the downside is a useful test of incentives, even when the book stretches that test across very different situations.",
+    "source": "https://www.penguinrandomhouse.com/books/537828/skin-in-the-game-by-nassim-nicholas-taleb/"
+  },
+  {
+    "title": "Sleep",
+    "author": "Nick Littlehales",
+    "cover": "cover-sleep",
+    "genres": ["Health"],
+    "rating": 3,
+    "note": "Apparently I need to buy one of his beds. Kidding. Once you get past the sales pitches, there are some interesting bits about naps, room temperature and sleeping positions. Littlehales thinks about sleep in 90-minute cycles across a week rather than a fixed eight hours every night."
+  },
+  {
+    "title": "Start with Why",
+    "author": "Simon Sinek",
+    "cover": "cover-start-with-why",
+    "genres": ["Business", "Leadership"],
+    "rating": 3,
+    "note": "It’s easy to describe what a business sells. Why does it exist, and why would anyone else care? Sinek carries that question into hiring and leadership. The part I’d keep is the idea that a leader creates the conditions for people to contribute ideas rather than coming up with all the ideas personally."
+  },
+  {
+    "title": "Stories That Stick: How Storytelling Can Captivate Customers, Influence Audiences, and Transform Your Business",
+    "author": "Kindra Hall",
+    "cover": "cover-stories-that-stick-how-storytelling-can-captivat",
+    "genres": ["Business", "Sales & marketing"],
+    "rating": 3,
+    "summary": "Hall sorts business stories into four types: what a product is worth, how a company started, why the work matters and what happened to a customer. The categories help when a presentation feels flat. Finding a specific moment worth telling is still up to the speaker.",
+    "source": "https://www.harpercollinsleadership.com/9781400211937/stories-that-stick/"
+  },
+  {
+    "title": "Superhuman by Habit: A Guide to Becoming the Best Possible Version of Yourself, One Tiny Habit at a Time",
+    "author": "Tynan",
+    "cover": "cover-superhuman-by-habit-a-guide-to-becoming-the-best",
+    "genres": ["Personal growth"],
+    "rating": 3,
+    "note": "If you miss a day, try not to miss two in a row. Tynan also suggests attaching a new habit to something you already do. If coffee is the first thing you reach for in the morning, put a few minutes of the new habit just before it."
+  },
+  {
+    "title": "Talking to Strangers: What We Should Know about the People We Don’t Know",
+    "author": "Malcolm Gladwell",
+    "cover": "cover-talking-to-strangers-what-we-should-know-about-t",
+    "genres": ["Psychology", "Relationships"],
+    "rating": 3,
+    "summary": "Gladwell looks at what happens when we think we can read a stranger. A meeting between Neville Chamberlain and Hitler is one example of how badly a face-to-face impression can mislead. The cases raise a useful question about trust, even when they don’t point to the same answer.",
+    "source": "https://www.hachettebookgroup.com/titles/malcolm-gladwell/talking-to-strangers/9780316478526/"
+  },
+  {
+    "title": "The 4-Hour Workweek: Escape 9–5, Live Anywhere, and Join the New Rich",
+    "author": "Tim Ferriss",
+    "cover": "cover-the-4-hour-workweek-escape-9-5-live-anywhere-and",
+    "genres": ["Personal growth", "Business"],
+    "rating": 3,
+    "note": "You can tell this was written during the offshoring boom. The part that holds up for me is figuring out what your time is worth, where you do your best work and what someone else could do better."
+  },
+  {
+    "title": "The Body Keeps the Score: Brain, Mind, and Body in the Healing of Trauma",
+    "author": "Bessel van der Kolk",
+    "cover": "cover-the-body-keeps-the-score-brain-mind-and-body-in",
+    "genres": ["Psychology", "Health"],
+    "rating": 3,
+    "summary": "Van der Kolk uses patient stories and research to describe how trauma can affect attention, trust and physical responses long after an event. He surveys a wide range of approaches to recovery. The accounts make the lingering effects easier to understand, although the book covers too much ground to be a detailed guide to any one approach.",
+    "source": "https://www.penguinrandomhouse.com/books/313183/the-body-keeps-the-score-by-bessel-van-der-kolk-md/"
+  },
+  {
+    "title": "The Book of Joy",
+    "author": "Dalai Lama and Desmond Tutu with Douglas Abrams",
+    "cover": "cover-the-book-of-joy",
+    "genres": ["Personal growth", "Philosophy"],
+    "rating": 3,
+    "note": "There’s no such thing as a life without suffering. What we can work on is how we respond to it. I liked the connection between compassion and joy, especially the idea that helping someone else can change how we carry our own sadness."
+  },
+  {
+    "title": "The Brain Fog Fix",
+    "author": "Mike Dow",
+    "cover": "cover-the-brain-fog-fix",
+    "genres": ["Personal growth", "Health"],
+    "rating": 3,
+    "note": "Dow really doesn’t like sugar. His three-week plan comes back to a few familiar themes: sleep, meditation, breaking bad habits and eating more fish, greens and fruit."
+  },
+  {
+    "title": "The Culture Code",
+    "author": "Daniel Coyle",
+    "cover": "cover-the-culture-code",
+    "genres": ["Personal growth", "Business", "Leadership"],
+    "rating": 3,
+    "note": "Coyle looks at what brings a group of people together around a common purpose and what it takes to turn that group into a team."
+  },
+  {
+    "title": "The Dichotomy of Leadership",
+    "author": "Jocko Willink and Leif Babin",
+    "cover": "cover-the-dichotomy-of-leadership",
+    "genres": ["Personal growth", "Business", "Leadership"],
+    "rating": 3,
+    "note": "A leader can micromanage a team or leave it so completely alone that nobody knows what’s expected. The space between those two extremes is worth talking about. I had a hard time staying engaged through all the war stories and pep talks. I probably should have read Extreme Ownership first."
+  },
+  {
+    "title": "The Doors of Perception",
+    "author": "Aldous Huxley",
+    "cover": "cover-the-doors-of-perception",
+    "genres": ["Personal growth", "Philosophy"],
+    "rating": 3,
+    "note": "Huxley, the author of Brave New World, describes his experience with mescaline and the way it changed his perception of familiar things."
+  },
+  {
+    "title": "The No Asshole Rule",
+    "author": "Robert I. Sutton",
+    "cover": "cover-the-no-asshole-rule",
+    "genres": ["Personal growth", "Business", "Leadership"],
+    "rating": 3,
+    "note": "One person can drain an incredible amount of energy from a team. Worse, give that person a say in hiring and you may end up with a few more just like them. I’d pay attention to that when choosing a place to work as well as when deciding who to hire."
+  },
+  {
+    "title": "The Obstacle Is the Way",
+    "author": "Ryan Holiday",
+    "cover": "cover-the-obstacle-is-the-way",
+    "genres": ["Personal growth", "Philosophy"],
+    "rating": 3,
+    "summary": "Holiday draws on Stoicism and stories from history to separate a setback from the story we tell ourselves about it. The useful question is what’s still within reach today. The examples illustrate that shift in perspective better than they explain how to sustain it.",
+    "source": "https://www.penguinrandomhouse.com/books/314003/the-obstacle-is-the-way-expanded-10th-anniversary-edition-by-ryan-holiday/"
+  },
+  {
+    "title": "The Ponzi Factor",
+    "author": "Tan Liu",
+    "cover": "cover-the-ponzi-factor",
+    "genres": ["Money & investing"],
+    "rating": 3,
+    "note": "Liu’s argument is that buyers and sellers are often transferring wealth rather than creating it. His analogy is a group of people each putting $100 into a bin and expecting everyone to take out $110. It’s a provocative way to ask where the return on a stock is supposed to come from."
+  },
+  {
+    "title": "The Ride of a Lifetime",
+    "author": "Robert Iger",
+    "cover": "cover-the-ride-of-a-lifetime",
+    "genres": ["Business", "Leadership", "Biography"],
+    "rating": 3,
+    "summary": "Iger looks back on running Disney as technology changed how people watched movies and TV. Deals for Pixar, Marvel and Lucasfilm give his ideas about creative talent and risk some context. It’s an inside account of big decisions, told from the seat of the person who made them.",
+    "source": "https://www.penguinrandomhouse.com/books/556683/the-ride-of-a-lifetime-by-robert-iger/"
+  },
+  {
+    "title": "The Third Door",
+    "author": "Alex Banayan",
+    "cover": "cover-the-third-door",
+    "genres": ["Business", "Relationships"],
+    "rating": 3,
+    "summary": "Banayan starts in a college dorm room with a question: how did people like Bill Gates and Maya Angelou get their first break? His own efforts to land those interviews become half the story. The detours are entertaining, even if they’re hard to turn into a repeatable plan.",
+    "source": "https://www.penguinrandomhouse.com/books/227814/the-third-door-by-alex-banayan/"
+  },
+  {
+    "title": "Try Common Sense",
+    "author": "Philip K. Howard",
+    "cover": "cover-try-common-sense",
+    "genres": ["History & politics"],
+    "rating": 3,
+    "summary": "Howard argues that both political parties have let rules crowd out judgment. He wants the people doing public work to have more discretion and to answer for the results. The hard part is deciding who gets that discretion and how the rest of us can challenge a bad call.",
+    "source": "https://www.philipkhoward.com/try-common-sense"
+  },
+  {
+    "title": "When: The Scientific Secrets of Perfect Timing",
+    "author": "Daniel H. Pink",
+    "cover": "cover-when-the-scientific-secrets-of-perfect-timing",
+    "genres": ["Personal growth", "Psychology"],
+    "rating": 3,
+    "note": "When do you do your best thinking? When is the person you’re asking for a decision most likely to be receptive? Pink looks at how timing can affect everything from a job interview to a parole hearing. It made me think about when to schedule meetings and when to leave room for creative work."
+  },
+  {
+    "title": "Winning",
+    "author": "Tim S. Grover with Shari Lesser Wenk",
+    "cover": "cover-winning",
+    "genres": ["Personal growth", "Business"],
+    "rating": 3,
+    "note": "Embrace the pain, keep pushing and do what Kobe did. I got the point pretty early on."
+  },
+  {
+    "title": "Anything You Want",
+    "author": "Derek Sivers",
+    "cover": "cover-anything-you-want",
+    "genres": ["Business"],
+    "rating": 2,
+    "note": "Sivers built a business by solving a problem for himself and then for other people like him. He kept it simple. The point I took away was to read the terms carefully when borrowing money. You could wind up giving someone else control of the company."
+  },
+  {
+    "title": "Closing the Sale: 5 Sales Skills for Achieving Win-Win Outcomes",
+    "author": "Craig Christensen, Sean Frontz and Dennis Susa",
+    "cover": "cover-closing-the-sale-5-sales-skills-for-achieving-wi",
+    "genres": ["Business", "Sales & marketing"],
+    "rating": 2,
+    "summary": "Christensen and his coauthors treat closing as a series of conversations that help a customer move past “maybe” to a clear decision. The emphasis on a good outcome for both sides is fair enough, but the framework offers little beyond the basics of listening and agreeing on a next step.",
+    "source": "https://openroadmedia.com/ebook/closing-the-sale/9781642500943"
+  },
+  {
+    "title": "Getting to Yes with Yourself",
+    "author": "William Ury",
+    "cover": "cover-getting-to-yes-with-yourself",
+    "genres": ["Personal growth", "Sales & marketing", "Relationships"],
+    "rating": 2,
+    "summary": "Ury turns negotiation inward, asking how often our own reactions get in the way before the other person has finished talking. Pausing to identify what you really need is sensible advice. There’s less here for someone looking for specific ways to work through a difficult deal.",
+    "source": "https://www.williamury.com/getting-to-yes-with-yourself/"
+  },
+  {
+    "title": "How Happiness Happens",
+    "author": "Max Lucado",
+    "cover": "cover-how-happiness-happens",
+    "genres": ["Personal growth", "Philosophy"],
+    "rating": 2,
+    "note": "My short version: if you want to be happier, help somebody else.",
+    "summary": "Lucado draws on Christian teachings to explore how small acts of encouragement, patience and generosity can affect the person doing the giving.",
+    "source": "https://maxlucado.com/products/how-happiness-happens/"
+  },
+  {
+    "title": "How to Talk to Anyone",
+    "author": "Leil Lowndes",
+    "cover": "cover-how-to-talk-to-anyone",
+    "genres": ["Personal growth", "Business", "Relationships"],
+    "rating": 2,
+    "note": "A few communication tips I could use.",
+    "summary": "Lowndes collects 92 techniques for introductions, small talk and building rapport. The format is more a catalog of individual tricks than a guide to a whole conversation.",
+    "source": "https://www.lowndes.com/howtotalk/"
+  },
+  {
+    "title": "Mastery",
+    "author": "George Leonard",
+    "cover": "cover-mastery",
+    "genres": ["Personal growth"],
+    "rating": 2,
+    "note": "The part I’d keep is learning to enjoy practice, especially when progress flattens out. Leonard describes the person who moves on as soon as things get hard, the one who pushes for the next big jump and the one who settles in at the plateau. Find a good teacher and be deliberate about where you spend your energy."
+  },
+  {
+    "title": "Purple Cow",
+    "author": "Seth Godin",
+    "cover": "cover-purple-cow",
+    "genres": ["Sales & marketing"],
+    "rating": 2,
+    "note": "My note on this one was short: “Permission Based Marketing. Meh.”",
+    "summary": "Godin argues that the product itself needs to give customers something remarkable to talk about. Buying more ads won’t turn an ordinary offer into a memorable one.",
+    "source": "https://www.penguinrandomhouse.com/books/292254/purple-cow-new-edition-by-seth-godin/"
+  },
+  {
+    "title": "Superhuman Social Skills: A Guide to Being Likeable, Winning Friends, and Building Your Social Circle",
+    "author": "Tynan",
+    "cover": "cover-superhuman-social-skills-a-guide-to-being-likeab",
+    "genres": ["Relationships"],
+    "rating": 2,
+    "note": "A few reminders about leaving room for the other person to talk, remembering names and telling a good story. My favorite bit of etiquette: when a friend makes an introduction, make that friend look good. And if you want to get people together, pick a date and invite them already."
+  },
+  {
+    "title": "Take the Leap",
+    "author": "Sara Bliss",
+    "cover": "cover-take-the-leap",
+    "genres": ["Personal growth", "Business"],
+    "rating": 2,
+    "note": "Mostly stories about people who changed careers, often because they hated what they were doing. The advice seemed to come down to making the jump with very little planning."
+  },
+  {
+    "title": "The Psychopath Test",
+    "author": "Jon Ronson",
+    "cover": "cover-the-psychopath-test",
+    "genres": ["Personal growth", "Business", "Psychology"],
+    "rating": 2,
+    "note": "I listened to the audiobook and kept waiting for it to get good. If I hadn’t been so sure that part was just around the corner, I would have put it down."
+  },
+  {
+    "title": "Unleashing the Ideavirus",
+    "author": "Seth Godin",
+    "cover": "cover-unleashing-the-ideavirus",
+    "genres": ["Sales & marketing"],
+    "rating": 2,
+    "note": "Viral marketing. I didn’t come away with any new insights.",
+    "summary": "Godin asks why some ideas travel from person to person without a large advertising budget, and what makes an idea easy to pass along.",
+    "source": "https://seths.blog/2018/04/unleashing-the-ideavirus/"
+  },
+  {
+    "title": "Cooking with Healing Mushrooms",
+    "author": "Stepfanie Romine",
+    "cover": "cover-cooking-with-healing-mushrooms",
+    "genres": ["Health"],
+    "rating": 1,
+    "note": "Very similar to Healing Mushrooms, with more space given to recipes.",
+    "summary": "Romine takes a cookbook approach to mushrooms, with dishes ranging from chanterelle toast to a shiitake Bloody Mary.",
+    "source": "https://openroadmedia.com/ebook/cooking-with-healing-mushrooms/9781612438498"
+  },
+  {
+    "title": "Startup Seed Funding for the Rest of Us",
+    "author": "Mike Belsito",
+    "cover": "cover-startup-seed-funding-for-the-rest-of-us",
+    "genres": ["Business"],
+    "rating": 1,
+    "note": "I wanted to know how people actually go about raising money for a startup. I wish I’d skipped this one."
+  },
+  {
+    "title": "The Lamb and the Führer: Jesus Talks with Hitler",
+    "author": "Ravi Zacharias",
+    "cover": "cover-the-lamb-and-the-fu-hrer-jesus-talks-with-hitler",
+    "genres": ["Philosophy"],
+    "rating": 1,
+    "summary": "Zacharias imagines a conversation between Jesus, Hitler and Dietrich Bonhoeffer about evil, human worth and forgiveness. The speakers’ positions are set from the start, leaving little room for the exchange to develop into a convincing debate.",
+    "source": "https://www.audible.com/pd/The-Lamb-and-the-Fuhrer-Audiobook/B002V0KMEG"
+  },
+  {
+    "title": "A Brief History of Time",
+    "author": "Stephen Hawking",
+    "cover": "cover-a-brief-history-of-time",
+    "genres": ["Science"]
+  },
+  {
+    "title": "A Liberated Mind: How to Pivot Toward What Matters",
+    "author": "Steven C. Hayes",
+    "cover": "cover-a-liberated-mind-how-to-pivot-toward-what-matter",
+    "genres": ["Personal growth", "Psychology"]
+  },
+  {
+    "title": "A Warning",
+    "author": "Anonymous",
+    "cover": "cover-a-warning",
+    "genres": ["History & politics"]
+  },
+  {
+    "title": "Agile Selling",
+    "author": "Jill Konrath",
+    "cover": "cover-agile-selling",
+    "genres": ["Business", "Sales & marketing"]
+  },
+  {
+    "title": "AI Superpowers",
+    "author": "Kai-Fu Lee",
+    "cover": "cover-ai-superpowers",
+    "genres": ["Business", "History & politics", "Technology"]
+  },
+  {
+    "title": "Algorithms to Live By",
+    "author": "Brian Christian and Tom Griffiths",
+    "cover": "cover-algorithms-to-live-by",
+    "genres": ["Personal growth", "Science", "Technology"]
+  },
+  {
+    "title": "All the Wonders",
+    "author": "Neil Gaiman",
+    "cover": "cover-all-the-wonders",
+    "genres": []
+  },
+  {
+    "title": "Barking Up the Wrong Tree",
+    "author": "Eric Barker",
+    "cover": "cover-barking-up-the-wrong-tree",
+    "genres": ["Personal growth", "Psychology"]
+  },
+  {
+    "title": "Basic Economics",
+    "author": "Thomas Sowell",
+    "cover": "cover-basic-economics",
+    "genres": ["Money & investing"]
+  },
+  {
+    "title": "Big Potential",
+    "author": "Shawn Achor",
+    "cover": "cover-big-potential",
+    "genres": ["Personal growth", "Business", "Money & investing", "Leadership"]
+  },
+  {
+    "title": "Blueprint",
+    "author": "Nicholas A. Christakis",
+    "cover": "cover-blueprint",
+    "genres": ["Psychology", "Science"]
+  },
+  {
+    "title": "Boundless",
+    "author": "Ben Greenfield",
+    "cover": "cover-boundless",
+    "genres": ["Personal growth", "Health"]
+  },
+  {
+    "title": "Breath",
+    "author": "James Nestor",
+    "cover": "cover-breath",
+    "genres": ["Health", "Science"]
+  },
+  {
+    "title": "Buy Yourself the Fucking Lilies",
+    "author": "Tara Schuster",
+    "cover": "cover-buy-yourself-the-fucking-lilies",
+    "genres": ["Personal growth", "Psychology", "Biography"]
+  },
+  {
+    "title": "Catch and Kill: Lies, Spies, and a Conspiracy to Protect Predators",
+    "author": "Ronan Farrow",
+    "cover": "cover-catch-and-kill-lies-spies-and-a-conspiracy-to-pr",
+    "genres": ["History & politics"]
+  },
+  {
+    "title": "Chaos Monkeys",
+    "author": "Antonio García Martínez",
+    "cover": "cover-chaos-monkeys",
+    "genres": ["Business", "Biography", "Technology"]
+  },
+  {
+    "title": "Combo Prospecting",
+    "author": "Tony J. Hughes",
+    "cover": "cover-combo-prospecting",
+    "genres": ["Business", "Sales & marketing"]
+  },
+  {
+    "title": "Dare to Lead",
+    "author": "Brené Brown",
+    "cover": "cover-dare-to-lead",
+    "genres": ["Business", "Leadership"]
+  },
+  {
+    "title": "Delivering Happiness: A Path to Profits, Passion, and Purpose",
+    "author": "Tony Hsieh",
+    "cover": "cover-delivering-happiness-a-path-to-profits-passion-a",
+    "genres": ["Business"]
+  },
+  {
+    "title": "Designing Your Life",
+    "author": "Bill Burnett and Dave Evans",
+    "cover": "cover-designing-your-life",
+    "genres": ["Personal growth", "Business"]
+  },
+  {
+    "title": "Difficult Conversations",
+    "author": "Douglas Stone, Bruce Patton and Sheila Heen",
+    "cover": "cover-difficult-conversations",
+    "genres": ["Personal growth", "Sales & marketing", "Relationships"]
+  },
+  {
+    "title": "Don’t Fall For It",
+    "author": "Ben Carlson",
+    "cover": "cover-dont-fall-for-it",
+    "genres": ["Money & investing"]
+  },
+  {
+    "title": "Don’t Keep Your Day Job: How to Turn Your Passion into Your Career",
+    "author": "Cathy Heller",
+    "cover": "cover-dont-keep-your-day-job-how-to-turn-your-passion",
+    "genres": ["Personal growth", "Business"]
+  },
+  {
+    "title": "Driven to Distraction: Recognizing and Coping With Attention Deficit Disorder From Childhood to Adulthood",
+    "author": "Edward M. Hallowell and John J. Ratey",
+    "cover": "cover-driven-to-distraction-recognizing-and-coping-wit",
+    "genres": ["Psychology", "Health"]
+  },
+  {
+    "title": "Eat & Run",
+    "author": "Scott Jurek",
+    "cover": "cover-eat-and-run",
+    "genres": ["Personal growth", "Health", "Biography"]
+  },
+  {
+    "title": "Eat Like a Fish",
+    "author": "Bren Smith",
+    "cover": "cover-eat-like-a-fish",
+    "genres": ["Biography"]
+  },
+  {
+    "title": "Educated",
+    "author": "Tara Westover",
+    "cover": "cover-educated",
+    "genres": ["Biography"]
+  },
+  {
+    "title": "Effortless: Make It Easy to Do What Matters",
+    "author": "Greg McKeown",
+    "cover": "cover-effortless-make-it-easy-to-do-what-matters",
+    "genres": ["Personal growth"]
+  },
+  {
+    "title": "Extreme Ownership",
+    "author": "Jocko Willink and Leif Babin",
+    "cover": "cover-extreme-ownership",
+    "genres": ["Personal growth", "Business", "Leadership"]
+  },
+  {
+    "title": "Founder, Farmer, Tinker, Thief: The Four Phases of the Entrepreneur’s Journey",
+    "author": "Chris Cooper",
+    "cover": "cover-founder-farmer-tinker-thief-the-four-phases-of-t",
+    "genres": ["Business"]
+  },
+  {
+    "title": "Geek Heresy",
+    "author": "Kentaro Toyama",
+    "cover": "cover-geek-heresy",
+    "genres": ["Business", "Technology"]
+  },
+  {
+    "title": "Getting There",
+    "author": "Gillian Zoe Segal",
+    "cover": "cover-getting-there",
+    "genres": ["Business", "Biography"]
+  },
+  {
+    "title": "Getting to Yes: Negotiating Agreement Without Giving In",
+    "author": "Roger Fisher, William Ury and Bruce Patton",
+    "cover": "cover-getting-to-yes-negotiating-agreement-without-giv",
+    "genres": ["Business", "Sales & marketing", "Relationships"]
+  },
+  {
+    "title": "Gig: Americans Talk About Their Jobs",
+    "author": "John Bowe, Marisa Bowe and Sabin Streeter",
+    "cover": "cover-gig-americans-talk-about-their-jobs",
+    "genres": ["Business", "Biography"]
+  },
+  {
+    "title": "Hackers & Painters",
+    "author": "Paul Graham",
+    "cover": "cover-hackers-and-painters",
+    "genres": ["Technology"]
+  },
+  {
+    "title": "Hacking Life",
+    "author": "Joseph M. Reagle Jr.",
+    "cover": "cover-hacking-life",
+    "genres": ["Personal growth", "Technology"]
+  },
+  {
+    "title": "Hourly Billing Is Nuts",
+    "author": "Jonathan Stark",
+    "cover": "cover-hourly-billing-is-nuts",
+    "genres": ["Business", "Sales & marketing"]
+  },
+  {
+    "title": "How Not to Be Wrong",
+    "author": "Jordan Ellenberg",
+    "cover": "cover-how-not-to-be-wrong",
+    "genres": ["Science"]
+  },
+  {
+    "title": "How to Get a Meeting with Anyone",
+    "author": "Stu Heinecke",
+    "cover": "cover-how-to-get-a-meeting-with-anyone",
+    "genres": ["Business", "Sales & marketing"]
+  },
+  {
+    "title": "I Heard You Paint Houses",
+    "author": "Charles Brandt",
+    "cover": "cover-i-heard-you-paint-houses",
+    "genres": ["Biography", "History & politics"]
+  },
+  {
+    "title": "I Will Teach You to Be Rich, Second Edition: No Guilt. No Excuses. No BS. Just a 6-Week Program That Works.",
+    "author": "Ramit Sethi",
+    "cover": "cover-i-will-teach-you-to-be-rich-second-edition-no-gu",
+    "genres": ["Money & investing"]
+  },
+  {
+    "title": "Influencer: Building Your Personal Brand in the Age of Social Media",
+    "author": "Brittany Hennessy",
+    "cover": "cover-influencer-building-your-personal-brand-in-the-a",
+    "genres": ["Business", "Sales & marketing"]
+  },
+  {
+    "title": "It’s Not All About “Me”: The Top Ten Techniques for Building Quick Rapport with Anyone",
+    "author": "Robin Dreeke",
+    "cover": "cover-its-not-all-about-me-the-top-ten-techniques-for",
+    "genres": ["Personal growth", "Relationships"]
+  },
+  {
+    "title": "Jab, Jab, Jab, Right Hook",
+    "author": "Gary Vaynerchuk",
+    "cover": "cover-jab-jab-jab-right-hook",
+    "genres": ["Business", "Sales & marketing"]
+  },
+  {
+    "title": "Jack: Straight from the Gut",
+    "author": "Jack Welch with John A. Byrne",
+    "cover": "cover-jack-straight-from-the-gut",
+    "genres": ["Biography"]
+  },
+  {
+    "title": "Leadership and Self-Deception: Getting Out of the Box",
+    "author": "Arbinger Institute",
+    "cover": "cover-leadership-and-self-deception-getting-out-of-the",
+    "genres": ["Personal growth", "Business", "Leadership"]
+  },
+  {
+    "title": "Less",
+    "author": "Andrew Sean Greer",
+    "cover": "cover-less",
+    "genres": ["Fiction"]
+  },
+  {
+    "title": "Make Your Bed",
+    "author": "William H. McRaven",
+    "cover": "cover-make-your-bed",
+    "genres": ["Personal growth"]
+  },
+  {
+    "title": "Man’s Search for Meaning",
+    "author": "Viktor Frankl",
+    "cover": "cover-mans-search-for-meaning",
+    "genres": ["Personal growth", "Biography", "Philosophy"]
+  },
+  {
+    "title": "Master Your Next Move",
+    "author": "Michael D. Watkins",
+    "cover": "cover-master-your-next-move",
+    "genres": ["Business", "Leadership"]
+  },
+  {
+    "title": "Measure What Matters",
+    "author": "John Doerr",
+    "cover": "cover-measure-what-matters",
+    "genres": ["Business", "Leadership"]
+  },
+  {
+    "title": "Meditations: A New Translation",
+    "author": "Marcus Aurelius, translated by Gregory Hays",
+    "cover": "cover-meditations-a-new-translation",
+    "genres": ["Personal growth", "Philosophy"]
+  },
+  {
+    "title": "Milkman",
+    "author": "Anna Burns",
+    "cover": "cover-milkman",
+    "genres": ["Fiction"]
+  },
+  {
+    "title": "Mirroring People",
+    "author": "Marco Iacoboni",
+    "cover": "cover-mirroring-people",
+    "genres": ["Psychology", "Science"]
+  },
+  {
+    "title": "Narrative Economics",
+    "author": "Robert J. Shiller",
+    "cover": "cover-narrative-economics",
+    "genres": ["Money & investing"]
+  },
+  {
+    "title": "Nudge: Improving Decisions About Health, Wealth, and Happiness",
+    "author": "Richard H. Thaler and Cass R. Sunstein",
+    "cover": "cover-nudge-improving-decisions-about-health-wealth-an",
+    "genres": ["Psychology"]
+  },
+  {
+    "title": "Open to Hope: Inspirational Stories for Handling the Holidays After Loss",
+    "author": "Dr. Gloria Horsley and Dr. Heidi Horsley",
+    "cover": "cover-open-to-hope-inspirational-stories-for-handling",
+    "genres": ["Health"]
+  },
+  {
+    "title": "Outliers",
+    "author": "Malcolm Gladwell",
+    "cover": "cover-outliers",
+    "genres": ["Business"]
+  },
+  {
+    "title": "People Buy You",
+    "author": "Jeb Blount",
+    "cover": "cover-people-buy-you",
+    "genres": ["Personal growth", "Business", "Sales & marketing"]
+  },
+  {
+    "title": "Permanent Record",
+    "author": "Edward Snowden",
+    "cover": "cover-permanent-record",
+    "genres": ["Biography", "History & politics", "Technology"]
+  },
+  {
+    "title": "Predictable Revenue",
+    "author": "Aaron Ross and Marylou Tyler",
+    "cover": "cover-predictable-revenue",
+    "genres": ["Business", "Sales & marketing"]
+  },
+  {
+    "title": "Predictably Irrational: The Hidden Forces That Shape Our Decisions",
+    "author": "Dan Ariely",
+    "cover": "cover-predictably-irrational-the-hidden-forces-that-sh",
+    "genres": ["Psychology"]
+  },
+  {
+    "title": "Quiet: The Power of Introverts in a World That Can’t Stop Talking",
+    "author": "Susan Cain",
+    "cover": "cover-quiet-the-power-of-introverts-in-a-world-that-ca",
+    "genres": ["Personal growth", "Psychology"]
+  },
+  {
+    "title": "Range",
+    "author": "David Epstein",
+    "cover": "cover-range",
+    "genres": ["Personal growth"]
+  },
+  {
+    "title": "Resilient People: A Journey from Childhood Abuse to Healing and Love",
+    "author": "Rick Huttner",
+    "cover": "cover-resilient-people-a-journey-from-childhood-abuse",
+    "genres": ["Personal growth", "Health", "Biography"]
+  },
+  {
+    "title": "Resistance (At All Costs): How Trump Haters Are Breaking America",
+    "author": "Kimberley Strassel",
+    "cover": "cover-resistance-at-all-costs-how-trump-haters-are-bre",
+    "genres": ["History & politics"]
+  },
+  {
+    "title": "Rhinoceros Success",
+    "author": "Scott Alexander",
+    "cover": "cover-rhinoceros-success",
+    "genres": ["Personal growth"]
+  },
+  {
+    "title": "Sapiens: A Brief History of Humankind",
+    "author": "Yuval Noah Harari",
+    "cover": "cover-sapiens-a-brief-history-of-humankind",
+    "genres": ["Science", "History & politics"]
+  },
+  {
+    "title": "Secrets of Sand Hill Road",
+    "author": "Scott Kupor",
+    "cover": "cover-secrets-of-sand-hill-road",
+    "genres": ["Business", "Money & investing"]
+  },
+  {
+    "title": "Secrets of the Millionaire Mind",
+    "author": "T. Harv Eker",
+    "cover": "cover-secrets-of-the-millionaire-mind",
+    "genres": ["Personal growth", "Money & investing"]
+  },
+  {
+    "title": "Shoe Dog",
+    "author": "Phil Knight",
+    "cover": "cover-shoe-dog",
+    "genres": ["Business", "Biography"]
+  },
+  {
+    "title": "Smarter Faster Better: The Transformative Power of Real Productivity",
+    "author": "Charles Duhigg",
+    "cover": "cover-smarter-faster-better-the-transformative-power-o",
+    "genres": ["Personal growth", "Psychology"]
+  },
+  {
+    "title": "Stalling for Time: My Life as an FBI Hostage Negotiator",
+    "author": "Gary Noesner",
+    "cover": "cover-stalling-for-time-my-life-as-an-fbi-hostage-nego",
+    "genres": ["Biography"]
+  },
+  {
+    "title": "Stumbling on Happiness",
+    "author": "Daniel Gilbert",
+    "cover": "cover-stumbling-on-happiness",
+    "genres": ["Personal growth", "Psychology"]
+  },
+  {
+    "title": "Super Pumped: The Battle of Uber",
+    "author": "Mike Isaac",
+    "cover": "cover-super-pumped-the-battle-of-uber",
+    "genres": ["Business", "Technology"]
+  },
+  {
+    "title": "Swimming with Sharks: My Journey into the World of the Bankers",
+    "author": "Joris Luyendijk",
+    "cover": "cover-swimming-with-sharks-my-journey-into-the-world-o",
+    "genres": ["Money & investing"]
+  },
+  {
+    "title": "That Will Never Work: The Birth of Netflix and the Amazing Life of an Idea",
+    "author": "Marc Randolph",
+    "cover": "cover-that-will-never-work-the-birth-of-netflix-and-th",
+    "genres": ["Business", "Biography", "Technology"]
+  },
+  {
+    "title": "The 33 Strategies of War",
+    "author": "Robert Greene",
+    "cover": "cover-the-33-strategies-of-war",
+    "genres": ["Psychology", "History & politics"]
+  },
+  {
+    "title": "The Bed of Procrustes",
+    "author": "Nassim Nicholas Taleb",
+    "cover": "cover-the-bed-of-procrustes",
+    "genres": ["Philosophy"]
+  },
+  {
+    "title": "The Billion Dollar Secret",
+    "author": "Rafael Badziag",
+    "cover": "cover-the-billion-dollar-secret",
+    "genres": ["Money & investing"]
+  },
+  {
+    "title": "The Biohacking Manifesto: The Scientific Blueprint for a Long, Healthy and Happy Life Using Cutting Edge Anti-Aging and Neuroscience Based Hacks",
+    "author": "Jim Aitchison",
+    "cover": "cover-the-biohacking-manifesto-the-scientific-blueprin",
+    "genres": ["Health", "Science"]
+  },
+  {
+    "title": "The Challenger Sale",
+    "author": "Matthew Dixon and Brent Adamson",
+    "cover": "cover-the-challenger-sale",
+    "genres": ["Business", "Sales & marketing"]
+  },
+  {
+    "title": "The Coddling of the American Mind",
+    "author": "Greg Lukianoff and Jonathan Haidt",
+    "cover": "cover-the-coddling-of-the-american-mind",
+    "genres": ["Psychology", "History & politics"]
+  },
+  {
+    "title": "The Code of Trust: An American Counterintelligence Expert’s Five Rules to Lead and Succeed",
+    "author": "Robin Dreeke",
+    "cover": "cover-the-code-of-trust-an-american-counterintelligenc",
+    "genres": ["Relationships"]
+  },
+  {
+    "title": "The Decision Book",
+    "author": "Mikael Krogerus and Roman Tschäppeler",
+    "cover": "cover-the-decision-book",
+    "genres": ["Business", "Sales & marketing"]
+  },
+  {
+    "title": "The Decision to Trust",
+    "author": "Robert F. Hurley",
+    "cover": "cover-the-decision-to-trust",
+    "genres": ["Psychology", "Relationships"]
+  },
+  {
+    "title": "The First 90 Days",
+    "author": "Michael D. Watkins",
+    "cover": "cover-the-first-90-days",
+    "genres": ["Personal growth", "Business", "Leadership"]
+  },
+  {
+    "title": "The Future of Capitalism",
+    "author": "Paul Collier",
+    "cover": "cover-the-future-of-capitalism",
+    "genres": ["Business", "Money & investing", "History & politics"]
+  },
+  {
+    "title": "The Great Game of Business",
+    "author": "Jack Stack with Bo Burlingham",
+    "cover": "cover-the-great-game-of-business",
+    "genres": ["Business", "Leadership"]
+  },
+  {
+    "title": "The Happiness Equation",
+    "author": "Neil Pasricha",
+    "cover": "cover-the-happiness-equation",
+    "genres": ["Personal growth"]
+  },
+  {
+    "title": "The Hard Thing About Hard Things",
+    "author": "Ben Horowitz",
+    "cover": "cover-the-hard-thing-about-hard-things",
+    "genres": ["Business", "Leadership"]
+  },
+  {
+    "title": "The Healing Self",
+    "author": "Deepak Chopra and Rudolph E. Tanzi",
+    "cover": "cover-the-healing-self",
+    "genres": ["Health"]
+  },
+  {
+    "title": "The Hope Circuit",
+    "author": "Martin E.P. Seligman",
+    "cover": "cover-the-hope-circuit",
+    "genres": ["Psychology", "Health", "Science"]
+  },
+  {
+    "title": "The Language of Pain: Fast Forward Your Recovery to Stop Hurting",
+    "author": "Trevor Campbell",
+    "cover": "cover-the-language-of-pain-fast-forward-your-recovery",
+    "genres": ["Health"]
+  },
+  {
+    "title": "The Like Switch",
+    "author": "Jack Schafer and Marvin Karlins",
+    "cover": "cover-the-like-switch",
+    "genres": ["Personal growth", "Psychology", "Relationships"]
+  },
+  {
+    "title": "The Little Book of Common Sense Investing",
+    "author": "John C. Bogle",
+    "cover": "cover-the-little-book-of-common-sense-investing",
+    "genres": ["Money & investing"]
+  },
+  {
+    "title": "The Magic of Thinking Big",
+    "author": "David J. Schwartz",
+    "cover": "cover-the-magic-of-thinking-big",
+    "genres": ["Personal growth"]
+  },
+  {
+    "title": "The Moral Landscape",
+    "author": "Sam Harris",
+    "cover": "cover-the-moral-landscape",
+    "genres": ["Science", "Philosophy"]
+  },
+  {
+    "title": "The New Leader’s 100-Day Action Plan",
+    "author": "George B. Bradt, Jayme A. Check and Jorge E. Pedraza",
+    "cover": "cover-the-new-leaders-100-day-action-plan",
+    "genres": ["Business", "Leadership"]
+  },
+  {
+    "title": "The Next Millionaire Next Door: Enduring Strategies for Building Wealth",
+    "author": "Thomas J. Stanley and Sarah Stanley Fallaw",
+    "cover": "cover-the-next-millionaire-next-door-enduring-strategi",
+    "genres": ["Money & investing"]
+  },
+  {
+    "title": "The Optimist’s Telescope",
+    "author": "Bina Venkataraman",
+    "cover": "cover-the-optimists-telescope",
+    "genres": ["History & politics"]
+  },
+  {
+    "title": "The Righteous Mind",
+    "author": "Jonathan Haidt",
+    "cover": "cover-the-righteous-mind",
+    "genres": ["Psychology", "Science"]
+  },
+  {
+    "title": "The Road Less Traveled",
+    "author": "M. Scott Peck",
+    "cover": "cover-the-road-less-traveled",
+    "genres": ["Personal growth", "Philosophy"]
+  },
+  {
+    "title": "The Rosie Project",
+    "author": "Graeme Simsion",
+    "cover": "cover-the-rosie-project",
+    "genres": ["Fiction"]
+  },
+  {
+    "title": "The Sales Acceleration Formula",
+    "author": "Mark Roberge",
+    "cover": "cover-the-sales-acceleration-formula",
+    "genres": ["Business", "Sales & marketing"]
+  },
+  {
+    "title": "The Science of Hitting",
+    "author": "Ted Williams",
+    "cover": "cover-the-science-of-hitting",
+    "genres": ["Health"]
+  },
+  {
+    "title": "The Sovereign Individual: Mastering the Transition to the Information Age",
+    "author": "James Dale Davidson and William Rees-Mogg",
+    "cover": "cover-the-sovereign-individual-mastering-the-transitio",
+    "genres": ["Money & investing", "History & politics"]
+  },
+  {
+    "title": "The TB12 Method",
+    "author": "Tom Brady",
+    "cover": "cover-the-tb12-method",
+    "genres": ["Personal growth", "Health"]
+  },
+  {
+    "title": "The Total Money Makeover",
+    "author": "Dave Ramsey",
+    "cover": "cover-the-total-money-makeover",
+    "genres": ["Personal growth", "Money & investing"]
+  },
+  {
+    "title": "The Ultimate Sales Machine",
+    "author": "Chet Holmes",
+    "cover": "cover-the-ultimate-sales-machine",
+    "genres": ["Business", "Sales & marketing"]
+  },
+  {
+    "title": "The Upside of Irrationality: The Unexpected Benefits of Defying Logic at Work and at Home",
+    "author": "Dan Ariely",
+    "cover": "cover-the-upside-of-irrationality-the-unexpected-benef",
+    "genres": ["Psychology"]
+  },
+  {
+    "title": "The Wisdom of Psychopaths: What Saints, Spies, and Serial Killers Can Teach Us",
+    "author": "Kevin Dutton",
+    "cover": "cover-the-wisdom-of-psychopaths-what-saints-spies-and",
+    "genres": ["Psychology", "Health"]
+  },
+  {
+    "title": "Theory of Constraints",
+    "author": "Eliyahu M. Goldratt",
+    "cover": "cover-theory-of-constraints",
+    "genres": ["Business"]
+  },
+  {
+    "title": "Thinkertoys",
+    "author": "Michael Michalko",
+    "cover": "cover-thinkertoys",
+    "genres": ["Leadership"]
+  },
+  {
+    "title": "This Is Marketing",
+    "author": "Seth Godin",
+    "cover": "cover-this-is-marketing",
+    "genres": ["Personal growth", "Business", "Sales & marketing"]
+  },
+  {
+    "title": "Tools and Weapons: The Promise and Peril of the Digital Age",
+    "author": "Brad Smith and Carol Ann Browne",
+    "cover": "cover-tools-and-weapons-the-promise-and-peril-of-the-d",
+    "genres": ["History & politics", "Technology"]
+  },
+  {
+    "title": "Tribe of Mentors",
+    "author": "Tim Ferriss",
+    "cover": "cover-tribe-of-mentors",
+    "genres": ["Personal growth", "Business"]
+  },
+  {
+    "title": "Turtles All the Way Down",
+    "author": "John Green",
+    "cover": "cover-turtles-all-the-way-down",
+    "genres": ["Fiction"]
+  },
+  {
+    "title": "Unleash the Power of Storytelling",
+    "author": "Rob Biesenbach",
+    "cover": "cover-unleash-the-power-of-storytelling",
+    "genres": ["Sales & marketing"]
+  },
+  {
+    "title": "Who Moved My Cheese?",
+    "author": "Spencer Johnson",
+    "cover": "cover-who-moved-my-cheese",
+    "genres": ["Personal growth", "Business"]
+  },
+  {
+    "title": "Who’s Afraid of AI?: Fear and Promise in the Age of Thinking Machines",
+    "author": "Thomas Ramge",
+    "cover": "cover-whos-afraid-of-ai-fear-and-promise-in-the-age-of",
+    "genres": ["Technology"]
+  },
+  {
+    "title": "Winning with Data",
+    "author": "Tomasz Tunguz and Frank Bien",
+    "cover": "cover-winning-with-data",
+    "genres": ["Business", "Technology"]
+  }
+]

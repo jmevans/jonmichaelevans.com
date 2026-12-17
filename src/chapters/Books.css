@@ -1,0 +1,122 @@
+dialog:has(.bookshelf) {
+  --reader-top: 59px;
+  max-width: min(884px, 95vw);
+  max-height: 92svh;
+}
+dialog:has(.bookshelf) .dialog-top {
+  height: var(--reader-top);
+  z-index: 2;
+}
+.bookshelf { scroll-margin-top: var(--reader-top); }
+.shelf-tools {
+  position: sticky;
+  top: var(--reader-top);
+  z-index: 1;
+  padding: 8px 0;
+  background: var(--surface);
+  border-bottom: 1px solid var(--stroke);
+}
+.shelf-views,
+.shelf-results {
+  display: flex;
+  align-items: center;
+  gap: clamp(12px, 3vw, 26px);
+}
+.shelf-views button {
+  min-height: 44px;
+  gap: 6px;
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--muted);
+  border-bottom: 2px solid transparent;
+}
+.shelf-views button span { font-size: .82em; font-variant-numeric: tabular-nums; }
+.shelf-views [aria-pressed="true"] { color: var(--sky); border-color: currentColor; }
+.shelf-views button:hover,
+.book-list summary:hover strong,
+.book-list details[open] strong { color: var(--sky); }
+.shelf-views .shelf-chapters {
+  font-size: 14px;
+  margin-left: auto;
+  color: var(--text);
+}
+.shelf-filters {
+  display: grid;
+  grid-template-columns: 2fr 1.4fr 1fr;
+  gap: 10px;
+  margin-top: 12px;
+}
+.shelf-filters > * {
+  font: inherit;
+  min-width: 0;
+  min-height: 44px;
+  border: 1px solid var(--outline);
+  border-radius: 5px;
+  background-color: var(--surface);
+  color: var(--text);
+  padding: 0 10px;
+}
+.shelf-filters input::placeholder { color: var(--muted); opacity: 1; }
+.shelf-filters select { cursor: pointer; }
+.shelf-filters select:disabled { opacity: .55; cursor: default; }
+.shelf-results {
+  justify-content: space-between;
+  min-height: 42px;
+  font-size: 14px;
+  color: var(--muted);
+}
+.shelf-results button { font-weight: 800; color: var(--sky); min-height: 40px; }
+.shelf-results button:hover,
+.shelf-chapters:hover { text-decoration: underline; text-underline-offset: .23em; }
+dialog article .book-list { list-style: none; padding: 0; margin: 0; }
+dialog .book-list li { margin: 0; border-bottom: 1px solid var(--stroke); }
+.book-line:not([hidden]) {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 19px 0;
+}
+.book-list summary { list-style: none; cursor: pointer; }
+.book-list summary::-webkit-details-marker { display: none; }
+.book-list summary, .book-list a { scroll-margin-top: calc(var(--reader-top) + 180px); }
+.book-info { display: grid; flex: 1; gap: 4px; overflow-wrap: anywhere; line-height: 1.4; font-size: 16px; }
+.book-info strong { color: var(--text); font-size: clamp(18px, 2.3vw, 22px); line-height: 1.24; letter-spacing: -.025em; }
+.book-info small, .book-status { font-size: 13px; font-weight: 600; }
+.book-rating { font-weight: 800; font-variant-numeric: tabular-nums; color: var(--sky); }
+.book-cover {
+  flex: none;
+  width: 46px;
+  height: 69px;
+  object-fit: contain;
+  border-radius: 3px;
+  background: var(--stroke);
+  box-shadow: 0 1px 5px rgb(0 0 0 / .32);
+}
+.book-list .symbol { flex: none; }
+.book-list details[open] summary .symbol { transform: rotate(180deg); }
+.book-list details[open] { padding-bottom: 20px; }
+dialog .book-list h2 {
+  margin: 10px 0 0;
+  color: var(--sky);
+  font-size: 13px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+dialog .book-list p { margin: 6px 0 16px; max-width: 68ch; color: var(--secondary); }
+dialog .book-list .resource-link { display: inline-flex; align-items: center; font-size: 15px; }
+@media (max-width: 720px) {
+  .shelf-views { flex-wrap: wrap; justify-content: space-between; gap: 0 6px; }
+  .shelf-views button { font-size: 14px; gap: 4px; }
+  .shelf-views .shelf-chapters { margin-left: 0; font-size: 13px; }
+  .shelf-filters { grid-template-columns: 1.25fr 1fr; gap: 8px; margin-top: 6px; }
+  .shelf-filters input { grid-column: 1 / -1; }
+  .shelf-results { font-size: 13px; gap: 8px; }
+  .book-line { gap: 11px; }
+  .book-cover { width: 40px; height: 60px; }
+  .book-info { font-size: 15px; }
+  .book-list summary, .book-list a { scroll-margin-top: calc(var(--reader-top) + 260px); }
+}
+@media (max-height: 650px) {
+  .shelf-tools { position: static; }
+  .book-list summary, .book-list a { scroll-margin-top: var(--reader-top); }
+}

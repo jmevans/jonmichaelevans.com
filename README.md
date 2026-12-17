@@ -23,8 +23,8 @@ The seven chapters are Home, Work, Travel, Eats, Activities, Learnings and Conta
 - **Work** has 12 project stories. Choose **All Projects** for the full list, or **Career portfolio** for a first-person account of the work across five sections. Use **Related stories** to open an article and **Back to portfolio** to return to the same point.
 - **Travel** pairs a rotating Earth with 41 illustrated postcards. Select a card or place name. Use the Previous and Next buttons or the left and right arrow keys in the reader. The Vietnam postcard also links to the story of building a team across the Pacific.
 - **Eats** has a food truck story, 13 savory dishes, a morning Blackeye and six dessert stories. Select **View menu** to browse or **Surprise me** for a random pick. **Coffee first** and **Skip to dessert** jump to their sections in both the chapter and text reader.
-- **Activities** opens with the bucket list. Choose **Start in Irvine** to read the nine adventures in order, or **All stories** inside any story to choose another. **My training week** covers lifting, running and hiking.
-- **Learnings** contains an AI exercise, two suggested book chapters, two talks and ten linked engineering notes. The text reader and the pop-up cards use the same material.
+- **Activities** opens with the bucket list. Choose **Start in Irvine** to read the nine adventures in order, or **All stories** inside any story to choose another. **Back home in SoCal** covers lifting, running, hiking and golf.
+- **Learnings** contains an AI exercise, a personal bookshelf, two engineering chapters, two talks and ten linked engineering notes. The text reader and the pop-up cards use the same material.
 
 This is an editorial prototype. Review the first-person copy, project details, training figures, imagery and suggested resources before a public release. An unlisted item is accessible in the offline file and anyone with source access can read it. Building the file does not deploy it to a web host.
 
@@ -139,6 +139,14 @@ An optional `more` action on a section takes a text label and a destination. For
 ```
 
 Run `npm run build` after editing. The build checks chapter references, image keys, icons and destinations. Shared layout widths, colors, typography and the contour pattern live in `src/site.css`. The reader, chapter and footer styles are combined at build time for the single offline HTML.
+
+### Edit the bookshelf
+
+Choose **Learnings → Books**. Finished books appear highest rated first. Search by title or author, filter by genre or exact rating, and open a title to read the notes. **To read** shows unrated books separately. **Engineering chapters** retains the code review and incident response links.
+
+`content/books.json` is an edited snapshot of `JMs List` in `docs/Book List.xlsx`. The workbook is not served or needed at build time. Keep one entry per book with `title`, `author` and `genres`. Only finished books get a numeric `rating` out of five. Use `note` for personal notes and `summary` with an HTTPS `source` for AI-assisted book summaries. Keep borrowing history out of the published list.
+
+Each book has a `cover`, the name of its retrieved cover in `assets/covers/`, such as `cover-the-alchemist` for `assets/covers/cover-the-alchemist.webp`. Covers load lazily and stay out of the 3D preload, so every book needs one file and every file needs one book. Keep them under 140 px wide to hold the inline build down.
 
 ### Edit the stories and notebook
 
@@ -255,5 +263,7 @@ Set `CHROMIUM` to use an existing Chromium executable. The theme tests check bot
 To export a 1280 × 720 demonstration from the current build, put FFmpeg on the path and run `npm run capture`. The output is `dist/demo.mp4`. It uses deterministic frame sampling through the local `?capture` URL. Playback speed is independent of the speed of the capture machine. Use `npm run tour` to record both themes in `dist/tour.mp4`. The recording toggles the header switch as it scrolls from the open book through the introduction, projects, personal stories and footer.
 
 ## Credits
+
+The [golf photograph](https://images.unsplash.com/photo-1587174486073-ae5e5cff23aa) is used under the [Unsplash License](https://unsplash.com/license).
 
 Portfolio copy, original references and concept images are drawn from the existing Beyond the Work project. The surfer uses Jon-Michael’s supplied likeness. The surfer, adventure scenes, destination artwork, weights and the Work, Learnings and Eats illustrations use AI-generated imagery. Dish examples and tasting notes are editorial drafts. The project illustrations do not depict actual client sites, products or patient information. The Earth textures were adapted from [Solar System Scope](https://www.solarsystemscope.com/textures/) via Three.js under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See `licenses/earth.txt` for details. The book’s topographic patterns, materials and paper geometry are generated in the renderer. The background in the reading section uses the topography pattern by Steve Schoger from [Hero Patterns](https://heropatterns.com/) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Three.js and the Tabler icons use the MIT license. Manrope and Inter use the SIL Open Font License. See `licenses`. These notices are also embedded in the downloadable HTML.

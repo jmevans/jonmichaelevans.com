@@ -41,9 +41,11 @@ const editorial = JSON.parse(read('content/editorial.json'))
 const travel = JSON.parse(read('content/travel.json'))
 const eats = JSON.parse(read('content/eats.json'))
 const activities = JSON.parse(read('content/activities.json'))
+const books = JSON.parse(read('content/books.json'))
 const resume = JSON.parse(read('content/resume.json'))
 const uri = (file, type) =>
   'data:' + type + ';base64,' + fs.readFileSync('assets/' + file).toString('base64')
+const coverKeys = fs.readdirSync('assets/covers').filter((f) => f.endsWith('.webp')).map((f) => f.slice(0, -5))
 const images = {},
   icons = {},
   titles = {}
@@ -175,6 +177,23 @@ function checkAction(link, context) {
 function checkResource(link, context) {
   check(link.text?.trim() && URL.canParse(link.href) && new URL(link.href).protocol === 'https:', context + ' / external link')
 }
+const bookTitles = new Set()
+for (const { title, author, cover, genres, rating, note, summary, source } of books) {
+  const key = `${title} / ${author}`
+  check(title?.trim() && author?.trim() && !bookTitles.has(key), key)
+  bookTitles.add(key)
+  check(cover && coverKeys.includes(cover), key + ' / cover')
+  check(Array.isArray(genres) && genres.every(name => name.trim()), key + ' / genres')
+  if (rating === undefined) {
+    check(!note && !summary && !source, key + ' / unread')
+    continue
+  }
+  check(Number.isFinite(rating) && rating >= 1 && rating <= 5, key + ' / rating')
+  check(note?.trim() || summary?.trim(), key + ' / missing notes or summary')
+  if (summary || source) checkResource({ text: summary, href: source }, key)
+}
+const usedCovers = new Set(books.map((b) => b.cover))
+check(usedCovers.size === coverKeys.length && coverKeys.every((key) => usedCovers.has(key)), 'covers / unused file')
 for (const story of adventures) {
   const label = 'adventure / ' + story.id
   check(story.activity?.trim() && story.title?.trim() && story.card?.trim() && story.short?.trim(), label)
@@ -279,7 +298,7 @@ const template = read('src/index.html')
   .replace('/*BOOT*/', () => bundle('boot'))
   .replace('/*PALETTES*/', () => paletteCss)
   .replace('/*CSS*/', () =>
-    ['site', 'theme/ThemeSwitch', 'reader', 'chapters/Chapter', 'chapters/Travel', 'chapters/Eats', 'chapters/Activities', 'chapters/Resume', 'footer/Footer']
+    ['site', 'theme/ThemeSwitch', 'reader', 'chapters/Chapter', 'chapters/Travel', 'chapters/Eats', 'chapters/Activities', 'chapters/Books', 'chapters/Resume', 'footer/Footer']
       .map((key) => read('src/' + key + '.css'))
       .join('\n'),
   )
@@ -296,7 +315,10 @@ for (const hosted of [false, true]) {
   const media = hosted
     ? Object.fromEntries(Object.keys(images).map(key => [key, asset(key + '.webp')]))
     : images
-  const data = { images: media, icons, titles, resumePdf: asset('resume.pdf', 'application/pdf') }
+  const covers = Object.fromEntries(
+    coverKeys.map(key => [key, asset('covers/' + key + '.webp', 'image/webp')]),
+  )
+  const data = { images: media, icons, titles, covers, resumePdf: asset('resume.pdf', 'application/pdf') }
   const js = 'const BOOK_ASSETS=' + JSON.stringify(data) + ';\n' + bundle('main')
   if (hosted) fs.writeFileSync('dist/site/book.js', js)
   const script = hosted ? '<script src="/book.js"></script>' : '<script>' + js + '</script>'
