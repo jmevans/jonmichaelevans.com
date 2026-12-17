@@ -235,7 +235,7 @@ export function cutoutPortrait(parent: T.Object3D, formal = false) {
       right.push([b + 0.4, y])
     }
   }
-  return dieCut(parent, 'jon', [...left, ...right.reverse()], [180, 625], 0.00795, 1, 0.012)
+  return dieCut(parent, 'jon', [...left, ...right.reverse()], [180, 625], 0.0072, 1, 0.012, [], false, canvas.width, '#ffcc57')
 }
 export function cyclist(parent: T.Object3D) {
   const trace: Point[] = [

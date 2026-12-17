@@ -91,8 +91,6 @@ const contour: Point[] = [
 ]
 
 export function createSurfCutout(parent: Group) {
-  const toPaper = 360 / 1254
-  const point = ([x, y]: Point): Point => [x * toPaper, y * toPaper]
   const underArm: Point[] = [
     [686, 367],
     [703, 287],
@@ -107,8 +105,7 @@ export function createSurfCutout(parent: Group) {
     [715, 394],
     [689, 402],
   ]
-  const surfer = dieCut(parent, 'surf', contour.map(point), point([598, 1235]), 0.0128, 1, 0.012, [
-    underArm.map(point),
-  ])
-  surfer.position.x = 0.29
+  const surfer = dieCut(parent, 'surf', contour, [598, 1235], 0.0033, 1, 0.012,
+    [underArm], false, 1254, '#ffcc57')
+  surfer.position.x = 0.27
 }

@@ -3,7 +3,7 @@
   "motion": { "openMs": 3870, "turnMs": 2280, "dragThreshold": 0.33, "parallax": 0.071 },
   "chapters": {
     "home": {
-      "portrait": "skydiver",
+      "portrait": "jon",
       "subject": "biker",
       "cards": [
         ["Activities &\nAdventures", "activities", "activities/snow", "compass"],
@@ -44,8 +44,8 @@
       "rotation": { "visible": 3, "intervalMs": 4800, "icon": "cutlery", "start": "dish-mille-crepes" }
     },
     "activities": {
-      "portrait": "helmet",
-      "subject": "biker",
+      "portrait": "skydiver",
+      "subject": "surfer",
       "rotation": { "visible": 3, "intervalMs": 6500, "icon": "compass", "start": "adventure-dive" }
     },
     "learnings": {

@@ -153,7 +153,11 @@ for (const id of book.order) {
   const p = site.pages.find((p) => p.id === id)
   if (!ids.has(id)) throw Error('Unknown or draft chapter ' + id)
   const spread = book.chapters[id]
-  for (const key of [spread?.portrait, ...(spread?.subject === 'globe' ? [] : [spread?.subject])]) {
+  const cutouts = []
+  if (spread?.portrait === 'jon') check(images.jon, id + ' / missing portrait')
+  else cutouts.push(spread?.portrait)
+  if (spread?.subject !== 'globe' && spread?.subject !== 'surfer') cutouts.push(spread?.subject)
+  for (const key of cutouts) {
     const plate = plates[key]
     check(plate && /^hero\/[a-z-]+$/.test(plate.image), id + ' / unknown cutout ' + key)
     const point = xy => Array.isArray(xy) && xy.length === 2 && xy.every(Number.isFinite)

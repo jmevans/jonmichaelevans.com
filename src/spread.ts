@@ -42,12 +42,12 @@ const bronze = new T.MeshLambertMaterial({ color: '#9c774d', side: T.DoubleSide 
 const charcoal = new T.MeshLambertMaterial({ color: '#262224', side: T.DoubleSide })
 const trim = new T.MeshLambertMaterial({ color: '#f3c98f', side: T.DoubleSide })
 
-function card(parent: T.Group, t: Tile, i: number, n: number, folds: Fold[]) {
+function card(parent: T.Group, t: Tile, i: number, n: number, folds: Fold[], offset: number) {
   const mid = i - (n - 1) * 0.5
   const w = n === 4 ? 1.69 : 1.965,
     h = 1.365,
     u = 0.37
-  const x = mid * (w + 0.245) - u * 0.5
+  const x = mid * (w + 0.245) - u * 0.5 + offset
   const base = score(parent, x, 2.48 - Math.abs(mid) * 0.035, w * 0.93)
   // The middle mount bridges the dip at the spine.
   if (Math.abs(x) < 0.3) base.position.y = 0.579
@@ -195,7 +195,7 @@ export function createSpread(parent: T.Group, index: number, palette: BookPalett
   const root = mount(spread)
   const folds: Fold[] = [],
     hits: Hit[] = []
-  const { globe, compact } = scenery(spread, p, folds)
+  const { globe, compact, cardOffset } = scenery(spread, p, folds)
   const main = hinge(root, 0, 0.62, 0, 0.29, 0.79, folds, { lean: -0.063, clearance: 0.298 })
   const lines = assets.titles[p.id]
   const home = p.id === 'home'
@@ -266,7 +266,7 @@ export function createSpread(parent: T.Group, index: number, palette: BookPalett
       hit.root.position.y = actionsY + 0.028 * hit.lift
     })
   })
-  p.tiles.forEach((tile, i) => hits.push(card(root, tile, i, p.tiles.length, folds)))
+  p.tiles.forEach((tile, i) => hits.push(card(root, tile, i, p.tiles.length, folds, cardOffset)))
   const gallery = p.rotation
   const tiles = hits.filter((hit) => hit.kind === 'tile')
   let nextRotation = 0

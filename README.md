@@ -225,15 +225,19 @@ Each chapter uses the same folding book. The following keys in `content/book.jso
 
 | Chapter | `portrait` | `subject` | Opening cards |
 | --- | --- | --- | --- |
-| Home | `skydiver` | `biker` | Activities, Travel, Learnings |
+| Home | `jon` | `biker` | Activities, Travel, Learnings |
 | Work | `suit` | `golden-gate` | Software Projects, Public Health, Medical Imaging |
 | Travel | `backpacker` | `globe` | Netherlands, Germany, Italy |
 | Eats | `coffee` | `pho` | Crêpe cake, Cheesecake, Italian |
-| Activities | `helmet` | `biker` | Scuba diving, Skydiving, Whitewater rafting |
+| Activities | `skydiver` | `surfer` | Scuba diving, Skydiving, Whitewater rafting |
 | Learnings | `reader` | `brain` | Artificial Intelligence, Books, Videos |
 | Contact | `welcome` | `letter` | My Story, LinkedIn, Résumé |
 
-To change the text, edit the matching page’s `heading` and `lead` in `content/site.json`. Use two or three lines for the heading. Home uses the space under its title for buttons. On Activities, the helmet illustration accompanies the adventure headline. The sign, buttons and cards have separate text and navigation targets. You can edit them without changing the artwork.
+Home uses Jon-Michael’s original portrait in sunglasses and an olive jacket. The renderer in `src/paper.ts` traces the transparent edge of `assets/jon.webp`. To show the cycling portrait on any chapter, set its `portrait` to `helmet`.
+
+Activities pairs the skydiver on the left with the original surfing cutout in `assets/surf.webp` on the right. The outline and opening under his arm are in `src/surf.ts`. The cards shift left to leave the surfboard visible. To use the mountain biker again, set the Activities `subject` to `biker` in `content/book.json`.
+
+To change the text, edit the matching page’s `heading` and `lead` in `content/site.json`. Use two or three lines for the heading. Home uses the space under its title for buttons. The sign, buttons and cards have separate text and navigation targets. You can edit them without changing the artwork.
 
 Set up to two `actions` in the chapter’s book settings. Each takes `text` and `to`. Omitting the list uses the page actions. A link to the current chapter scrolls to its first section. The destination `profile` opens the existing LinkedIn page. Contact uses this for both **Get in Touch** and **LinkedIn**. Keep email addresses out of the published content and assets. To edit the content below the book, use `content/editorial.json`.
 

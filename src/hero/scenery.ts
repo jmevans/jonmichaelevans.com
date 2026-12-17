@@ -3,8 +3,9 @@ import { pictures, type Chapter } from '../content'
 import { createGlobe } from '../globe'
 import { hinge, score } from '../landscape'
 import { smooth } from '../motion'
-import { dieCut, gild, mount, quad, type Corner, type Point } from '../paper'
+import { cutoutPortrait, dieCut, gild, mount, quad, type Corner, type Point } from '../paper'
 import { fade, fill, grain, paper } from '../prints'
+import { createSurfCutout } from '../surf'
 import shapes from './plates.json'
 
 type Plate = {
@@ -52,7 +53,7 @@ function paperStrip(holder: Group, left: boolean, height: number) {
 // silhouette are mapped to the front of the board. The type is set separately.
 function stand(root: Group, key: string, folds: Fold[], left: boolean) {
   const plate = plates[key]
-  const x = plate?.x ?? 4
+  const x = plate?.x ?? (left ? -4.04 : 4)
   const z = left ? 0.26 : 0.11
   const yaw = left ? 0.095 : -0.11
   const foot = score(root, x, z, key === 'globe' ? 1.43 : 2.12)
@@ -67,13 +68,11 @@ function stand(root: Group, key: string, folds: Fold[], left: boolean) {
     return globe
   }
 
-  const { image, outline, origin, scale, holes } = plate
-  dieCut(holder, image, outline.map(point), point(origin), scale, 1, 0.012,
-    holes?.map(loop => loop.map(point)), false,
-    pictures[image].naturalWidth, '#ffcc57')
-  const at = ([x, y]: number[]): Corner => [(x - origin[0]) * scale, (origin[1] - y) * scale, 0.006]
-  for (const [a, b] of plate.wires ?? []) gild(holder, at(a), at(b), 0.013, '#c5420c')
-  paperStrip(holder, left, plate.stripHeight)
+  if (key === 'jon') {
+    cutoutPortrait(holder)
+    paperStrip(holder, left, 0.72)
+  } else if (key === 'surfer') createSurfCutout(holder)
+  else printPlate(holder, plate, left)
   // Two paper gussets keep each raised figure attached when viewed from the side.
   for (const side of [-1, 1]) {
     const brace = mount(holder, side * 0.55, 0, -0.058)
@@ -83,6 +82,16 @@ function stand(root: Group, key: string, folds: Fold[], left: boolean) {
   }
 }
 
+function printPlate(holder: Group, plate: Plate, left: boolean) {
+  const { image, outline, origin, scale, holes } = plate
+  dieCut(holder, image, outline.map(point), point(origin), scale, 1, 0.012,
+    holes?.map(loop => loop.map(point)), false,
+    pictures[image].naturalWidth, '#ffcc57')
+  const at = ([x, y]: number[]): Corner => [(x - origin[0]) * scale, (origin[1] - y) * scale, 0.006]
+  for (const [a, b] of plate.wires ?? []) gild(holder, at(a), at(b), 0.013, '#c5420c')
+  paperStrip(holder, left, plate.stripHeight)
+}
+
 export function scenery(root: Group, chapter: Chapter, folds: Fold[]) {
   const left = mount(root)
   const right = mount(root)
@@ -90,6 +99,8 @@ export function scenery(root: Group, chapter: Chapter, folds: Fold[]) {
   const globe = stand(right, chapter.subject, folds, false)
   return {
     globe,
+    // Keep the foreground cards clear of the nose of the surfboard.
+    cardOffset: chapter.subject === 'surfer' ? -1.16 : 0,
     compact(value: boolean) {
       left.position.x = value ? 1.37 : 0
       right.position.x = -left.position.x
