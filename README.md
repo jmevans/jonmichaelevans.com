@@ -37,7 +37,21 @@ npm ci
 npm run build
 ```
 
-The build produces two editions. Open `dist/index.html` locally for a self-contained review copy. Publish the contents of `dist/site/` at the root of the public domain for search and link previews. The project’s `firebase.json` points Firebase Hosting at that folder. Running the build leaves the live site unchanged.
+The build produces two editions. Open `dist/index.html` locally for a self-contained review copy. Firebase Hosting publishes only `dist/site/`. Every build replaces that directory, so keep your edits in the source files.
+
+### Firebase Hosting
+
+Follow [Deploy jonmichaelevans.com](docs/firebase-hosting.md) to connect your Firebase project, configure HTTPS and redirect `www` to the main domain. Run the commands below from the directory containing `package.json` after `npm ci`.
+
+| Command | Effect |
+| --- | --- |
+| `npm run firebase:serve` | Build and open a local server at `http://127.0.0.1:5050`. Press Ctrl+C to stop. |
+| `npm run test:hosting` | Start the local emulator, verify the public files, headers and 404 responses, then stop it. |
+| `npm run firebase:setup` | Sign in and select your Firebase project once per checkout. |
+| `npm run firebase:preview` | Upload to a public seven-day review channel. The live site stays unchanged. |
+| `npm run deploy` | Rebuild and publish to the selected project's default Hosting site. |
+
+### Customize the site
 
 | To change                                                                    | Edit                                                     |
 | ---------------------------------------------------------------------------- | -------------------------------------------------------- |

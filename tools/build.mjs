@@ -323,6 +323,8 @@ const template = read('src/index.html')
   .replace('/*LICENSES*/', () => notices.replaceAll('<', '&lt;'))
 
 // Keep the portable book self-contained and the public HTML small enough for link readers.
+// Firebase uploads every file here, including assets left over from previous editions.
+fs.rmSync('dist/site', { recursive: true, force: true })
 fs.mkdirSync('dist/site', { recursive: true })
 for (const hosted of [false, true]) {
   const asset = hosted ? publicAsset : uri

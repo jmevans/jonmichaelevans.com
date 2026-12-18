@@ -6,6 +6,12 @@
   "scripts": {
     "build": "tsc --noEmit && node tools/build.mjs",
     "test": "npm run build && node tools/sharing.test.mjs && node tools/check.mjs && node tools/touch.mjs && node tools/themes.mjs",
+    "firebase": "npx --yes --prefer-offline firebase-tools@16.0.1",
+    "firebase:setup": "npm run firebase -- login && npm run firebase -- use --add",
+    "firebase:serve": "npm run build && npm run firebase -- emulators:start --only hosting --project demo-jonmichaelevans",
+    "test:hosting": "npm run build && npm run firebase -- emulators:exec --only hosting --project demo-jonmichaelevans --log-verbosity QUIET \"node tools/hosting.test.mjs\"",
+    "firebase:preview": "npm run firebase -- hosting:channel:deploy review --expires 7d --no-authorized-domains",
+    "deploy": "npm run firebase -- deploy --only hosting",
     "capture": "node tools/capture.mjs",
     "tour": "node tools/capture.mjs --tour"
   },
