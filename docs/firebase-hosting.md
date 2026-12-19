@@ -42,7 +42,7 @@ This updates the live Hosting site and every domain already connected to it. Ope
 ## Future releases
 
 - Run `npm run test:hosting` after changes. For the full browser tests, install Chromium with `npx playwright install chromium` and run `npm test`.
-- Both preview and live uploads run `npm run build` through the Hosting predeploy hook. A failed build stops the upload. The build recreates `dist/site/` so removed assets stay out of the release.
+- Install Bun before uploading. Both preview and live uploads run `bun run build` through the Hosting predeploy hook. A failed build stops the upload. The build recreates `dist/site/` so removed assets stay out of the release.
 - Firebase serves the book at the domain root. Share chapter links such as `/#work` and `/#activities`. The browser handles the fragment. Missing files return a real 404.
 - Browsers revalidate HTML, JavaScript and the public PDF on each visit. Images and fonts can stay cached for one hour. Give a replacement image a new filename if it must appear immediately.
 - For a rollback, open **Hosting → Release history**, find a known working release and select **Roll back** from its menu. Correct the source before the next deployment.
